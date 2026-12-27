@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { projects, filterProjects, featured } from "./src/projects.js";
 test("case studies have unique URLs and local product images", () => {
   assert.equal(new Set(projects.map((p) => p.slug)).size, projects.length);
@@ -71,5 +71,20 @@ test("each archive category returns exactly its members", () => {
       filterProjects("", area),
       projects.filter((p) => p.areas.includes(area)),
     );
+  }
+});
+
+test("film thumbnails are lightweight WebP files", () => {
+  for (const key of Object.keys(films)) {
+    const path = "public/media/" + key + "-thumb.webp";
+    assert.ok(statSync(path).size < 30000, path);
+    assert.equal(readFileSync(path).toString("ascii", 8, 12), "WEBP");
+  }
+});
+test("delivery movies have a fast-start MP4 index", () => {
+  for (const key of Object.keys(films)) {
+    const movie = readFileSync("public/media/" + key + ".mp4");
+    const index = movie.indexOf("moov");
+    assert.ok(index > 0 && index < movie.indexOf("mdat"), key);
   }
 });

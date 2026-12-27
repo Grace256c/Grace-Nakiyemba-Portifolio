@@ -21,7 +21,22 @@ for (const u of urls) {
   assert.equal(html.match(/<h1\b/g)?.length, 1, u.href);
   assert.match(html, /name="description" content="[^"]+"/);
   titles.add(html.match(/<title>(.+?)<\/title>/)[1]);
-  JSON.parse(html.match(/application\/ld\+json">(.+?)<\/script>/)[1]);
+  const players = html.match(/<video\b[^>]*>/g) ?? [];
+  assert.equal(players.length, html.match(/<dialog\b/g)?.length ?? 0, u.href);
+  if (u.pathname === "/") assert.equal(players.length, 3);
+  for (const player of players) {
+    assert.match(player, /preload="none"/);
+    assert.match(player, / controls/);
+    assert.doesNotMatch(player, / (src=|autoplay)/i);
+  }
+  const schema = JSON.parse(
+    html.match(/application\/ld\+json">(.+?)<\/script>/)[1],
+  );
+  if (schema.video) {
+    assert.equal(players.length, 1);
+    assert.ok(existsSync("dist" + new URL(schema.video.contentUrl).pathname));
+    assert.ok(existsSync("dist" + new URL(schema.video.thumbnailUrl).pathname));
+  }
   for (const [, ref] of html.matchAll(/(?:href|src)="([/#][^"]*)"/g)) {
     const { pathname, hash } = new URL(ref, u);
     const path = pathname.endsWith("/") ? pathname + "index.html" : pathname;
