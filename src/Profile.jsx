@@ -116,99 +116,168 @@ export function OpenSource({ full = false }) {
     </section>
   );
 }
+/** @type {{title:string, entries:[string,string,string,import("react").ReactNode][]}[]} */
+const history = [
+  {
+    title: "Professional Experience",
+    entries: [
+      [
+        "2025 – Present",
+        "Software engineer",
+        "Independent projects",
+        "I design APIs, build interfaces and test software for legal information, education and network monitoring.",
+      ],
+      [
+        "Mar – Jun 2025",
+        "Python development intern",
+        "Codveda Technologies",
+        "I built and tested a blog, a student management system and a task manager during a remote internship.",
+      ],
+      [
+        "Two years",
+        "Data entry and examination support",
+        "Uganda National Examinations Board",
+        "I processed examination data under confidentiality procedures and helped shelve examination materials in 2025.",
+      ],
+      [
+        "2021 – 2022",
+        "Office assistant",
+        "Kyambogo University · Faculty of Civil Engineering",
+        "I maintained files, organised documents and entered administrative records.",
+      ],
+      [
+        "2020 – 2021",
+        "Data entry and sales records",
+        "SB Veterinary Drugshop",
+        "I recorded sales and maintained day-to-day business records.",
+      ],
+    ],
+  },
+  {
+    title: "Open-source & Technical Collaboration",
+    entries: [
+      [
+        "2026",
+        "Software contributor",
+        "Open Data Ensemble",
+        <>
+          I collaborated on offline data collection tools, from form performance
+          to release testing.{" "}
+          <a href="/open-source/">
+            View contributions <ArrowUpRight />
+          </a>
+        </>,
+      ],
+      [
+        "2026",
+        "Hackathon team member",
+        "Africa’s Talking and Code Queen",
+        "My teams placed first with AmaniCare and KaCyber SafeMove, and second with Sauti Yo and PlayConnect.",
+      ],
+    ],
+  },
+  {
+    title: "Leadership & Facilitation",
+    entries: [
+      [
+        "2026 – Present",
+        "Class president",
+        "Groundbreaker Talents · Cohort 6",
+        "I coordinate communication between approximately 40 learners and the programme team.",
+      ],
+      [
+        "2 Dec 2026",
+        "Community Council facilitator",
+        "Open Data Ensemble",
+        "I led a discussion on how contributors collaborate across the project.",
+      ],
+      [
+        "2026",
+        "STEAM and AI facilitator",
+        "Women Ascension · WALUAIS",
+        "I prepared and led sessions on systems thinking, responsible AI, data analysis and project development.",
+      ],
+      [
+        "2026",
+        "Mentorship co-facilitator",
+        "Build Her Tech",
+        "I co-led peer learning sessions for women entering technology.",
+      ],
+      [
+        "2026",
+        "Guest speaker",
+        "GDG Cloud Mbarara, Women Techmakers Mbarara and Women Ascension UK",
+        "I spoke at International Women’s Day and the International Day of Women and Girls in Science.",
+      ],
+      [
+        "Jan 2025 – Present",
+        "Technical content creator",
+        "LinkedIn · Independent publishing",
+        "I explain technology and career development to a professional audience.",
+      ],
+      [
+        "2024 – 2025",
+        "Social media manager",
+        "CTK Worship Team",
+        "I planned digital communication and promoted events.",
+      ],
+    ],
+  },
+  {
+    title: "Education & Professional Development",
+    entries: [
+      [
+        "Jul 2026 – Present",
+        "Software & AI Engineering",
+        "Turing College",
+        "In progress, with completion expected in January 2027.",
+      ],
+      [
+        "2026 – Present",
+        "Cohort 6 participant",
+        "Groundbreaker Talents",
+        "Ongoing training alongside my studies at Turing College.",
+      ],
+      [
+        "Sep 2026",
+        "Aspire Leaders Program",
+        "Aspire Institute",
+        "Completed 40 hours of leadership development.",
+      ],
+      [
+        "Feb – Jun 2026",
+        "Software Engineering with Python",
+        "Refactory Academy",
+        "Certificate programme completed.",
+      ],
+      [
+        "2026",
+        "Project Planning & Management",
+        "University of Virginia",
+        "Additional professional coursework.",
+      ],
+    ],
+  },
+];
 export function Profile() {
   return (
-    <div className="wrap block">
+    <div className="wrap block career">
       <h1>Experience</h1>
-      <section id="expertise">
-        <h2>Expertise</h2>
-        {[
-          [
-            "Backend and APIs",
-            "Python, Django REST Framework, FastAPI and PostgreSQL",
-            "netsage",
-          ],
-          [
-            "Applied AI",
-            "Document ingestion, semantic retrieval and grounded generation",
-            "sauti-yo",
-          ],
-          [
-            "Frontend and offline access",
-            "React, TypeScript, service workers and browser storage",
-            "mwalimu",
-          ],
-          [
-            "Testing and collaboration",
-            "Regression tests, GitHub Actions and release documentation",
-            "",
-          ],
-        ].map(([topic, detail, slug]) => (
-          <a
-            className="entry"
-            key={topic}
-            href={slug ? "/work/" + slug + "/" : "/open-source/"}
-          >
-            <h3>{topic}</h3>
-            <span>{detail}</span>
-            <ArrowUpRight />
-          </a>
-        ))}
-      </section>
-      <section id="experience">
-        <h2>Roles and training</h2>
-        {[
-          [
-            "2025 — present",
-            "Software engineer",
-            "Independent and collaborative projects across AI, web applications and telecom services. I work from API and data design through interface implementation and testing.",
-          ],
-          [
-            "March — June 2025",
-            "Python development intern · Codveda Technologies",
-            "I built a blog, student management system and task manager during a remote internship, with a focus on data handling, testing and debugging.",
-          ],
-          [
-            "2026",
-            "Technical training",
-            "I completed the Aspire Leaders Program in September 2026 and the Certificate in Software Engineering with Python at Refactory Academy. I’m studying Software & AI Engineering at Turing College, with completion expected in January 2027.",
-          ],
-          [
-            "2026",
-            "Leadership and facilitation",
-            "I represent Cohort 6 as class president at Groundbreaker Talents. On 2 December, I facilitated the Open Data Ensemble Community Council session on collaboration across the project.",
-          ],
-        ].map(([date, role, text]) => (
-          <div className="row" key={role}>
-            <small>{date}</small>
-            <div>
-              <h3>{role}</h3>
-              <p>{text}</p>
-            </div>
-          </div>
-        ))}
-      </section>
-      <section id="recognition">
-        <h2>Recognition and speaking</h2>
-        <div className="row">
-          <h3>Team awards</h3>
-          <p>
-            In 2026, my teams took first place with AmaniCare at Africa’s
-            Talking Women in Tech and KaCyber SafeMove at Code Queen Cohort 14.
-            Sauti Yo and PlayConnect each received second-place recognition at
-            Africa’s Talking events.
-          </p>
-        </div>
-        <div className="row">
-          <h3>Technical communication</h3>
-          <p>
-            I spoke at International Women’s Day 2026 with GDG Cloud Mbarara and
-            Women Techmakers Mbarara, and at Women Ascension UK’s International
-            Day of Women and Girls in Science. I also facilitated STEAM and AI
-            sessions with Women Ascension.
-          </p>
-        </div>
-      </section>
+      {history.map(({ title, entries }) => (
+        <section key={title}>
+          <h2>{title}</h2>
+          {entries.map(([date, role, org, detail]) => (
+            <article key={role} className="record">
+              <small>{date}</small>
+              <div>
+                <h3>{role}</h3>
+                <div className="org">{org}</div>
+              </div>
+              <p>{detail}</p>
+            </article>
+          ))}
+        </section>
+      ))}
     </div>
   );
 }

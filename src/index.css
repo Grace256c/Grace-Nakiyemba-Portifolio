@@ -444,15 +444,8 @@ html:has(.cinema[open]) {
 .brief p {
   margin: 0 0 15px;
 }
-#experience,
-#recognition,
 .study > h2 {
   margin-top: 58px;
-}
-#expertise h2,
-#experience h2,
-#recognition h2,
-.study > h2 {
   margin-bottom: 26px;
 }
 .entry,
@@ -909,5 +902,58 @@ footer .button:hover {
   }
   .intro .actions a {
     font-size: 13px;
+  }
+}
+
+.career section {
+  margin-top: clamp(40px, 5vw, 72px);
+}
+.career h2 {
+  font-size: clamp(26px, 2.7vw, 37px);
+  margin-bottom: 22px;
+}
+.record {
+  display: grid;
+  grid-template-columns: 20% 31% 1fr;
+  gap: 3%;
+  border-top: 1px solid var(--line);
+  padding: 24px 0;
+  align-items: baseline;
+}
+.record h3 {
+  font-size: clamp(19px, 1.6vw, 23px);
+  line-height: 1.26;
+  letter-spacing: -0.026em;
+}
+.org {
+  font-size: 15px;
+  color: var(--forest);
+  margin-top: 5px;
+  font-weight: 570;
+}
+.record p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+}
+@media (max-width: 900px) {
+  .record {
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 5%;
+  }
+  .record small {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 620px) {
+  .record {
+    display: block;
+    padding-block: 20px;
+  }
+  .record h3 {
+    margin-top: 5px;
+  }
+  .record p {
+    margin-top: 10px;
   }
 }
