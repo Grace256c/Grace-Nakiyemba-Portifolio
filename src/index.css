@@ -76,7 +76,7 @@ nav,
 .actions,
 .heading,
 .bottom,
-form {
+.filters {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -278,7 +278,7 @@ figcaption {
   border: 1px solid;
   border-radius: 50%;
 }
-.entry:hover h3,
+.entry:hover :is(h2, h3),
 .pr:hover span {
   text-decoration: underline;
 }
@@ -301,7 +301,8 @@ figcaption {
   width: 47%;
   margin-top: 7%;
 }
-.entry h3 {
+.entry :is(h2, h3) {
+  font-size: clamp(32px, 3.5vw, 50px);
   margin-top: 12px;
 }
 small {
@@ -365,7 +366,7 @@ footer p {
 .bottom span {
   margin-right: auto;
 }
-form {
+.filters {
   align-items: end;
   justify-content: start;
   margin: 40px 0;
@@ -443,7 +444,7 @@ select {
   }
   .hero,
   .row,
-  form {
+  .filters {
     display: block;
   }
   .hero {
@@ -498,7 +499,7 @@ select {
     align-self: start;
   }
   .row p,
-  form > * {
+  .filters > * {
     display: block;
     margin-top: 18px;
   }
@@ -514,4 +515,47 @@ select {
   h1 {
     font-size: 13vw;
   }
+}
+details {
+  margin-bottom: 44px;
+  max-width: 34rem;
+}
+summary {
+  cursor: pointer;
+  width: fit-content;
+}
+details label {
+  display: block;
+  margin: 18px 0;
+}
+details input,
+textarea {
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  padding: 12px;
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 4px;
+}
+details :is(input, textarea):focus-visible {
+  outline-color: var(--paper);
+}
+details .pill:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+.email {
+  margin-bottom: 24px;
+}
+[hidden] {
+  display: none !important;
+}
+.panel .preview {
+  min-width: 0;
+}
+.capture {
+  min-height: min(50vw, 440px);
 }

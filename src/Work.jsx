@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ArrowUpRight, ArrowLeft } from "lucide-react";
 import { projects, filterProjects } from "./projects";
-export function WorkList({ items }) {
+export function WorkList({ items, Heading = "h3" }) {
   return items.map((p) => (
     <article key={p.slug}>
       <a className="entry" href={"/work/" + p.slug + "/"}>
@@ -10,7 +10,7 @@ export function WorkList({ items }) {
         </div>
         <div>
           <small>{p.stack}</small>
-          <h3>{p.name}</h3>
+          <Heading>{p.name}</Heading>
           <p>{p.summary}</p>
         </div>
         <ArrowUpRight />
@@ -26,6 +26,7 @@ export function Archive() {
     <section className="wrap">
       <h1>Work archive</h1>
       <form
+        className="filters"
         onSubmit={(e) => e.preventDefault()}
         onReset={() => {
           query("");
@@ -59,7 +60,7 @@ export function Archive() {
           ? results.length + (results.length === 1 ? " project" : " projects")
           : "No matches. Try another keyword or reset the filters."}
       </p>
-      <WorkList items={results} />
+      <WorkList Heading="h2" items={results} />
     </section>
   );
 }

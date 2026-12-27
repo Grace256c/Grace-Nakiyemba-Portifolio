@@ -48,6 +48,15 @@ export function OpenSource() {
         >
           Passing CLI checks for #1185 <ArrowUpRight />
         </a>
+        <p>
+          <a href="https://github.com/OpenDataEnsemble/ode/issues/1049">
+            Issue #1049
+          </a>{" "}
+          ·{" "}
+          <a href="https://github.com/OpenDataEnsemble/ode/pull/1097#pullrequestreview-6437759915">
+            Formplayer review
+          </a>
+        </p>
       </div>
     </section>
   );

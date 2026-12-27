@@ -7,6 +7,7 @@ import {
   MapPin,
   ArrowRight,
 } from "lucide-react";
+import { Contact } from "./Contact";
 import portrait from "./assets/Grace.jpeg";
 import { projects } from "./projects";
 import { Archive, Study, WorkList } from "./Work";
@@ -36,7 +37,7 @@ function Header() {
         Skip to content
       </a>
       <div className="wrap top">
-        <a className="mark" aria-label="Grace Nakiyemba home" href="/">
+        <a className="mark" aria-label="GN — Grace Nakiyemba home" href="/">
           G<i>N</i>
         </a>
         <button
@@ -76,8 +77,7 @@ function Hero() {
       <div>
         <div className="role">Software &amp; AI Engineer</div>
         <h1>
-          Grace
-          <br />
+          Grace <br />
           Nakiyemba<span>.</span>
         </h1>
         <p>
@@ -155,7 +155,7 @@ export default function App() {
   return (
     <>
       <Header />
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         {!path ? (
           <Home />
         ) : path === "/work" ? (
@@ -175,6 +175,7 @@ export default function App() {
           <a className="email" href="mailto:gracenakiyemba256@gmail.com">
             gracenakiyemba256@gmail.com <ArrowUpRight />
           </a>
+          <Contact />
           <div className="bottom">
             <span>© {new Date().getFullYear()} Grace Nakiyemba</span>
             <a href="https://github.com/Grace256c">GitHub ↗</a>
