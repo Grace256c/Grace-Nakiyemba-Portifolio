@@ -1,6 +1,6 @@
 # Grace Nakiyemba · Software & AI Engineer
 
-React 19 portfolio for [Grace Nakiyemba](https://github.com/Grace256c), based in Kampala, Uganda. The [production website](https://gracenakiyemba.netlify.app/) changes only after deployment.
+React 19 portfolio for [Grace Nakiyemba](https://github.com/Grace256c). The [production website](https://gracenakiyemba.netlify.app/) changes only after deployment.
 
 ## Development
 
@@ -19,13 +19,19 @@ The build runs Vite and then pages.js. Serve dist/ at the domain root. Each work
 
 ## Content
 
-- [Design and evidence record](REDESIGN.md)
+- [V4 direction](V4.md) · [Film production and QA](MEDIA.md) · [Historical evidence record](REDESIGN.md)
 - src/App.jsx contains navigation, the portrait, homepage composition and footer.
-- src/projects.js supplies the ranked archive, case studies and social previews. Keep slugs unique and update screenshot dimensions and alt text together. Keep the first four entries in homepage order.
+- src/projects.js supplies the ranked archive, case studies and social previews. Keep slugs unique and update screenshot dimensions and alt text together. Keep the first five entries in homepage order.
 - src/Work.jsx renders the index, filters and study template.
 - src/Profile.jsx records pull request statuses as a dated snapshot. Verify the state on GitHub before updating the date.
 - src/Contact.jsx handles form submission. Keep the static Netlify fields in sync.
-- src/index.css contains typography, colours and responsive layout. The site uses no timed animation.
+- src/index.css contains typography, colours and responsive layout. Interactive transitions respect reduced motion settings.
 - public/ contains existing résumé and web-ready product captures. Retain original assets in src/assets/.
 
 Before publishing a new entry, check public access, authorship and the destination of any demo link. Obtain permission for photographs, private work and third-party material.
+
+## Static pages and media
+
+The build generates 18 indexable HTML pages with React server rendering, an XML sitemap, robots.txt and a noindex 404 page. All client routes hydrate the same components. Serve the generated files without a catch-all 200 rewrite. The default deployment origin is set in pages.js.
+
+src/Film.jsx controls the showreel, seven-second previews and full films. Playback starts only on request. src/films.json is generated from scripts/films.py. Original recordings and Sound files remain in the ignored local review directory. The committed MP4s are sufficient to build a fresh checkout.
