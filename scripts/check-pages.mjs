@@ -23,7 +23,29 @@ for (const u of urls) {
   titles.add(html.match(/<title>(.+?)<\/title>/)[1]);
   const players = html.match(/<video\b[^>]*>/g) ?? [];
   assert.equal(players.length, html.match(/<dialog\b/g)?.length ?? 0, u.href);
-  if (u.pathname === "/") assert.equal(players.length, 3);
+  if (u.pathname === "/") {
+    assert.equal(players.length, 3);
+    assert.match(html, /<h2>Featured Projects<\/h2>/);
+    assert.deepEqual(
+      Array.from(
+        html.matchAll(/aria-label="Watch ([^"]+) demo,/g),
+        (m) => m[1],
+      ),
+      ["WANO256", "Sauti Yo", "Mwalimu"],
+    );
+  }
+  if (u.pathname === "/experience/") {
+    const sections = Array.from(
+      html.split("</main>")[0].matchAll(/<h2>(.*?)<\/h2>/g),
+      (m) => m[1].replaceAll("&amp;", "&"),
+    );
+    assert.deepEqual(sections, [
+      "Professional Experience",
+      "Open-source & Technical Collaboration",
+      "Leadership & Facilitation",
+      "Education & Professional Development",
+    ]);
+  }
   for (const player of players) {
     assert.match(player, /preload="none"/);
     assert.match(player, / controls/);

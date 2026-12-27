@@ -20,6 +20,14 @@ const { chromium, firefox } = require("playwright"),
   await p.goto(base + "/");
   await p.focus(".toggle");
   await p.keyboard.press("Enter");
+  assert.deepEqual(await p.locator("#links a").allTextContents(), [
+    "Home",
+    "About",
+    "Projects",
+    "Experience",
+    "Open Source",
+    "Contact",
+  ]);
   await p.keyboard.press("Tab");
   assert.equal(
     await p.evaluate(() => document.activeElement.textContent),
@@ -63,6 +71,10 @@ const { chromium, firefox } = require("playwright"),
     await p.waitForSelector(".film");
     const button = p.locator(".film").first();
     await button.evaluate((e) => e.scrollIntoView({ block: "center" }));
+    assert.match(
+      await button.getAttribute("aria-label"),
+      /^Watch .+ demo, [0-9]+ seconds$/,
+    );
     await button.focus();
     await p.waitForTimeout(100);
     const y = await p.evaluate(() => scrollY);
