@@ -349,21 +349,24 @@ nav a:hover,
   object-fit: contain;
 }
 .play {
-  display: flex;
-  align-items: center;
-  gap: 9px;
+  display: grid;
+  place-items: center;
   position: absolute;
-  bottom: 5%;
-  left: 3%;
-  padding: 11px 16px;
-  background: #102d27f5;
-  color: white;
-  box-shadow: 0 0 0 1px #ffffff66;
-  border-radius: 50px;
-  font-size: 14px;
-  font-weight: 650;
+  inset: 0;
+  margin: auto;
+  width: clamp(44px, 4vw, 58px);
+  aspect-ratio: 1;
+  height: clamp(44px, 4vw, 58px);
+  background: rgb(16 45 39 / 92%);
+  color: var(--paper);
+  border: 1px solid rgb(255 255 255 / 80%);
+  border-radius: 50%;
+  font-size: 17px;
 }
-.film:hover .play {
+.play svg {
+  margin-left: 3px;
+}
+.film:is(:hover, :focus-visible) .play {
   background: var(--forest);
 }
 .cinema :focus-visible,
@@ -645,7 +648,6 @@ footer .button {
       background 0.18s;
   }
   .button:hover,
-  .film:hover .play,
   .all:hover {
     transform: translateY(-2px);
   }
@@ -769,10 +771,7 @@ footer .button {
   .caption p {
     margin: 8px 0;
   }
-  .play {
-    font-size: 13px;
-    padding: 9px 12px;
-  }
+
   .brief p,
   .row small,
   .row p {

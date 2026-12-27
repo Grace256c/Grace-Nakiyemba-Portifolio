@@ -36,7 +36,7 @@ export function Film({ slug, lazy = false }) {
         ref={trigger}
         onClick={play}
         aria-haspopup="dialog"
-        aria-label={`Play film · ${movie.seconds}s — ${movie.title}`}
+        aria-label={`Watch ${movie.title} demo, ${movie.seconds} seconds`}
       >
         <img
           src={src + ".webp"}
@@ -45,9 +45,8 @@ export function Film({ slug, lazy = false }) {
           height="1080"
           loading={lazy ? "lazy" : "eager"}
         />
-        <span className="play">
+        <span aria-hidden="true" className="play">
           <Play size={15} fill="currentColor" />
-          Play film · {movie.seconds}s
         </span>
       </button>
       <dialog
