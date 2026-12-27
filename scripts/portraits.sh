@@ -8,8 +8,10 @@ for n in portrait studio;do
  convert public/$n.webp -strip -resize 500x -quality 85 public/$n-small.webp
 done
 for n in 16 32 48 96 180 192 512; do
+  ring=$(( n < 48 ? 1024 / n : 24 ))
   convert src/assets/Grace.jpeg -auto-orient -crop 416x416+100+0 +repage -strip \
-    -resize "$n" -unsharp 0x0.6+0.65+0 \
+    -resize 1024 -stroke "#ad9470" -strokewidth "$ring" -fill none \
+    -draw "circle 511.5,511.5 511.5,$((ring / 2))" -resize "$n" -unsharp 0x0.6+0.65+0 \
     \( -size 1024x1024 xc:black -fill white -draw 'circle 511.5,511.5 511.5,0' -resize "$n" \) \
     -alpha off -compose CopyOpacity -composite -depth 8 PNG32:public/icons/$n.png
 done
