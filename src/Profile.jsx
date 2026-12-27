@@ -19,7 +19,7 @@ export function OpenSource({ full = false }) {
     return (
       <section className="band" id="open-source">
         <div className="wrap block brief">
-          <h2>Open source</h2>
+          <h2>Open Source</h2>
           <div>
             <p>
               I work with Open Data Ensemble contributors on tools for offline
@@ -27,7 +27,7 @@ export function OpenSource({ full = false }) {
               access and automated release checks.
             </p>
             <a href="/open-source/">
-              View Open Source Work <ArrowUpRight />
+              View contributions <ArrowUpRight />
             </a>
           </div>
         </div>

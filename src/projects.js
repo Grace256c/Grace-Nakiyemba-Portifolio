@@ -160,7 +160,7 @@ export const projects = [
     design:
       "The website introduces ways to get involved before asking visitors to participate. The broader concept includes SMS access for people using basic phones.",
     quality:
-      "The public work demonstrates the web pages. SMS delivery has not been verified.",
+      "The public demo shows the website. SMS delivery has not been verified.",
   },
   {
     slug: "sauti-yo-business",
@@ -211,7 +211,7 @@ export const projects = [
     stack: "React · Vite",
     status: "Website project",
     repo: "Grace256c/essuubi-music-foundation",
-    summary: "A public website introducing the work of a music foundation.",
+    summary: "A public website introducing a music foundation and its programmes.",
     role: "I built the first version of the React website and updated its page title and browser icon.",
     design:
       "I used a static frontend to present foundation information without requiring a visitor account.",

@@ -111,8 +111,8 @@ await render(
 );
 await render(
   "/work/",
-  "Work archive | Grace Nakiyemba",
-  "Explore engineering work by product, technology or discipline, from legal AI to offline learning and network monitoring.",
+  "Projects | Grace Nakiyemba",
+  "Explore projects by technology or discipline, from legal AI to offline learning and network monitoring.",
 );
 await render(
   "/open-source/",

@@ -8,9 +8,9 @@ const resume = "/Grace_Nakiyemba_Resume.pdf";
 const links = [
   ["/", "Home"],
   ["/#about", "About"],
-  ["/work/", "Work"],
-  ["/open-source/", "Open Source"],
+  ["/work/", "Projects"],
   ["/experience/", "Experience"],
+  ["/open-source/", "Open Source"],
   ["/#contact", "Contact"],
 ];
 function Mark() {
@@ -67,7 +67,13 @@ function Header({ path }) {
             <a
               onClick={() => set(false)}
               key={href}
-              aria-current={path === href ? "page" : undefined}
+              aria-current={
+                path === href
+                  ? "page"
+                  : href === "/work/" && path.startsWith(href)
+                    ? "location"
+                    : undefined
+              }
               href={href}
             >
               {title}
@@ -94,7 +100,7 @@ function Hero() {
           </p>
           <div className="actions">
             <a className="button" href="#work">
-              Explore Work <ArrowDown />
+              Explore Projects <ArrowDown />
             </a>
             <a href={resume}>
               View Résumé <ArrowUpRight />
@@ -172,8 +178,8 @@ function Footer() {
         <div className="base">
           <span>© {new Date().getFullYear()} Grace Nakiyemba</span>
           <a href="/#about">About</a>
-          <a href="/work/">Work</a>
-          <a href="/open-source/">Open source</a>
+          <a href="/work/">Projects</a>
+          <a href="/open-source/">Open Source</a>
           <a href="#main">
             Back to top <ArrowUp />
           </a>

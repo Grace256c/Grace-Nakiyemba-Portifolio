@@ -6,7 +6,7 @@ import films from "./films.json";
 export function Featured() {
   return (
     <section id="work" className="wrap block">
-      <h2>Selected work</h2>
+      <h2>Featured Projects</h2>
       <div className="selection">
         {featured.map((p) => (
           <article className="feature" key={p.slug}>
@@ -40,7 +40,7 @@ export function Archive() {
   const results = filterProjects(q, area);
   return (
     <section className="wrap block">
-      <h1>Work archive</h1>
+      <h1>Projects</h1>
       <form
         className="filters"
         onSubmit={(e) => e.preventDefault()}
@@ -114,7 +114,7 @@ export function Study({ p }) {
   return (
     <article className="wrap block study">
       <a href="/work/">
-        <ArrowLeft /> Work archive
+        <ArrowLeft /> Back to Projects
       </a>
       <h1>{p.name}</h1>
       <p className="lead">{p.summary}</p>
