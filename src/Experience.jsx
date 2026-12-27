@@ -4,37 +4,37 @@ import { ArrowUpRight } from "lucide-react";
 const skills = [
   [
     "Software & Backend Engineering",
-    "I design REST APIs in Python with Django REST Framework and FastAPI, and model application data with SQL and PostgreSQL.",
+    "Python, Django REST Framework and FastAPI for REST APIs, with SQL and PostgreSQL for data modelling.",
     "/work/netsage/",
     "NetSage incident APIs",
   ],
   [
     "Frontend & Digital Product Development",
-    "My frontend projects use JavaScript, TypeScript, React and Next.js. I use semantic HTML, CSS and Tailwind to make interfaces usable across screen sizes.",
+    "Responsive interfaces built with React, Next.js, TypeScript, JavaScript, semantic HTML, CSS and Tailwind.",
     "/work/mwalimu/",
     "Mwalimu offline revision",
   ],
   [
     "Applied AI & Data",
-    "I built a retrieval-augmented generation pipeline for legal search. In coursework, I tested agentic AI with tools that query simulated network devices and evaluated how closely answers followed the evidence.",
+    "Retrieval-augmented generation for legal search. Coursework in AI agents, simulated network tools and answer evaluation.",
     "/work/sauti-yo/",
     "Sauti Yo retrieval",
   ],
   [
     "Blockchain & Web3",
-    "My BSV coursework covered protocol design and proof of work. I’m extending that foundation through Ethereum and smart contract study.",
+    "BSV coursework in protocol design and proof of work. Currently studying Ethereum and smart contracts.",
     "#education",
     "Blockchain credentials",
   ],
   [
     "Cloud, Cybersecurity & Emerging Technologies",
-    "My projects include cloud deployment and incident monitoring. I’m also exploring cybersecurity, IoT and embedded programming in C++.",
+    "Cloud deployment and incident monitoring. Exploring cybersecurity, IoT and embedded programming in C++.",
     "/work/netsage/",
     "Network monitoring",
   ],
   [
     "Software Quality & Open-source Collaboration",
-    "I use Git, GitHub and Linux to reproduce issues, review changes and automate tests. My Open Data Ensemble contributions include GitHub Actions checks, release validation and recovery documentation.",
+    "Git, GitHub and Linux for issue reproduction and review. Automated testing, GitHub Actions, release checks and recovery guides.",
     "/open-source/",
     "Contribution evidence",
   ],
@@ -45,13 +45,13 @@ function Capabilities() {
     <div className="capabilities">
       <h3>Technical capabilities</h3>
       {skills.map(([area, detail, href, label]) => (
-        <details key={area}>
-          <summary>{area}</summary>
+        <div key={area}>
+          <h4>{area}</h4>
           <p>{detail}</p>
           <a href={href}>
             {label} <ArrowUpRight />
           </a>
-        </details>
+        </div>
       ))}
     </div>
   );

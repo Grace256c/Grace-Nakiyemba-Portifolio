@@ -928,33 +928,35 @@ main h2,
 }
 .capabilities {
   margin-top: 44px;
-  background: var(--wash);
-  padding: clamp(20px, 3vw, 38px);
-  border-radius: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 28px 36px;
 }
 .capabilities h3 {
-  margin: 0 0 20px;
+  grid-column: 1/-1;
+  margin: 0;
 }
-.capabilities details {
-  border-top: 1px solid #b5c6bc;
-}
-.capabilities summary {
+.capabilities > div {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  list-style: none;
+  flex-direction: column;
+  align-items: start;
 }
-.capabilities summary::after {
-  content: "+";
-  font-size: 21px;
+.capabilities h4 {
+  font-size: 18px;
+  line-height: 1.35;
+  text-wrap: balance;
+  color: var(--forest);
+  margin: 0;
 }
-.capabilities details[open] summary::after {
-  content: "−";
+.capabilities p {
+  margin-bottom: 8px;
 }
 .capabilities a {
-  display: inline-block;
-  padding: 12px 0 20px;
+  margin-top: auto;
+  padding-block: 8px;
+  font-size: 15px;
 }
 #additional .record h3 {
   font-size: 21px;
@@ -998,7 +1000,7 @@ main h2,
   .career h2 {
     margin-bottom: 28px;
   }
-  .career :is(a, summary) {
+  .career a {
     scroll-margin-top: 116px;
   }
 }
@@ -1068,9 +1070,6 @@ footer .social a {
   align-items: start;
   grid-template-columns: max-content 1fr;
   column-gap: 24px;
-}
-.capabilities summary::-webkit-details-marker {
-  display: none;
 }
 .reach [aria-expanded="true"] svg {
   transform: rotate(45deg);
