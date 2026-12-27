@@ -9,9 +9,13 @@ export function Film({ slug, preview = false }) {
   const [state, set] = useState("poster");
   const src = "/media/" + slug,
     poster = src + ".webp";
-  const label = (preview ? "Preview · 7s" : "Play film · "+movie.seconds+"s") + " — " + movie.title;
+  const label =
+    (preview ? "Preview · 7s" : "Play film · " + movie.seconds + "s") +
+    " — " +
+    movie.title;
   useEffect(() => {
-    const video = player.current; const observer = new IntersectionObserver(([entry]) => {
+    const video = player.current;
+    const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) player.current?.pause();
     });
     observer.observe(root.current);
@@ -24,7 +28,7 @@ export function Film({ slug, preview = false }) {
     const video = player.current;
     video.src = src + (preview ? "-preview" : "") + ".mp4";
     set("loading");
-    requestAnimationFrame(()=>video.focus({preventScroll:true}));
+    requestAnimationFrame(() => video.focus({ preventScroll: true }));
     video.play().catch(() => {
       if (video.error) set("error");
       else set("ready");
@@ -84,5 +88,63 @@ export function FilmNotes({ slug }) {
         </p>
       )}
     </details>
+  );
+}
+
+export function Reel() {
+  const dialog = useRef(null),
+    screen = useRef(null);
+  const [failed, setFailed] = useState(false);
+  function open() {
+    const el = screen.current;
+    dialog.current.showModal();
+    setFailed(false);
+    el.src = "/media/reel.mp4";
+    el.play().catch(() => {
+      if (el.error) setFailed(true);
+    });
+  }
+  return (
+    <>
+      <button className="reel" aria-haspopup="dialog" onClick={open}>
+        <span>
+          <Play fill="currentColor" />
+        </span>
+        Play showreel <time dateTime="PT24S">00:24</time>
+      </button>
+      <dialog
+        ref={dialog}
+        aria-label="Engineering showreel"
+        onClose={() => screen.current.pause()}
+      >
+        <div>
+          <strong>Engineering showreel</strong>
+          <button onClick={() => dialog.current.close()}>Close ×</button>
+        </div>
+        <video
+          controls
+          playsInline
+          aria-label="Grace Nakiyemba project highlights"
+          aria-describedby="reel-notes"
+          ref={screen}
+          onPlay={(e) => {
+            if (foreground !== e.currentTarget) foreground?.pause();
+            foreground = e.currentTarget;
+          }}
+          onError={() => setFailed(true)}
+          preload="none"
+        />
+        {failed && (
+          <p role="alert">
+            Video unavailable. Close this window to see the project stills.
+          </p>
+        )}
+        <p id="reel-notes">
+          Sauti Yo’s guided questions, LocalLink’s destination guide, a Mwalimu
+          sample paper, NetSage telemetry, AmaniCare onboarding and the Open
+          Data Ensemble website.
+        </p>
+      </dialog>
+    </>
   );
 }

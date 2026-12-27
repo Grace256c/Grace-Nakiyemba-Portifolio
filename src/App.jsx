@@ -1,3 +1,4 @@
+import { Reel } from "./Film";
 import { useState, useRef } from "react";
 import { ArrowUpRight, ArrowDown, ArrowUp, Menu, X } from "lucide-react";
 import { Contact } from "./Contact";
@@ -114,6 +115,7 @@ function Hero() {
             width="1200"
             height="1630"
           />
+          <Reel />
         </div>
         <div className="rail">
           <span>Open to remote roles and international collaboration</span>
