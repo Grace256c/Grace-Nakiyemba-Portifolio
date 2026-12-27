@@ -1,15 +1,30 @@
 export const projects = [
   {
+    slug: "wano256",
+    demo: "wano256-web.onrender.com",
+    name: "WANO256",
+    areas: ["Travel technology", "Web", "Telecom", "Full-stack engineering"],
+    stack: "React · TypeScript · Django · PostgreSQL",
+    status: "Public tourism pilot",
+    summary:
+      "A digital guide to Uganda’s heritage, with multilingual stories and a QR-linked passport.",
+    role: "I redesigned destination discovery in LocalLink and worked on the attraction and guide listings in WANO256. I added consent and review checks for community listings.",
+    design:
+      "WANO256 links destination pages to QR codes. Opening a story and collecting a passport card are separate actions. The related LocalLink prototype lets a visitor save a story on their device while keeping contact links and feedback online.",
+    quality:
+      "I checked discovery, the Kasubi Tombs QR panel, Luganda story selection and the empty passport on the live site. Collecting a card requires an in-person scan. I also added frontend and Django CI checks to LocalLink.",
+  },
+  {
     slug: "sauti-yo",
     name: "Sauti Yo",
     image: "sauti",
     size: [586, 800],
     alt: "Sauti Yo’s opening prompt inviting a visitor to describe what happened",
     commit: "c1b2cd12dba9eca0108791775d45dd89ec5d9539",
-    areas: ["AI", "Backend", "Telecom"],
+    areas: ["AI", "Backend", "Telecom", "Full-stack engineering"],
     stack: "Django · PostgreSQL · FAISS · React",
     summary:
-      "Legal guidance in Uganda, from a question on a basic phone to an answer grounded in legislation.",
+      "A legal guide that connects everyday questions to relevant passages in Ugandan legislation.",
     repo: "Grace256c/Sauti-Yo",
     status: "Integration testing · Second place, Africa’s Talking",
     role: "I built the legal PDF ingestion pipeline, semantic search and retrieval-augmented generation (RAG). I also worked on the React guidance flow and Django deployment.",
@@ -19,28 +34,13 @@ export const projects = [
       "I wrote regression tests for retrieval with and without neighbouring pages. The team tested USSD end to end in the Africa’s Talking sandbox. Multi-step voice navigation is still under test.",
   },
   {
-    slug: "wano256",
-    demo: "wano256-web.onrender.com",
-    name: "WANO256 / LocalLink",
-    areas: ["Web", "Telecom"],
-    stack: "React · TypeScript · Django · PostgreSQL",
-    status: "Heritage tourism pilot",
-    summary:
-      "Visitors can find a destination, read its story and keep a copy when connectivity drops.",
-    role: "I redesigned destination discovery in LocalLink and worked on the attraction and guide listings in WANO256. I added consent and review checks for community listings.",
-    design:
-      "A visitor can save a story on the device. Contact links and feedback still require a connection. The companion guide keeps the story available without treating a saved provider listing as current. WANO256 also connects physical heritage cards with a digital passport.",
-    quality:
-      "I added CI checks for the frontend and Django with PostgreSQL. The recording uses a local demo story for Lake Bunyonyi and shows it appearing in Saved stories. Community review is pending.",
-  },
-  {
     slug: "mwalimu",
     name: "Mwalimu",
-    areas: ["AI", "Web"],
+    areas: ["Education", "AI", "Web"],
     stack: "Next.js · TypeScript · Prisma · SQLite",
     status: "Education prototype · Third place at a team hackathon",
     summary:
-      "Exam revision organised by level, subject and year, with a study assistant and offline reading for selected material.",
+      "An exam revision app that lets learners find past papers and save selected material for offline study.",
     role: "I registered the service worker, built the offline shell and added controls to save approved revision text. The earlier interface in this recording uses the name Musomesa.",
     design:
       "A revision page can contain both public text and protected papers. I limited saved content to approved text, kept authenticated pages out of the cache and added an explanation when material is missing.",
@@ -54,7 +54,12 @@ export const projects = [
     size: [1338, 554],
     alt: "NetSage landing page for network monitoring and incident response",
     commit: "32c2a4d61b49c61a7110086618a4dfd2a908bde6",
-    areas: ["Backend", "Telecom"],
+    areas: [
+      "Network infrastructure",
+      "Backend",
+      "Telecom",
+      "Full-stack engineering",
+    ],
     stack: "Django REST Framework · React · PostgreSQL",
     summary:
       "A network operations platform that turns telemetry into incidents and keeps affected customers informed by SMS.",
@@ -91,7 +96,7 @@ export const projects = [
     size: [1288, 546],
     alt: "PlayConnect Africa sports discovery homepage",
     commit: "0cfc358825b8d9d23b95e7d8d00eb29a551c92ce",
-    areas: ["Backend", "Telecom"],
+    areas: ["Backend", "Telecom", "Full-stack engineering"],
     stack: "FastAPI · USSD · SMS",
     summary:
       "Athlete profiles and scout discovery for African sports communities, with mobile channels alongside the web app.",
@@ -106,11 +111,11 @@ export const projects = [
   },
   {
     slug: "nyondo",
-    name: "Nyondo Hardware",
+    name: "Nyondo Hardware Management System",
     image: "Nyondo",
     size: [1352, 584],
     alt: "Nyondo Hardware staff sign-in form",
-    areas: ["Backend"],
+    areas: ["Business software", "Backend", "Full-stack engineering"],
     stack: "Django · SQLite",
     demo: "nyondo-hardware-management-system.onrender.com",
     status: "Sign-in required",
@@ -120,7 +125,7 @@ export const projects = [
     design:
       "Customers can deposit money before collecting goods. The system records deposits and pickups separately so staff can follow a balance across visits. Stock receipts also connect products to supplier credit.",
     quality:
-      "The project test plan calls for checking receipt generation and balances after reversals and cancellations. The deployed sign-in screen is public. Operational records require access.",
+      "I checked the dashboard, stock quantities, product details and supplier list in a separate local database with fictional records. The public deployment requires staff sign-in.",
   },
   {
     slug: "videx",
@@ -128,17 +133,16 @@ export const projects = [
     image: "videx",
     size: [406, 424],
     alt: "Videx landing screen with a Join button",
-    areas: ["Backend", "Web"],
+    areas: ["Full-stack engineering", "Backend", "Web"],
     stack: "Django · Tailwind CSS",
-    repo: "Grace256c/CSE-26-03-ST-ASSESSMENT",
     status: "Assessment",
     summary:
-      "A video platform for uploading clips and choosing playback quality.",
+      "A Django video library with thumbnail browsing, uploads and browser playback.",
     role: "I built the Django backend and the web interface for this assessment.",
     design:
-      "The upload flow validates submissions before playback. Thumbnails let viewers browse clips before starting a stream, and the player offers a choice of quality.",
+      "The upload form collects a clip, thumbnail, title, description and quality label. Django stores the video and its metadata. Opening a detail page increments its view count and loads the file in the browser’s native player.",
     quality:
-      "Upload validation is part of the implementation. Playback across bandwidth limits remains a test target.",
+      "I verified the listing, upload form and playback using sample clips in a fresh database. The selected quality describes the uploaded file. The player does not transcode or switch streams.",
   },
   {
     slug: "farm2plate",
@@ -161,7 +165,7 @@ export const projects = [
   {
     slug: "sauti-yo-business",
     name: "Sauti Yo Business",
-    areas: ["AI", "Backend"],
+    areas: ["Business software", "AI", "Backend"],
     stack: "Django REST Framework · React · TypeScript",
     status: "Compliance prototype",
     summary:
@@ -175,7 +179,7 @@ export const projects = [
   {
     slug: "nextchapter",
     name: "NextChapter",
-    areas: ["Telecom", "Backend"],
+    areas: ["Education", "Telecom", "Backend"],
     stack: "Django · PostgreSQL · USSD · SMS",
     status: "Team prototype",
     summary:
@@ -189,7 +193,7 @@ export const projects = [
   {
     slug: "tuviora",
     name: "Tuviora",
-    areas: ["AI", "Web"],
+    areas: ["Business software", "AI", "Web", "Full-stack engineering"],
     stack: "React · Django · QR codes",
     status: "Event management prototype",
     summary:
@@ -223,11 +227,11 @@ export const projects = [
     repo: "John-garang/bulimi-fund",
     summary:
       "A site explaining a cocoa farming support programme for smallholders.",
-    role: "I worked on the About page, including the leadership layout and team listing.",
+    role: "I worked on the About page, leadership layout, homepage imagery and responsive presentation.",
     design:
       "Profiles have different amounts of text. I adjusted their layout so the headings and individual entries remain easy to scan.",
     quality:
-      "The source history records this layout change. My contribution was limited to the website.",
+      "The source history records changes to the page layout and responsive image crops. My contribution was limited to the website.",
   },
   {
     slug: "cleanconnect",
@@ -244,6 +248,7 @@ export const projects = [
       "The documented contribution is the setup guide. Application testing and implementation belong to the wider project team.",
   },
 ];
+export const featured = projects.slice(0, 3);
 export function filterProjects(query, area) {
   return projects.filter(
     (p) =>

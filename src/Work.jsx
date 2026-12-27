@@ -1,41 +1,36 @@
 import { useState } from "react";
 import { ArrowUpRight, ArrowLeft } from "lucide-react";
-import { projects, filterProjects, url } from "./projects";
+import { projects, filterProjects, url, featured } from "./projects";
 import { Film, FilmNotes } from "./Film";
 import films from "./films.json";
 export function Featured() {
   return (
     <section id="work" className="wrap block">
-      <div className="heading">
-        <h2>Selected work</h2>
-        <a href="/work/">
-          All projects <ArrowUpRight />
-        </a>
+      <h2>Selected work</h2>
+      <div className="selection">
+        {featured.map((p) => (
+          <article className="feature" key={p.slug}>
+            <Film slug={p.slug} lazy />
+            <div className="caption">
+              <h3>{p.name}</h3>
+              <p>{p.summary}</p>
+              <div>
+                <a href={url(p)} aria-label={"View Case Study for " + p.name}>
+                  View Case Study <ArrowUpRight />
+                </a>
+                {p.demo && (
+                  <a href={"https://" + p.demo + "/"}>
+                    Live Demo <ArrowUpRight />
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
       </div>
-      {projects.slice(0, 5).map((p, i) => (
-        <article key={p.slug} className={"feature f" + i}>
-          <Film slug={p.slug} preview />
-          <div>
-            <small>
-              0{i + 1} /{" "}
-              {
-                [
-                  "Legal AI",
-                  "Digital heritage",
-                  "Education",
-                  "Network operations",
-                  "Health technology",
-                ][i]
-              }
-            </small>
-            <h3>{p.name}</h3>
-            <p>{p.summary}</p>
-            <a href={url(p)}>
-              View case study <ArrowUpRight />
-            </a>
-          </div>
-        </article>
-      ))}
+      <a className="all" href="/work/">
+        View All Projects <ArrowUpRight />
+      </a>
     </section>
   );
 }
@@ -64,11 +59,21 @@ export function Archive() {
           />
         </label>
         <label>
-          Discipline
+          Category
           <select value={area} onChange={(e) => choose(e.target.value)}>
-            <option value="">All disciplines</option>
+            <option value="">All categories</option>
             {[...new Set(projects.flatMap((p) => p.areas))].map((a) => (
-              <option key={a}>{a}</option>
+              <option key={a} value={a}>
+                {a === "AI"
+                  ? "Applied AI"
+                  : a === "Web"
+                    ? "Web development"
+                    : a === "Telecom"
+                      ? "Telecommunications"
+                      : a === "Backend"
+                        ? "Backend engineering"
+                        : a}
+              </option>
             ))}
           </select>
         </label>
@@ -85,10 +90,7 @@ export function Archive() {
         <article key={p.slug}>
           <a href={url(p)} className="entry">
             <h2>{p.name}</h2>
-            <div>
-              {p.summary}
-              <p>{p.stack}</p>
-            </div>
+            <div>{p.summary}</div>
             <ArrowUpRight />
           </a>
         </article>
@@ -106,7 +108,6 @@ export function Study({ p }) {
       <h1>{p.name}</h1>
       <p className="lead">{p.summary}</p>
       <p>{p.status}</p>
-      <strong>{p.stack}</strong>
       <div className="actions">
         {p.repo && (
           <a href={"https://github.com/" + p.repo}>
@@ -137,23 +138,26 @@ export function Study({ p }) {
           </div>
         )
       )}
-      {[
-        ["My contribution", p.role],
-        ["Design decisions", p.design],
-        ["Quality and outcomes", p.quality],
-      ].map(([title, text], i) => (
-        <section className="row" key={title}>
-          <h2>{title}</h2>
-          <div>
-            <p>{text}</p>
-            {i === 0 && p.commit && (
-              <a href={"https://github.com/" + p.repo + "/commit/" + p.commit}>
-                View commit <ArrowUpRight />
-              </a>
-            )}
-          </div>
-        </section>
-      ))}
+      <section className="row">
+        <h2>My contribution</h2>
+        <div>
+          <p>{p.role}</p>
+          {p.commit && (
+            <a href={"https://github.com/" + p.repo + "/commit/" + p.commit}>
+              View commit <ArrowUpRight />
+            </a>
+          )}
+        </div>
+      </section>
+      <details className="topic">
+        <summary>Architecture and decisions</summary>
+        <strong>{p.stack}</strong>
+        <p>{p.design}</p>
+      </details>
+      <details className="topic">
+        <summary>Testing and outcomes</summary>
+        <p>{p.quality}</p>
+      </details>{" "}
       <a href={url(next)}>
         Next project · {next.name} <ArrowUpRight />
       </a>
