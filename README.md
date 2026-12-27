@@ -16,7 +16,7 @@ node scripts/check-pages.mjs
 npm run preview
 ```
 
-The build runs Vite and then pages.js. Serve dist/ at the domain root. Each work page gets static canonical and social metadata. Use the preview server to verify those tags. Netlify detects the hidden contact schema in index.html. Local preview suppresses delivery. Test delivery after an approved deployment.
+The build runs Vite and then pages.js. Serve dist/ at the domain root. Each project page gets static canonical and social metadata. Use the preview server to verify those tags. Netlify detects the hidden contact schema in index.html. Local preview suppresses delivery. Test delivery after an approved deployment.
 
 ## Content
 
@@ -24,6 +24,7 @@ The build runs Vite and then pages.js. Serve dist/ at the domain root. Each work
 - src/App.jsx contains navigation, the portrait, homepage composition and footer.
 - src/projects.js supplies the ranked archive, case studies and social previews. Keep slugs unique and update screenshot dimensions and alt text together. Keep the first three entries in homepage order.
 - src/Work.jsx renders the index, filters and study template.
+- src/Experience.jsx contains the four timeline sections and six technical capability groups. Keep independent projects, internships, study and community roles distinct.
 - src/Profile.jsx records pull request statuses as a dated snapshot. Verify the state on GitHub before updating the date.
 - src/Contact.jsx handles form submission. Keep the static Netlify fields in sync.
 - src/index.css contains typography, colours and responsive layout. Interactive transitions respect reduced motion settings.

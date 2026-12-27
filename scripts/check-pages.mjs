@@ -20,6 +20,19 @@ for (const u of urls) {
   assert.ok(html.includes('rel="canonical" href="' + u.href + '"'), u.href);
   assert.equal(html.match(/<h1\b/g)?.length, 1, u.href);
   assert.match(html, /name="description" content="[^"]+"/);
+  assert.ok(html.includes('property="og:url" content="' + u.href + '"'));
+  const preview = new URL(
+    html.match(/property="og:image" content="([^"]+)"/)[1],
+  );
+  assert.ok(existsSync("dist" + preview.pathname));
+  const mainNav = html.match(/<nav[^>]*id="links"[^>]*>(.*?)<\/nav>/)[1];
+  assert.equal(mainNav.match(/aria-current/g)?.length, 1);
+  const destination = u.pathname.startsWith("/work/") ? "/work/" : u.pathname;
+  assert.ok(
+    mainNav
+      .match(/<a [^>]*aria-current[^>]*>/)[0]
+      .includes('href="' + destination + '"'),
+  );
   titles.add(html.match(/<title>(.+?)<\/title>/)[1]);
   const players = html.match(/<video\b[^>]*>/g) ?? [];
   assert.equal(players.length, html.match(/<dialog\b/g)?.length ?? 0, u.href);

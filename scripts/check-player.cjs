@@ -35,7 +35,14 @@ const { chromium, firefox } = require("playwright"),
   );
   await p.keyboard.press("Escape");
   assert.equal(await p.getAttribute(".toggle", "aria-expanded"), "false");
-  await p.click("footer button[aria-expanded]");
+  const trigger = p.locator('footer button[aria-controls="message"]');
+  await trigger.focus();
+  await p.keyboard.press("Enter");
+  assert.equal(await trigger.getAttribute("aria-expanded"), "true");
+  assert(await p.locator("#message").isVisible());
+  assert(
+    await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+  );
   await p.click("footer form button");
   assert(await p.evaluate(() => document.activeElement.name === "name"));
   await p.fill("footer [name=name]", "Preview");
@@ -43,6 +50,25 @@ const { chromium, firefox } = require("playwright"),
   await p.fill("footer textarea", "Preview");
   await p.click("footer form button");
   await p.waitForSelector("text=Local preview only");
+  await trigger.click();
+  assert(await p.locator("#message").isHidden());
+  await p.goto(base + "/experience/");
+  for (const id of ["education", "leadership", "additional", "engineering"]) {
+    const link = p.locator('.categories a[href="#' + id + '"]');
+    await link.focus();
+    await p.keyboard.press("Enter");
+    await p.waitForFunction(
+      (key) =>
+        document.querySelector(".categories [aria-current]")?.hash ===
+        "#" + key,
+      id,
+    );
+    assert.equal(await p.locator(".categories [aria-current]").count(), 1);
+  }
+  await p.getByText("Blockchain & Web3", { exact: true }).click();
+  assert(
+    await p.getByText("Blockchain credentials", { exact: true }).isVisible(),
+  );
   await p.goto(base + "/work/");
   await p.fill("input[type=search]", "xyz");
   assert.equal(await p.locator("article").count(), 0);
