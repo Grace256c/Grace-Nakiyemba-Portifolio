@@ -17,7 +17,7 @@ export function Contact() {
         method: "POST",
         body,
       });
-      if (!response.ok) throw new Error();
+      if (!response.ok || response.redirected) throw new Error();
       form.reset();
       setStatus("Thank you. Your message was submitted.");
     } catch {
@@ -41,7 +41,7 @@ export function Contact() {
           Message
           <textarea name="message" rows={5} required />
         </label>
-        <button className="pill" disabled={status === "Sending…"}>
+        <button className="button" disabled={status === "Sending…"}>
           Send message
         </button>
         <p role="status">{status}</p>
