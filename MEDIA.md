@@ -30,7 +30,7 @@ The featured order follows the V4 brief. Sauti Yo, NetSage and PlayConnect have 
 
 Verified public destinations include [WANO256](https://wano256-web.onrender.com/), [AmaniCare](https://amanicare-every-woman.lovable.app/), [PlayConnect](https://playconnect-africa.lovable.app/) and [Nyondo sign-in](https://nyondo-hardware-management-system.onrender.com/). These landing-page checks do not verify every backend service. The old NextChapter URL returned 404. NetSage and Essuubi deployments did not respond reliably. Public source links for AmaniCare and Nyondo remain withheld pending repository hygiene review.
 
-CropXcel, Silent Guard, SenteTrack and SPIRO StudyGuard lack sufficient verified individual contribution evidence. No confidential insurance work appears on the site. The previous branch inventory is historical. The current membership and evidence links are defined in src/projects.js.
+Silent Guard, SenteTrack and SPIRO StudyGuard lack sufficient verified individual contribution evidence. No confidential insurance work appears on the site. The previous branch inventory is historical. The current membership and evidence links are defined in src/projects.js.
 
 ## Local verification
 
