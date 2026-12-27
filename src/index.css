@@ -953,55 +953,178 @@ footer .button:hover {
   }
 }
 
+.career h1 {
+  margin-bottom: clamp(32px, 4vw, 64px);
+}
+.careerBody {
+  display: grid;
+  grid-template-columns: 23% 1fr;
+  gap: 6%;
+  align-items: start;
+}
+.categories {
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 35px;
+  align-items: start;
+  gap: 6px;
+}
+.categories a {
+  font-size: 17px;
+  color: var(--muted);
+}
 .career section {
-  margin-top: clamp(40px, 5vw, 72px);
+  scroll-margin-top: 42px;
+}
+.career section + section {
+  margin-top: 68px;
+  padding-top: 48px;
+  border-top: 1px solid var(--line);
 }
 .career h2 {
-  font-size: clamp(26px, 2.7vw, 37px);
-  margin-bottom: 22px;
+  font-size: clamp(29px, 3vw, 42px);
+  margin-bottom: 35px;
+  text-wrap: pretty;
+}
+.timeline {
+  position: relative;
+  padding-left: 32px;
+}
+.timeline:before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 12px;
+  bottom: 0;
+  width: 1px;
+  background: #c2cfc5;
 }
 .record {
-  display: grid;
-  grid-template-columns: 20% 31% 1fr;
-  gap: 3%;
-  border-top: 1px solid var(--line);
-  padding: 24px 0;
-  align-items: baseline;
+  position: relative;
+  max-width: 68ch;
 }
-.record h3 {
-  font-size: clamp(19px, 1.6vw, 23px);
-  line-height: 1.26;
-  letter-spacing: -0.026em;
+.record + .record {
+  margin-top: 34px;
+}
+.record:before {
+  content: "";
+  position: absolute;
+  left: -32px;
+  top: 7px;
+  border-radius: 50%;
+  width: 11px;
+  height: 11px;
+  background: var(--forest);
+  box-shadow: 0 0 0 5px var(--paper);
+}
+.record h3,
+.capabilities h3 {
+  font-size: clamp(21px, 2vw, 27px);
+  margin: 6px 0;
+  letter-spacing: -0.03em;
 }
 .org {
-  font-size: 15px;
+  font-weight: 630;
+  line-height: 1.45;
   color: var(--forest);
-  margin-top: 5px;
-  font-weight: 570;
 }
-.record p {
-  margin: 0;
+.record p,
+.record ul,
+.capabilities p {
+  margin: 9px 0 0;
   font-size: 16px;
-  line-height: 1.55;
+  line-height: 1.6;
+  max-width: 65ch;
+  color: var(--muted);
 }
-@media (max-width: 900px) {
-  .record {
-    grid-template-columns: 1fr 1fr;
-    gap: 6px 5%;
-  }
-  .record small {
-    grid-column: 1/-1;
-  }
+.record ul {
+  padding-left: 1.2em;
 }
-@media (max-width: 620px) {
-  .record {
+.record small {
+  font-variant-numeric: tabular-nums;
+}
+.record a {
+  white-space: normal;
+}
+.capabilities {
+  margin-top: 44px;
+  background: var(--wash);
+  padding: clamp(20px, 3vw, 38px);
+  border-radius: 12px;
+}
+.capabilities h3 {
+  margin: 0 0 20px;
+}
+.capabilities details {
+  border-top: 1px solid #b5c6bc;
+}
+.capabilities summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  list-style: none;
+}
+.capabilities summary::after {
+  content: "+";
+  font-size: 21px;
+}
+.capabilities details[open] summary::after {
+  content: "−";
+}
+.capabilities a {
+  display: inline-block;
+  padding: 12px 0 20px;
+}
+#additional .record h3 {
+  font-size: 21px;
+}
+#additional .record + .record {
+  margin-top: 24px;
+}
+@media (max-width: 760px) {
+  .careerBody {
     display: block;
-    padding-block: 20px;
   }
-  .record h3 {
-    margin-top: 5px;
+  .categories {
+    z-index: 2;
+    top: 0;
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 0 16px;
+    align-items: center;
+    background: var(--paper);
+    border-block: 1px solid var(--line);
+    margin-bottom: 32px;
+    padding-block: 4px;
   }
-  .record p {
-    margin-top: 10px;
+  .categories a {
+    font-size: 15px;
+    padding-block: 8px;
+  }
+  .career section {
+    scroll-margin-top: 115px;
+  }
+  .career section + section {
+    padding-top: 24px;
+    margin-top: 40px;
+  }
+  .timeline {
+    padding-left: 24px;
+  }
+  .record:before {
+    left: -24px;
+  }
+  .career h2 {
+    margin-bottom: 28px;
+  }
+  .career :is(a, summary) {
+    scroll-margin-top: 116px;
+  }
+}
+@media (max-height: 480px) {
+  .categories {
+    position: static;
   }
 }

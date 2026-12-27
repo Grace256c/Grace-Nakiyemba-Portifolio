@@ -122,7 +122,7 @@ await render(
 await render(
   "/experience/",
   "Experience | Grace Nakiyemba",
-  "Engineering roles, technical training, leadership, speaking and team awards for Grace Nakiyemba.",
+  "Grace Nakiyemba’s engineering projects, technical capabilities, community leadership and credentials in software, AI and blockchain.",
 );
 for (const p of projects)
   await render(

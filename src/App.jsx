@@ -2,7 +2,8 @@ import { useState, useRef, useEffect } from "react";
 import { ArrowUpRight, ArrowDown, ArrowUp, Menu, X } from "lucide-react";
 import { Contact } from "./Contact";
 import { Archive, Study, Featured } from "./Work";
-import { Profile, OpenSource } from "./Profile";
+import { Profile } from "./Experience";
+import { OpenSource } from "./Profile";
 import { projects, url } from "./projects";
 const resume = "/Grace_Nakiyemba_Resume.pdf";
 const links = [

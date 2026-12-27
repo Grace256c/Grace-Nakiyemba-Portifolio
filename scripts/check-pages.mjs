@@ -40,10 +40,10 @@ for (const u of urls) {
       (m) => m[1].replaceAll("&amp;", "&"),
     );
     assert.deepEqual(sections, [
-      "Professional Experience",
-      "Open-source & Technical Collaboration",
-      "Leadership & Facilitation",
-      "Education & Professional Development",
+      "Engineering & Professional Experience",
+      "Leadership & Community",
+      "Education & Credentials",
+      "Additional Professional Experience",
     ]);
   }
   for (const player of players) {
