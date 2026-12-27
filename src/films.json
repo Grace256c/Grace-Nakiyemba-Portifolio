@@ -1,0 +1,68 @@
+{
+  "sauti-yo": {
+    "title": "Sauti Yo",
+    "seconds": 60,
+    "chapters": [
+      "Choose Work & Employment",
+      "Explore a pay dispute",
+      "Select a work arrangement",
+      "Choose action taken so far",
+      "Read the suggested next steps"
+    ]
+  },
+  "wano256": {
+    "title": "WANO256 LocalLink",
+    "seconds": 45,
+    "chapters": [
+      "Search the destination catalogue",
+      "Filter by district",
+      "Open Lake Bunyonyi",
+      "Read and save a demo story",
+      "Find it in Saved stories"
+    ]
+  },
+  "mwalimu": {
+    "title": "Mwalimu / Musomesa",
+    "seconds": 45,
+    "chapters": [
+      "Choose P7 revision",
+      "Select Mathematics",
+      "Open the 2025 sample paper",
+      "Inspect the sample PDF",
+      "Review the study material"
+    ]
+  },
+  "netsage": {
+    "title": "NetSage",
+    "seconds": 45,
+    "chapters": [
+      "Inspect a simulated outage",
+      "Trace infrastructure health",
+      "Compare latency and packet loss",
+      "Review the incident details",
+      "Review active alerts"
+    ]
+  },
+  "amanicare": {
+    "title": "AmaniCare",
+    "seconds": 25,
+    "chapters": [
+      "Public app introduction",
+      "Step through onboarding",
+      "Explore the assistant introduction",
+      "Review available access options",
+      "See the feature-phone option"
+    ]
+  },
+  "open-source": {
+    "title": "Open Data Ensemble",
+    "seconds": 35,
+    "chapters": [
+      "Community website tour",
+      "Explore data synchronisation",
+      "Inspect the analysis tools",
+      "Return to collection",
+      "Open the feedback form"
+    ]
+  }
+}
