@@ -1,4 +1,3 @@
-import { Reel } from "./Film";
 import { useState, useRef } from "react";
 import { ArrowUpRight, ArrowDown, ArrowUp, Menu, X } from "lucide-react";
 import { Contact } from "./Contact";
@@ -11,7 +10,7 @@ const links = [
   ["/#about", "About"],
   ["/work/", "Work"],
   ["/open-source/", "Open Source"],
-  ["/#experience", "Experience"],
+  ["/experience/", "Experience"],
   ["/#contact", "Contact"],
 ];
 function Mark() {
@@ -87,23 +86,21 @@ function Hero() {
     <section className="mast">
       <div className="wrap cover">
         <div className="intro">
+          <h1>Grace Nakiyemba</h1>
           <div className="role">Software &amp; AI Engineer</div>
-          <h1>
-            Grace <br />
-            Nakiyemba<span>.</span>
-          </h1>
           <p>
-            I build full-stack software, from the APIs that connect services to
-            the AI features and interfaces people use every day.
+            I build full-stack applications, design APIs and bring AI into
+            products people can use, from a browser to a basic phone.
           </p>
           <div className="actions">
             <a className="button" href="#work">
-              View work <ArrowDown />
+              Explore Work <ArrowDown />
             </a>
             <a href={resume}>
-              View résumé <ArrowUpRight />
+              View Résumé <ArrowUpRight />
             </a>
           </div>
+          <Social />
         </div>
         <div className="portrait">
           <img
@@ -115,11 +112,6 @@ function Hero() {
             width="1200"
             height="1630"
           />
-          <Reel />
-        </div>
-        <div className="rail">
-          <span>Open to remote roles and international collaboration</span>
-          <Social />
         </div>
       </div>
     </section>
@@ -139,23 +131,15 @@ function About() {
       />
       <div>
         <h2>About me</h2>
-        <p className="lead">
-          I’m Grace, a software engineer who likes working on both sides of an
-          interface.
+        <p>
+          I work across the interface, the API and the data behind it. On Sauti
+          Yo, I built the search pipeline that connects a question in everyday
+          language to a passage of law.
         </p>
         <p>
-          On Sauti Yo, I built a search pipeline that connects everyday
-          questions to passages in legal documents. On NetSage, I worked on the
-          APIs that help an operator trace a network incident.
+          I also write regression tests, review releases and help other
+          contributors reproduce the problems I’m fixing.
         </p>
-        <p>
-          I also contribute to Open Data Ensemble. Reviewing a release, writing
-          a regression test and explaining a fix to another contributor are all
-          part of how I work.
-        </p>
-        <a href="#expertise">
-          Explore my expertise <ArrowDown />
-        </a>
       </div>
     </section>
   );
@@ -167,10 +151,7 @@ function Footer() {
         <div className="closing">
           <div>
             <h2>Get in touch</h2>
-            <p>
-              Have an engineering role or a project in mind? I’d like to hear
-              about the team and the problem you’re working on.
-            </p>
+            <p>I’m open to remote roles and international collaborations.</p>
             <a className="email" href="mailto:gracenakiyemba256@gmail.com">
               gracenakiyemba256@gmail.com <ArrowUpRight />
             </a>
@@ -211,12 +192,27 @@ export default function App({ path = "/" }) {
             <About />
             <Featured />
             <OpenSource />
-            <Profile />
+            <section className="wrap block brief" id="experience">
+              <h2>Experience</h2>
+              <div>
+                <p>
+                  Since 2025, I’ve worked on independent and team projects in
+                  Python, Django and React. My experience includes a remote
+                  Python internship at Codveda Technologies and technical
+                  facilitation with Women Ascension.
+                </p>
+                <a href="/experience/">
+                  Experience and capabilities <ArrowUpRight />
+                </a>
+              </div>
+            </section>
           </>
         ) : path === "/work/" ? (
           <Archive />
         ) : path === "/open-source/" ? (
           <OpenSource full />
+        ) : path === "/experience/" ? (
+          <Profile />
         ) : project ? (
           <Study p={project} />
         ) : (

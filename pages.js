@@ -78,7 +78,7 @@ async function render(path, name, summary, p) {
       thumbnailUrl: image,
       contentUrl: base + "/media/" + slug + ".mp4",
       duration: "PT" + film.seconds + "S",
-      uploadDate: "2026-12-27T13:17:00+03:00",
+      uploadDate: "2026-12-27T13:45:00+03:00",
     };
   const head = is404
     ? '<meta name="robots" content="noindex">'
@@ -118,6 +118,11 @@ await render(
   "/open-source/",
   "Open Data Ensemble contributions | Grace Nakiyemba",
   "Explore Grace’s contributions to software performance, accessibility, synchronisation and automated release testing at Open Data Ensemble.",
+);
+await render(
+  "/experience/",
+  "Experience | Grace Nakiyemba",
+  "Engineering roles, technical training, leadership, speaking and team awards for Grace Nakiyemba.",
 );
 for (const p of projects)
   await render(
