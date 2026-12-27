@@ -1,68 +1,120 @@
 {
-  "sauti-yo": {
-    "title": "Sauti Yo",
-    "seconds": 60,
+  "wano256": {
+    "title": "WANO256",
+    "seconds": 24,
     "chapters": [
-      "Choose Work & Employment",
-      "Explore a pay dispute",
-      "Select a work arrangement",
-      "Choose action taken so far",
-      "Read the suggested next steps"
+      "Discover Uganda",
+      "Browse heritage sites",
+      "Open a story by QR",
+      "Visit the Kasubi Tombs",
+      "Read in Luganda",
+      "Heritage Passport"
     ]
   },
-  "wano256": {
-    "title": "WANO256 LocalLink",
-    "seconds": 45,
+  "sauti-yo": {
+    "title": "Sauti Yo",
+    "seconds": 18,
     "chapters": [
-      "Search the destination catalogue",
-      "Filter by district",
-      "Open Lake Bunyonyi",
-      "Read and save a demo story",
-      "Find it in Saved stories"
+      "Know your rights",
+      "Choose a situation",
+      "Describe a pay dispute",
+      "Review the next steps"
     ]
   },
   "mwalimu": {
-    "title": "Mwalimu / Musomesa",
-    "seconds": 45,
+    "title": "Mwalimu",
+    "seconds": 21,
     "chapters": [
-      "Choose P7 revision",
-      "Select Mathematics",
-      "Open the 2025 sample paper",
-      "Inspect the sample PDF",
-      "Review the study material"
+      "Revision by level",
+      "Choose a subject",
+      "Find a past paper",
+      "Open the sample PDF",
+      "Explore the topics"
     ]
   },
   "netsage": {
     "title": "NetSage",
-    "seconds": 45,
+    "seconds": 18,
     "chapters": [
-      "Inspect a simulated outage",
-      "Trace infrastructure health",
-      "Compare latency and packet loss",
-      "Review the incident details",
-      "Review active alerts"
+      "Monitor a simulated outage",
+      "Locate the shared fault",
+      "Compare network signals",
+      "Review incidents and alerts"
     ]
   },
   "amanicare": {
     "title": "AmaniCare",
-    "seconds": 25,
+    "seconds": 15,
     "chapters": [
-      "Public app introduction",
-      "Step through onboarding",
-      "Explore the assistant introduction",
-      "Review available access options",
-      "See the feature-phone option"
+      "Health information",
+      "Meet the assistant",
+      "See access options"
     ]
   },
   "open-source": {
     "title": "Open Data Ensemble",
-    "seconds": 35,
+    "seconds": 18,
     "chapters": [
-      "Community website tour",
-      "Explore data synchronisation",
-      "Inspect the analysis tools",
-      "Return to collection",
-      "Open the feedback form"
+      "Community website",
+      "Collect in the field",
+      "Synchronise records",
+      "Explore the data"
+    ]
+  },
+  "videx": {
+    "title": "Videx",
+    "seconds": 18,
+    "chapters": [
+      "Enter Videx",
+      "Browse the library",
+      "Prepare an upload",
+      "Play a sample clip"
+    ]
+  },
+  "nyondo": {
+    "title": "Nyondo Hardware",
+    "seconds": 18,
+    "chapters": [
+      "Review the dashboard",
+      "Check stock levels",
+      "Inspect an item",
+      "Find suppliers"
+    ]
+  },
+  "nextchapter": {
+    "title": "NextChapter",
+    "seconds": 15,
+    "chapters": [
+      "Learning beyond school",
+      "Explore the process",
+      "See who it supports"
+    ]
+  },
+  "tuviora": {
+    "title": "Tuviora",
+    "seconds": 15,
+    "chapters": [
+      "Event platform overview",
+      "Plan the event",
+      "Explore the features"
+    ]
+  },
+  "sauti-yo-business": {
+    "title": "Sauti Yo Business",
+    "seconds": 15,
+    "chapters": [
+      "Small business support",
+      "Explore the workflow",
+      "Review legal obligations"
+    ]
+  },
+  "playconnect": {
+    "title": "PlayConnect",
+    "seconds": 15,
+    "chapters": [
+      "Discover the platform",
+      "Explore ways to join",
+      "Connect through sport"
     ]
   }
 }
