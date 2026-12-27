@@ -15,8 +15,9 @@ const links = [
 ];
 function Mark() {
   return (
-    <a className="mark" href="/" aria-label="GN · Grace Nakiyemba home">
-      G<span>N</span>
+    <a className="mark" href="/" aria-label="Grace Nakiyemba home">
+      <img src="/icons/96.png" width="40" height="40" alt="" />
+      <span>Grace Nakiyemba</span>
     </a>
   );
 }
@@ -92,7 +93,9 @@ function Hero() {
     <section className="mast">
       <div className="wrap cover">
         <div className="intro">
-          <h1>Grace Nakiyemba</h1>
+          <h1>
+            <span>Hello, I’m </span>Grace Nakiyemba.
+          </h1>
           <div className="role">Software &amp; AI Engineer</div>
           <p>
             I build software that helps people find answers in complex
@@ -128,25 +131,24 @@ function About() {
     <section id="about" className="wrap block about">
       <img
         src="/studio.webp"
-        srcSet="/studio-small.webp 500w, /studio.webp 940w"
+        srcSet="/studio-small.webp 500w, /studio.webp 810w"
         sizes="(max-width:700px) 88vw, 28vw"
-        width="940"
-        height="1256"
-        alt="Grace at a sunlit desk with a laptop"
+        width="810"
+        height="1080"
+        alt="Grace in a white shirt and dark skirt, standing with one hand on her waist"
         loading="lazy"
       />
       <div>
         <h2>About me</h2>
         <p>
-          When I fix a bug, I want the next contributor to understand it. I
-          document how to reproduce it, write a regression test and explain the
-          trade-offs in review.
+          I trained in Python at Refactory Academy and now study software and AI
+          engineering at Turing College. When I fix a bug, I document how to
+          reproduce it and write a test to catch it if it returns.
         </p>
         <p>
-          I trained in Python at Refactory Academy and now study software and AI
-          engineering at Turing College. As class president at Groundbreaker
-          Talents, I represent my cohort in conversations with the programme
-          team.
+          In code reviews, I explain the choices behind a change. As class
+          president at Groundbreaker Talents, I help classmates raise concerns
+          and keep the cohort informed.
         </p>
       </div>
     </section>
@@ -204,13 +206,12 @@ export default function App({ path = "/" }) {
               <h2>Experience</h2>
               <div>
                 <p>
-                  Since 2025, I’ve worked on independent and team projects in
-                  Python, Django and React. My experience includes a remote
-                  Python internship at Codveda Technologies and technical
-                  facilitation with Women Ascension.
+                  I’ve built Python applications at Codveda Technologies,
+                  supported examination data processing and led STEAM and AI
+                  sessions with Women Ascension.
                 </p>
                 <a href="/experience/">
-                  Experience and capabilities <ArrowUpRight />
+                  View experience <ArrowUpRight />
                 </a>
               </div>
             </section>
