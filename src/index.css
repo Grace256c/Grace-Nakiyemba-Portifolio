@@ -198,9 +198,8 @@ nav a:is(:hover, :focus-visible, [aria-current]) {
   color: var(--forest);
   text-decoration: none;
 }
-nav:has(a:is(:hover, :focus-visible))
-  a[aria-current]:not(:hover, :focus-visible)
-  span::after {
+nav:has(a:focus-visible) a:not(:focus-visible) span::after,
+nav:has(a:hover) a[aria-current]:not(:hover, :focus-visible) span::after {
   transform: scaleX(0);
 }
 @media (prefers-reduced-motion: no-preference) {

@@ -65,27 +65,27 @@ const sections = [
     title: "Engineering & Professional Experience",
     entries: [
       [
-        "2025 – Present",
-        "Software engineer",
-        "Independent and team projects",
-        <p>
-          From API design to release testing, I develop web applications and
-          coordinate delivery with other engineers. Recent projects include a
-          legal search tool and an offline revision app.{" "}
-          <a href="/work/">
-            Explore projects <ArrowUpRight />
+        "2026 – Present",
+        "Open-source contributor",
+        "Open Data Ensemble",
+        <p key="ode">
+          Collaborate with maintainers to test offline data collection software
+          across platforms.{" "}
+          <a href="/open-source/">
+            Review contributions <ArrowUpRight />
           </a>
         </p>,
       ],
       [
-        "2026 – Present",
-        "Open-source contributor",
-        "Open Data Ensemble",
-        <p>
-          I contribute to software for offline data collection, working with
-          maintainers to test changes across platforms.{" "}
-          <a href="/open-source/">
-            Review contributions <ArrowUpRight />
+        "2025 – Present",
+        "Software engineer",
+        "Independent and team projects",
+        <p key="projects">
+          Develop web applications from API design through release testing.
+          Recent projects include a legal search tool and an offline revision
+          app.{" "}
+          <a href="/work/">
+            Explore projects <ArrowUpRight />
           </a>
         </p>,
       ],
@@ -167,10 +167,10 @@ const sections = [
         "Oct 2026",
         "Blockchain certifications",
         "Higher Learning by BSV Association",
-        <ul>
-          <li>14 Oct · Introduction to Blockchain Technology</li>
-          <li>19 Oct · BSV Basics: Protocol and Design</li>
+        <ul key="bsv">
           <li>20 Oct · Proof-of-Work: The Only Viable Consensus Mechanism</li>
+          <li>19 Oct · BSV Basics: Protocol and Design</li>
+          <li>14 Oct · Introduction to Blockchain Technology</li>
         </ul>,
       ],
       [
@@ -189,7 +189,7 @@ const sections = [
         "2026",
         "Project Planning & Management",
         "University of Virginia",
-        "Professional development coursework in project planning.",
+        "Short course in planning and managing projects.",
       ],
       [
         "2025",

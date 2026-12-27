@@ -83,7 +83,7 @@ export const projects = [
       "A women’s health prototype for asking questions through a feature phone without a mobile data plan.",
     demo: "amanicare-every-woman.lovable.app",
     status: "First place · Africa’s Talking Women in Tech",
-    role: "I worked on the backend architecture and the data used for reminders.",
+    role: "My contribution focused on the backend architecture and the records that drive reminders.",
     design:
       "A short USSD session has to accommodate registration as well as questions. An Africa’s Talking webhook receives menu responses. FastAPI routes delegate to services that use profile context and a separate data access layer.",
     quality:
@@ -138,7 +138,7 @@ export const projects = [
     status: "Assessment",
     summary:
       "A Django video library with thumbnail browsing, uploads and browser playback.",
-    role: "I built the Django backend and the web interface for this assessment.",
+    role: "I developed the Django backend and the interface for browsing, uploading and playing videos.",
     design:
       "The upload form collects a clip, thumbnail, title, description and quality label. Django stores the video and its metadata. Opening a detail page increments its view count and loads the file in the browser’s native player.",
     quality:
@@ -170,7 +170,7 @@ export const projects = [
     status: "Compliance prototype",
     summary:
       "A legal information service for small businesses navigating compliance questions in Uganda.",
-    role: "I worked on collecting legal sources, diagnosing PDF extraction issues and recording provenance for review.",
+    role: "I collected legal sources, investigated PDF extraction errors and documented where each source came from so reviewers could check it.",
     design:
       "A readable document can still be the wrong authority for a question. The ingestion workflow keeps a record of the source and separates candidate material from reviewed material.",
     quality:
@@ -184,7 +184,7 @@ export const projects = [
     status: "Team prototype",
     summary:
       "A learning service for students who leave school and want a route back into education.",
-    role: "I worked on sign-in, session recovery and restoring lesson content after interrupted requests.",
+    role: "My changes covered sign-in, session recovery and restoring lessons after interrupted requests.",
     design:
       "When a learner switches accounts, an older request may finish late. I guarded against stale sign-in responses and hid private views while logout was pending.",
     quality:
@@ -198,7 +198,7 @@ export const projects = [
     status: "Event management prototype",
     summary:
       "Tools for organisers to plan events, check in participants and review feedback.",
-    role: "I revised completed-event views and added the origin of feedback analysis to the interface.",
+    role: "I updated the views for past events so organisers could see the source of the feedback analysis.",
     design:
       "The event summary needs to show what participants said and how the analysis was produced. I separated analysis provenance from event details and made existing summaries easier to find.",
     quality:
@@ -211,7 +211,8 @@ export const projects = [
     stack: "React · Vite",
     status: "Website project",
     repo: "Grace256c/essuubi-music-foundation",
-    summary: "A public website introducing a music foundation and its programmes.",
+    summary:
+      "A public website introducing a music foundation and its programmes.",
     role: "I built the first version of the React website and updated its page title and browser icon.",
     design:
       "I used a static frontend to present foundation information without requiring a visitor account.",
@@ -227,7 +228,7 @@ export const projects = [
     repo: "John-garang/bulimi-fund",
     summary:
       "A site explaining a cocoa farming support programme for smallholders.",
-    role: "I worked on the About page, leadership layout, homepage imagery and responsive presentation.",
+    role: "I contributed to the About page, the leadership layout and the way homepage images adapt to smaller screens.",
     design:
       "Profiles have different amounts of text. I adjusted their layout so the headings and individual entries remain easy to scan.",
     quality:
