@@ -89,7 +89,18 @@ export function Archive() {
       {results.map((p) => (
         <article key={p.slug}>
           <a href={url(p)} className="entry">
-            <h2>{p.name}</h2>
+            <div className="listing">
+              {films[p.slug] && (
+                <img
+                  src={"/media/" + p.slug + "-thumb.webp"}
+                  width="128"
+                  height="72"
+                  loading="lazy"
+                  alt=""
+                />
+              )}
+              <h2>{p.name}</h2>
+            </div>
             <div>{p.summary}</div>
             <ArrowUpRight />
           </a>
