@@ -122,8 +122,9 @@ function Hero() {
           </h1>
           <div className="role">Software &amp; AI Engineer</div>
           <p>
-            I build full-stack applications and use AI to help people search
-            complex information and trace answers back to their sources.
+            I develop reliable software systems and intelligent digital
+            solutions, combining technical expertise, thoughtful problem-solving
+            and a commitment to building functional, maintainable products.
           </p>
           <div className="actions">
             <a className="button" href="#work">
@@ -165,17 +166,19 @@ function About() {
       <div>
         <h2>About me</h2>
         <p>
-          I design APIs and interfaces together, paying particular attention to
-          what happens when data is incomplete or a connection drops.
+          My professional background spans software engineering, artificial
+          intelligence and open-source development. I build full-stack
+          applications and backend systems with an emphasis on reliability,
+          maintainability and thoughtful user experiences.
         </p>
         <p>
-          As an open-source contributor, I turn bug reports into regression
-          tests. As a team lead and facilitator, I explain engineering
-          trade-offs so colleagues can make informed decisions.
+          Leading project teams and facilitating technical discussions have
+          shaped how I work with others. I listen to different perspectives,
+          explain trade-offs and help teams agree on practical solutions.
         </p>
         <p>
-          Alongside applied AI, I’m studying blockchain and Web3, with a focus
-          on how distributed systems establish trust.
+          My professional interests extend to blockchain, Web3, cloud computing,
+          cybersecurity and data analytics.
         </p>
       </div>
     </section>
