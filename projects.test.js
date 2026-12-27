@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
-import { projects, filterProjects } from "./src/projects.js";
+import { projects, filterProjects, featured } from "./src/projects.js";
 test("case studies have unique URLs and local product images", () => {
   assert.equal(new Set(projects.map((p) => p.slug)).size, projects.length);
   for (const p of projects) {
@@ -29,21 +29,24 @@ test("resume and brand assets remain available", () => {
 import films from "./src/films.json" with { type: "json" };
 test("featured order and playable assets", () => {
   assert.deepEqual(
-    projects.slice(0, 5).map((p) => p.slug),
-    ["sauti-yo", "wano256", "mwalimu", "netsage", "amanicare"],
+    featured.map((p) => p.slug),
+    ["wano256", "sauti-yo", "mwalimu"],
   );
   for (const slug of [
-    ...projects.slice(0, 5).map((p) => p.slug),
+    ...featured.map((p) => p.slug),
     "open-source",
+    "videx",
+    "nyondo",
+    ...Object.keys(films),
   ]) {
     assert.ok(films[slug].chapters.length);
-    for (const suffix of [".mp4", "-preview.mp4", ".webp"])
+    assert.ok(films[slug].seconds >= 15 && films[slug].seconds <= 30);
+    for (const suffix of [".mp4", ".webp"])
       assert.ok(existsSync("public/media/" + slug + suffix));
   }
 });
-test("showreel, portrait sources and app icons are present", () => {
+test("portrait sources and app icons are present", () => {
   for (const path of [
-    "media/reel.mp4",
     "portrait.webp",
     "portrait-mid.webp",
     "portrait-small.webp",
@@ -53,4 +56,20 @@ test("showreel, portrait sources and app icons are present", () => {
     ...[16, 32, 48, 96, 180, 192, 512].map((n) => "icons/" + n + ".png"),
   ])
     assert.ok(existsSync("public/" + path));
+});
+test("every film belongs to a published study or Open Data Ensemble", () => {
+  for (const slug of Object.keys(films)) {
+    assert.ok(
+      slug === "open-source" || projects.some((p) => p.slug === slug),
+      slug,
+    );
+  }
+});
+test("each archive category returns exactly its members", () => {
+  for (const area of new Set(projects.flatMap((p) => p.areas))) {
+    assert.deepEqual(
+      filterProjects("", area),
+      projects.filter((p) => p.areas.includes(area)),
+    );
+  }
 });
