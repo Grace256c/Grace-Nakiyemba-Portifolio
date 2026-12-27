@@ -35,7 +35,7 @@ const { chromium, firefox } = require("playwright"),
   );
   await p.keyboard.press("Escape");
   assert.equal(await p.getAttribute(".toggle", "aria-expanded"), "false");
-  await p.click("footer summary");
+  await p.click("footer button[aria-expanded]");
   await p.click("footer form button");
   assert(await p.evaluate(() => document.activeElement.name === "name"));
   await p.fill("footer [name=name]", "Preview");

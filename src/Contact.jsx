@@ -1,11 +1,13 @@
 import { useState } from "react";
-export function Contact() {
+import { Plus, ArrowUpRight } from "lucide-react";
+export function Contact({ resume }) {
+  const [open, setOpen] = useState(false);
   const [status, setStatus] = useState("");
   async function send(event) {
     event.preventDefault();
     const form = event.currentTarget;
     if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
-      setStatus("Local preview only. Please use the email link above.");
+      setStatus("Local preview only. Please email me directly.");
       return;
     }
     setStatus("Sending…");
@@ -21,13 +23,31 @@ export function Contact() {
       form.reset();
       setStatus("Thank you. Your message was submitted.");
     } catch {
-      setStatus("Submission failed. Please use the email link above.");
+      setStatus("Submission failed. Please email me directly.");
     }
   }
   return (
-    <details>
-      <summary>Send a message</summary>
-      <form name="portfolio-contact" method="POST" onSubmit={send}>
+    <>
+      <button
+        type="button"
+        className="button"
+        aria-expanded={open}
+        aria-controls="message"
+        onClick={() => setOpen(!open)}
+      >
+        Get in Touch <Plus aria-hidden="true" />
+      </button>
+      <a href={resume}>
+        View Résumé <ArrowUpRight />
+      </a>
+      <form
+        id="message"
+        hidden={!open}
+        aria-label="Send a message"
+        name="portfolio-contact"
+        method="POST"
+        onSubmit={send}
+      >
         <input type="hidden" name="form-name" value="portfolio-contact" />
         <label>
           Name
@@ -46,6 +66,6 @@ export function Contact() {
         </button>
         <p role="status">{status}</p>
       </form>
-    </details>
+    </>
   );
 }

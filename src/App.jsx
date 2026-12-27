@@ -184,32 +184,49 @@ function About() {
 function Footer() {
   return (
     <footer id="contact">
-      <div className="wrap block">
+      <div className="wrap">
         <div className="closing">
-          <div>
-            <h2>Get in touch</h2>
-            <p>I’m open to remote roles and international collaborations.</p>
-            <a className="email" href="mailto:gracenakiyemba256@gmail.com">
-              gracenakiyemba256@gmail.com <ArrowUpRight />
-            </a>
+          <div className="invitation">
+            <h2>Let’s connect.</h2>
+            <p>
+              I’m open to remote software engineering roles and international
+              collaborations. If you have a project in mind, I’d love to hear
+              about it.
+            </p>
+            <div className="reach">
+              <Contact resume={resume} />
+            </div>
           </div>
-          <Contact />
+          <div className="explore">
+            <h3>Explore</h3>
+            {links.slice(1, 5).map(([href, title]) => (
+              <a key={href} href={href}>
+                {title}
+              </a>
+            ))}
+          </div>
+          <div className="connect">
+            <h3>Connect</h3>
+            <a href="mailto:gracenakiyemba256@gmail.com">
+              gracenakiyemba256@gmail.com
+            </a>
+            <Social />
+          </div>
         </div>
         <div className="signature">
-          <div>
-            Grace Nakiyemba<small>Software &amp; AI Engineer</small>
+          <div className="identity">
+            <img
+              src="/icons/180.png"
+              alt=""
+              width="54"
+              height="54"
+              loading="lazy"
+            />
+            <div>
+              Grace Nakiyemba<small>Software &amp; AI Engineer</small>
+            </div>
           </div>
-          <Social />
-          <a href={resume}>
-            Résumé <ArrowUpRight />
-          </a>
-        </div>
-        <div className="base">
-          <span>© {new Date().getFullYear()} Grace Nakiyemba</span>
-          <a href="/#about">About</a>
-          <a href="/work/">Projects</a>
-          <a href="/experience/">Experience</a>
-          <a href="/open-source/">Open Source</a>
+          <small>© {new Date().getFullYear()} Grace Nakiyemba</small>
           <a href="#main">
             Back to top <ArrowUp />
           </a>

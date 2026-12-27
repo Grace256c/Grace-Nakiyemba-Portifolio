@@ -131,7 +131,6 @@ header nav,
 .actions,
 .social,
 .signature,
-.base,
 .filters,
 .pr {
   display: flex;
@@ -171,8 +170,7 @@ header nav {
   gap: clamp(17px, 2.5vw, 38px);
 }
 nav a,
-.social a,
-.base a {
+.social a {
   font-weight: 570;
   padding-block: 10px;
 }
@@ -307,8 +305,7 @@ nav:has(a:is(:hover, :focus-visible))
   outline-offset: 7px;
 }
 .about,
-.brief,
-.closing {
+.brief {
   display: grid;
   align-items: center;
   grid-template-columns: 32% 1fr;
@@ -473,8 +470,7 @@ html:has(.cinema[open]) {
 .band {
   background: var(--wash);
 }
-.brief,
-.closing {
+.brief {
   align-items: baseline;
 }
 .brief p {
@@ -603,74 +599,6 @@ select,
 .filters button {
   height: 52px;
 }
-footer {
-  background: var(--forest);
-  color: white;
-}
-footer .block {
-  padding-bottom: 24px;
-}
-footer a,
-footer .social a {
-  color: white;
-}
-footer a:hover,
-footer .social a:hover {
-  color: #f3d7ab;
-}
-footer p,
-footer small {
-  color: var(--wash);
-}
-.closing {
-  grid-template-columns: 1fr 34%;
-  gap: 6%;
-}
-.email {
-  font-size: clamp(19px, 2vw, 30px);
-  letter-spacing: -0.03em;
-}
-footer details {
-  border-block: 1px solid #738c80;
-}
-footer summary {
-  padding-block: 18px;
-  font-size: 17px;
-}
-footer label {
-  margin-bottom: 16px;
-}
-footer .button {
-  background: var(--paper);
-  color: var(--ink);
-}
-.signature,
-.base {
-  border-top: 1px solid #59766d;
-  font-size: 14px;
-}
-.signature {
-  margin-top: 52px;
-  padding-block: 30px;
-}
-.signature > div:first-child {
-  font-size: 24px;
-  font-weight: 690;
-  letter-spacing: -0.04em;
-  margin-right: auto;
-}
-.signature small {
-  display: block;
-  font-weight: 480;
-  letter-spacing: 0;
-}
-.base {
-  padding-top: 18px;
-  color: var(--wash);
-}
-.base span {
-  margin-right: auto;
-}
 @media (prefers-reduced-motion: no-preference) {
   .button,
   .play,
@@ -735,9 +663,6 @@ footer .button {
     grid-template-columns: 55% 1fr;
     gap: 4%;
   }
-  .closing {
-    grid-template-columns: 1fr 35%;
-  }
 }
 @media (max-width: 700px) {
   .cover,
@@ -745,7 +670,6 @@ footer .button {
   .brief,
   .feature:first-child,
   .selection,
-  .closing,
   .row,
   .filters,
   .pr {
@@ -831,56 +755,12 @@ footer .button {
     display: block;
     margin-top: 6px;
   }
-  .email {
-    font-size: 5vw;
-  }
-  footer details {
-    margin-top: 25px;
-  }
-  .signature,
-  .base {
-    flex-wrap: wrap;
-    gap: 8px 18px;
-  }
-  .signature {
-    margin-top: 36px;
-    padding: 22px 0;
-  }
-  .signature > div:first-child {
-    width: 100%;
-  }
-  .base {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 0 6px;
-    padding-top: 12px;
-  }
-  .base span {
-    grid-area: 3/1;
-    font-size: 12px;
-  }
-  .base a:nth-child(odd),
-  .base a:last-child {
-    text-align: right;
-  }
-  .base a:last-child {
-    grid-area: 3/2;
-    font-size: 13px;
-  }
-  .base span,
-  .base a:last-child {
-    margin-top: 12px;
-  }
 }
-
 main h2,
 .mark {
   color: var(--forest);
 }
 
-footer .button:hover {
-  background: var(--wash);
-}
 .portrait {
   max-width: 380px;
   justify-self: center;
@@ -1127,4 +1007,229 @@ footer .button:hover {
   .categories {
     position: static;
   }
+}
+
+footer {
+  background: var(--forest);
+  color: var(--paper);
+}
+.closing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: clamp(36px, 7vw, 126px);
+  padding-block: clamp(40px, 5vw, 74px);
+}
+.invitation h2 {
+  font-size: clamp(40px, 4.6vw, 68px);
+  letter-spacing: -0.055em;
+}
+.invitation p {
+  color: var(--wash);
+  font-size: 17px;
+  max-width: 45ch;
+  margin: 16px 0 24px;
+}
+footer a,
+footer .social a {
+  color: var(--paper);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 42px;
+  font-size: 15px;
+}
+footer a:hover,
+footer .social a:hover {
+  color: #f4dbb7;
+}
+.closing h3 {
+  font-size: 17px;
+  color: #efd5ae;
+  letter-spacing: 0;
+  margin: 10px 0 15px;
+}
+.explore,
+.connect,
+footer .social {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0;
+}
+.connect a {
+  overflow-wrap: anywhere;
+  font-weight: 560;
+}
+footer .social a {
+  padding: 5px 0;
+}
+.reach {
+  display: grid;
+  align-items: start;
+  grid-template-columns: max-content 1fr;
+  column-gap: 24px;
+}
+.capabilities summary::-webkit-details-marker {
+  display: none;
+}
+.reach [aria-expanded="true"] svg {
+  transform: rotate(45deg);
+}
+.reach > a {
+  grid-area: 1/2;
+  align-self: center;
+}
+footer .button {
+  background: var(--paper);
+  color: var(--forest);
+  gap: 10px;
+  padding: 12px 18px;
+  font-size: 15px;
+}
+footer .button:hover {
+  background: var(--wash);
+}
+footer form {
+  grid-area: 2/1/3/-1;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  gap: 12px;
+  padding-top: 22px;
+}
+footer form label {
+  display: block;
+}
+footer form input,
+footer form textarea {
+  width: 100%;
+  max-width: 100%;
+  resize: vertical;
+}
+footer form :is(input, textarea):focus-visible {
+  outline-color: var(--paper);
+  outline-offset: 2px;
+}
+footer form button {
+  justify-self: start;
+}
+footer form p[role="status"] {
+  margin: 0;
+}
+footer form p:empty {
+  display: none;
+}
+.signature {
+  border-top: 1px solid #ffffff40;
+  padding-block: 25px;
+  gap: 20px;
+}
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 19px;
+  line-height: 1.4;
+  font-weight: 680;
+  letter-spacing: -0.025em;
+}
+.signature small {
+  display: block;
+  font-size: 14px;
+  color: var(--wash);
+  font-weight: 480;
+  letter-spacing: 0;
+}
+.signature > a {
+  font-size: 14px;
+}
+@media (max-width: 960px) {
+  .closing {
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+  }
+  .invitation {
+    grid-column: 1/-1;
+  }
+  .invitation p {
+    max-width: 58ch;
+  }
+  .reach {
+    max-width: 540px;
+  }
+}
+@media (max-width: 700px) {
+  .signature {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+  }
+  .identity {
+    grid-column: 1/-1;
+  }
+  .signature small {
+    font-size: 13px;
+  }
+  .closing {
+    grid-template-columns: auto 1fr;
+    gap: 18px 24px;
+  }
+  .closing h3 {
+    margin-bottom: 8px;
+  }
+  .connect > a {
+    display: block;
+    padding: 8px 0;
+    min-height: 0;
+  }
+  .connect {
+    min-width: 0;
+  }
+  .invitation p {
+    font-size: 16px;
+  }
+}
+@media (max-width: 450px) {
+  .reach {
+    column-gap: 14px;
+  }
+  .reach > a,
+  footer .button {
+    font-size: 14px;
+  }
+  footer .button {
+    padding-inline: 12px;
+  }
+  .closing {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .explore {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .explore h3 {
+    grid-column: 1/-1;
+  }
+  footer .social {
+    flex-direction: row;
+    gap: 24px;
+  }
+  .signature {
+    gap: 12px 4px;
+  }
+  .signature > a {
+    font-size: 13px;
+  }
+}
+
+.career section:focus-visible {
+  outline: none;
+}
+.career section:focus-visible h2 {
+  text-decoration: underline;
+  text-decoration-color: var(--champagne);
+  text-underline-offset: 5px;
+  text-decoration-thickness: 2px;
 }
