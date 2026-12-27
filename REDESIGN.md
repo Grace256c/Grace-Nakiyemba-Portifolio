@@ -12,14 +12,14 @@ Home → selected work → /work/ with search and discipline selector → /work/
 
 Editorial ratings out of five in order of complexity, authorship evidence, maturity, relevance and recognition. Multiply by 6, 5, 4, 3 and 2. A zero for recognition means no award counted. Ratings describe evidence, not usage. See data module for repository and deployment links.
 
-|Product|Ratings|Total|Evidence|
-|---|---|---|---|
-|Sauti Yo|5 5 4 5 0|86|02eb9db FAISS, 45b5fdd generation, c1b2cd1 tests|
-|NetSage|5 5 4 5 0|86|a6043a7 API, e772a98 simulator, 32c2a4d risk|
-|AmaniCare|4 4 3 4 5|78|f429c52 architecture, 9572435 reminders, existing portfolio first-place credit|
-|PlayConnect|4 5 3 4 0|73|748556a services, 0cfc358 integration|
-|Nyondo|4 5 3 4 0|73|4d8b71b roles, 64c479d dashboard|
-|Videx|3 3 2 3 0|50|61973e7 backend and frontend|
-|Farm2Plate Connect|2 4 2 3 0|49|86ecdb6 participation page, 48f4ff0 pages|
+| Product            | Ratings   | Total | Evidence                                                                       |
+| ------------------ | --------- | ----- | ------------------------------------------------------------------------------ |
+| Sauti Yo           | 5 5 4 5 0 | 86    | 02eb9db FAISS, 45b5fdd generation, c1b2cd1 tests                               |
+| NetSage            | 5 5 4 5 0 | 86    | a6043a7 API, e772a98 simulator, 32c2a4d risk                                   |
+| AmaniCare          | 4 4 3 4 5 | 78    | f429c52 architecture, 9572435 reminders, existing portfolio first-place credit |
+| PlayConnect        | 4 5 3 4 0 | 73    | 748556a services, 0cfc358 integration                                          |
+| Nyondo             | 4 5 3 4 0 | 73    | 4d8b71b roles, 64c479d dashboard                                               |
+| Videx              | 3 3 2 3 0 | 50    | 61973e7 backend and frontend                                                   |
+| Farm2Plate Connect | 2 4 2 3 0 | 49    | 86ecdb6 participation page, 48f4ff0 pages                                      |
 
 Tie breaks favour distinct access patterns. No demo inferred from deployment configuration. Nyondo requires login. See live PR pages for current state. Recheck before publication.
