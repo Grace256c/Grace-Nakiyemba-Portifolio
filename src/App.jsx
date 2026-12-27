@@ -219,10 +219,10 @@ function Footer() {
         <div className="signature">
           <div className="identity">
             <img
-              src="/icons/180.png"
+              src="/icons/96.png"
               alt=""
-              width="54"
-              height="54"
+              width="48"
+              height="48"
               loading="lazy"
             />
             <div>
