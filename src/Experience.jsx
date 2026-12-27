@@ -90,22 +90,10 @@ const sections = [
         </p>,
       ],
       [
-        "21 May – 21 Jun 2026",
+        "21 May – 21 June 2026",
         "Python development intern",
         "Codveda Technologies · Remote",
         "Developed and tested a blog, a student records system and a task manager, with particular attention to data handling and debugging.",
-      ],
-      [
-        "2026",
-        "Project lead and Scrum Master",
-        "KaCyber SafeMove · Code Queen hackathon",
-        "Coordinated an eight-person team on a cybersecurity prototype that earned first place in the Cohort 14 hackathon.",
-      ],
-      [
-        "2026",
-        "Software development participant",
-        "ioTec She Builds Code Camp",
-        "Resolved dependency issues and verified builds for a React and TypeScript application backed by Convex.",
       ],
     ],
   },
@@ -118,7 +106,7 @@ const sections = [
         "Nov 2026 – Present",
         "Community Council member",
         "Open Data Ensemble",
-        "Joined the council in November and facilitated the 2 December discussion on collaboration across the project.",
+        "Facilitated the 2 December council discussion on how contributors collaborate across the project.",
       ],
       [
         "Aug 2026 – Present",
@@ -184,6 +172,12 @@ const sections = [
         "Software Engineering with Python",
         "Refactory Academy",
         "Completed the certificate programme in Python application development.",
+      ],
+      [
+        "2026",
+        "Software development participant",
+        "ioTec She Builds Code Camp",
+        "Resolved dependency issues and verified builds for a React and TypeScript application backed by Convex.",
       ],
       [
         "2026",
@@ -293,7 +287,19 @@ export function Profile() {
                   </article>
                 ))}
               </div>
-              {id === "engineering" && <Capabilities />}
+              {id === "engineering" && (
+                <>
+                  <aside className="recognition">
+                    <h3>Project recognition</h3>
+                    <p>
+                      At the 2026 Code Queen hackathon, I led the eight-person
+                      KaCyber SafeMove team as Scrum Master. Our cybersecurity
+                      prototype won first place in Cohort 14.
+                    </p>
+                  </aside>
+                  <Capabilities />
+                </>
+              )}
             </section>
           ))}
         </div>
