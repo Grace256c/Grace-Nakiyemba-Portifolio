@@ -89,8 +89,8 @@ function Hero() {
           <h1>Grace Nakiyemba</h1>
           <div className="role">Software &amp; AI Engineer</div>
           <p>
-            I build full-stack applications, design APIs and bring AI into
-            products people can use, from a browser to a basic phone.
+            I build software that helps people find answers in complex
+            information, from legal documents to network alerts.
           </p>
           <div className="actions">
             <a className="button" href="#work">
@@ -105,12 +105,12 @@ function Hero() {
         <div className="portrait">
           <img
             src="/portrait.webp"
-            srcSet="/portrait-small.webp 500w, /portrait-mid.webp 760w, /portrait.webp 1200w"
-            sizes="(max-width:700px) 88vw, 38vw"
-            alt="Grace Nakiyemba wearing glasses and a black polo shirt"
+            srcSet="/portrait-small.webp 500w, /portrait-mid.webp 400w, /portrait.webp 616w"
+            sizes="(max-width:700px) min(68vw, 314px), min(32vw, 380px)"
+            alt="Grace Nakiyemba in a lilac shirt"
             fetchPriority="high"
-            width="1200"
-            height="1630"
+            width="616"
+            height="646"
           />
         </div>
       </div>
@@ -132,13 +132,15 @@ function About() {
       <div>
         <h2>About me</h2>
         <p>
-          I work across the interface, the API and the data behind it. On Sauti
-          Yo, I built the search pipeline that connects a question in everyday
-          language to a passage of law.
+          When I fix a bug, I want the next contributor to understand it. I
+          document how to reproduce it, write a regression test and explain the
+          trade-offs in review.
         </p>
         <p>
-          I also write regression tests, review releases and help other
-          contributors reproduce the problems I’m fixing.
+          I trained in Python at Refactory Academy and now study software and AI
+          engineering at Turing College. As class president at Groundbreaker
+          Talents, I represent my cohort in conversations with the programme
+          team.
         </p>
       </div>
     </section>
