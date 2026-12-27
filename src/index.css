@@ -813,12 +813,30 @@ footer .button {
     margin-top: 36px;
     padding: 22px 0;
   }
-  .signature > div:first-child,
-  .base span {
+  .signature > div:first-child {
     width: 100%;
   }
+  .base {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 6px;
+    padding-top: 12px;
+  }
+  .base span {
+    grid-area: 3/1;
+    font-size: 12px;
+  }
+  .base a:nth-child(odd),
   .base a:last-child {
-    width: 100%;
+    text-align: right;
+  }
+  .base a:last-child {
+    grid-area: 3/2;
+    font-size: 13px;
+  }
+  .base span,
+  .base a:last-child {
+    margin-top: 12px;
   }
 }
 
@@ -892,7 +910,7 @@ footer .button:hover {
     padding-inline: 12px;
   }
 }
-@media (max-width: 389px) {
+@media (max-width: 359px) {
   .mark span {
     display: none;
   }

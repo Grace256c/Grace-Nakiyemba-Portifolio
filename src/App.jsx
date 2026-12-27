@@ -181,6 +181,7 @@ function Footer() {
           <span>© {new Date().getFullYear()} Grace Nakiyemba</span>
           <a href="/#about">About</a>
           <a href="/work/">Projects</a>
+          <a href="/experience/">Experience</a>
           <a href="/open-source/">Open Source</a>
           <a href="#main">
             Back to top <ArrowUp />

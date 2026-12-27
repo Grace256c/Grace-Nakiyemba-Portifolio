@@ -1,7 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
 /** @type {[number,string,string,boolean?][]} */
 const prs = [
-  [1097, "Formplayer", "Reduce work when opening forms and isolate sessions"],
+  [1097, "Formplayer", "Optimise form loading and isolate sessions"],
   [1010, "ODE Desktop", "Adapt navigation to small screens"],
   [1185, "Synkronus CLI", "Send version headers with attachment requests"],
   [1179, "Release testing", "Validate packaged Desktop and CLI builds"],
@@ -22,9 +22,9 @@ export function OpenSource({ full = false }) {
           <h2>Open Source</h2>
           <div>
             <p>
-              I work with Open Data Ensemble contributors on tools for offline
-              data collection. My pull requests cover form performance, keyboard
-              access and automated release checks.
+              I collaborate with Open Data Ensemble contributors on tools for
+              offline data collection. My pull requests cover form performance,
+              keyboard access and automated release checks.
             </p>
             <a href="/open-source/">
               View contributions <ArrowUpRight />
@@ -54,7 +54,7 @@ export function OpenSource({ full = false }) {
       {[
         [
           "Applications and performance",
-          "I reduced work during form opening, isolated sessions and adapted Desktop navigation to smaller screens.",
+          "I streamlined form loading, isolated sessions and adapted Desktop navigation to smaller screens.",
           [1097, 1010],
         ],
         [
