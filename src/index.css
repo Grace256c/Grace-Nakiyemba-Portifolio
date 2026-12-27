@@ -127,7 +127,7 @@ small {
   top: 6px;
 }
 .bar,
-nav,
+header nav,
 .actions,
 .social,
 .signature,
@@ -167,7 +167,7 @@ header a,
 .mark:hover {
   text-decoration: none;
 }
-nav {
+header nav {
   gap: clamp(17px, 2.5vw, 38px);
 }
 nav a,
@@ -176,8 +176,41 @@ nav a,
   font-weight: 570;
   padding-block: 10px;
 }
-nav [aria-current],
-nav a:hover,
+nav a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+nav a span {
+  position: relative;
+}
+nav a span::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -5px;
+  height: 2px;
+  background: var(--forest);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+nav a:is([aria-current], :hover, :focus-visible) span::after {
+  transform: scaleX(1);
+}
+nav a:is(:hover, :focus-visible, [aria-current]) {
+  color: var(--forest);
+  text-decoration: none;
+}
+nav:has(a:is(:hover, :focus-visible))
+  a[aria-current]:not(:hover, :focus-visible)
+  span::after {
+  transform: scaleX(0);
+}
+@media (prefers-reduced-motion: no-preference) {
+  nav a span::after {
+    transition: transform 150ms ease;
+  }
+}
+
 .social a:hover {
   color: var(--forest);
 }
@@ -668,7 +701,7 @@ footer .button {
     order: 3;
     font-size: 21px;
   }
-  nav {
+  header nav {
     display: none;
     position: absolute;
     top: 100%;
@@ -677,7 +710,7 @@ footer .button {
     padding: 15px 6%;
     border-block: 1px solid var(--line);
   }
-  nav.open {
+  header nav.open {
     display: grid;
     gap: 0;
   }
@@ -844,9 +877,7 @@ main h2,
 .mark {
   color: var(--forest);
 }
-nav [aria-current] {
-  box-shadow: inset 0 -2px var(--champagne);
-}
+
 footer .button:hover {
   background: var(--wash);
 }

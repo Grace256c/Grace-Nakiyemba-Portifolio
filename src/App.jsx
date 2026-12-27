@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { ArrowUpRight, ArrowDown, ArrowUp, Menu, X } from "lucide-react";
 import { Contact } from "./Contact";
 import { Archive, Study, Featured } from "./Work";
@@ -34,6 +34,29 @@ function Social() {
   );
 }
 function Header({ path }) {
+  const [hash, setHash] = useState("");
+  useEffect(() => {
+    const sync = () => setHash(window.location.hash);
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, []);
+  const sections = {
+    "#about": "/#about",
+    "#work": "/work/",
+    "#open-source": "/open-source/",
+    "#experience": "/experience/",
+    "#contact": "/#contact",
+  };
+  const current =
+    path === "/"
+      ? sections[hash] || "/"
+      : path.startsWith("/work/")
+        ? "/work/"
+        : path.startsWith("/open-source/")
+          ? "/open-source/"
+          : path;
+
   const [open, set] = useState(false),
     toggle = useRef(null);
   return (
@@ -63,21 +86,21 @@ function Header({ path }) {
         >
           {open ? <X /> : <Menu />}
         </button>
-        <nav id="links" className={open ? "open" : ""}>
+        <nav aria-label="Main" id="links" className={open ? "open" : ""}>
           {links.map(([href, title]) => (
             <a
               onClick={() => set(false)}
               key={href}
               aria-current={
-                path === href
-                  ? "page"
-                  : href === "/work/" && path.startsWith(href)
-                    ? "location"
-                    : undefined
+                current === href
+                  ? path === href
+                    ? "page"
+                    : "location"
+                  : undefined
               }
               href={href}
             >
-              {title}
+              <span>{title}</span>
             </a>
           ))}
         </nav>
@@ -98,8 +121,8 @@ function Hero() {
           </h1>
           <div className="role">Software &amp; AI Engineer</div>
           <p>
-            I build software that helps people find answers in complex
-            information, from legal documents to network alerts.
+            I build full-stack applications and use AI to help people search
+            complex information and trace answers back to their sources.
           </p>
           <div className="actions">
             <a className="button" href="#work">
@@ -141,14 +164,17 @@ function About() {
       <div>
         <h2>About me</h2>
         <p>
-          I trained in Python at Refactory Academy and now study software and AI
-          engineering at Turing College. When I fix a bug, I document how to
-          reproduce it and write a test to catch it if it returns.
+          I design APIs and interfaces together, paying particular attention to
+          what happens when data is incomplete or a connection drops.
         </p>
         <p>
-          In code reviews, I explain the choices behind a change. As class
-          president at Groundbreaker Talents, I help classmates raise concerns
-          and keep the cohort informed.
+          As an open-source contributor, I turn bug reports into regression
+          tests. As a team lead and facilitator, I explain engineering
+          trade-offs so colleagues can make informed decisions.
+        </p>
+        <p>
+          Alongside applied AI, I’m studying blockchain and Web3, with a focus
+          on how distributed systems establish trust.
         </p>
       </div>
     </section>
@@ -207,9 +233,9 @@ export default function App({ path = "/" }) {
               <h2>Experience</h2>
               <div>
                 <p>
-                  I’ve built Python applications at Codveda Technologies,
-                  supported examination data processing and led STEAM and AI
-                  sessions with Women Ascension.
+                  My experience spans independent software projects, a Python
+                  internship at Codveda Technologies and technical facilitation
+                  with Women Ascension.
                 </p>
                 <a href="/experience/">
                   View experience <ArrowUpRight />
