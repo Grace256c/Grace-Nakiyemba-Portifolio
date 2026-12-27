@@ -1,21 +1,25 @@
-# V5 production record · 27 December 2026
+# V5.1 film production · 27 December 2026
 
-Each film uses Chrome captures of the application in motion-designed device frames. The edits move between real interface states. They do not document continuous real-time interaction. The browser loads a WebP poster until playback starts. Descriptions accompany the films on their detail pages.
+The 12 films use timestamped Chrome screencasts. The screen content comes from real application frames, including the visible pointer drawn by a listener for browser pointer events. Camera movement, device shells, logo reveals and lighting are composited in post-production. The unedited desktop captures are 1280 × 800, the mobile capture is 390 × 844 and the complete scenes are 1920 × 1080. No low-resolution recording fills a 1080p canvas. Posters use the existing high-resolution stills.
 
-| Film | Seconds | Delivery bytes | Scenes |
-| --- | ---: | ---: | --- |
-| [WANO256](public/media/wano256.mp4) | 24 | 8141359 | Discover Uganda · Browse heritage sites · Open a story by QR · Visit the Kasubi Tombs · Read in Luganda · Heritage Passport |
-| [Sauti Yo](public/media/sauti-yo.mp4) | 18 | 4223036 | Know your rights · Choose a situation · Describe a pay dispute · Review the next steps |
-| [Mwalimu](public/media/mwalimu.mp4) | 21 | 4149596 | Revision by level · Choose a subject · Find a past paper · Open the sample PDF · Explore the topics |
-| [NetSage](public/media/netsage.mp4) | 18 | 4485340 | Monitor a simulated outage · Locate the shared fault · Compare network signals · Review incidents and alerts |
-| [AmaniCare](public/media/amanicare.mp4) | 15 | 2478788 | Health information · Meet the assistant · See access options |
-| [Open Data Ensemble](public/media/open-source.mp4) | 18 | 4314206 | Community website · Collect in the field · Synchronise records · Explore the data |
-| [Videx](public/media/videx.mp4) | 18 | 2455816 | Enter Videx · Browse the library · Prepare an upload · Play a sample clip |
-| [Nyondo Hardware](public/media/nyondo.mp4) | 18 | 4494923 | Review the dashboard · Check stock levels · Inspect an item · Find suppliers |
-| [NextChapter](public/media/nextchapter.mp4) | 15 | 3538256 | Learning beyond school · Explore the process · See who it supports |
-| [Tuviora](public/media/tuviora.mp4) | 15 | 3949850 | Event platform overview · Plan the event · Explore the features |
-| [Sauti Yo Business](public/media/sauti-yo-business.mp4) | 15 | 3917669 | Small business support · Explore the workflow · Review legal obligations |
-| [PlayConnect](public/media/playconnect.mp4) | 15 | 3695662 | Discover the platform · Explore ways to join · Connect through sport |
+## Credits and copy
+
+The two colours in each row are the studio treatment matched to the interface. The original logo and application colours remain intact. A headline is wording visible in the product, without a claim that it is a registered slogan. NetSage, Videx and Nyondo use proposed descriptive lines. The WANO256 and NextChapter wording also appears on their logos.
+
+| Film | Length | MP4 bytes | Mark and copy evidence | Closing line | Studio colours |
+| --- | ---: | ---: | --- | --- | --- |
+| [WANO256](public/media/wano256.mp4) | 29 s | 7615766 | Repository logo and lockup | Local link to Uganda’s stories. | #153c31 · #b5cba8 |
+| [Sauti Yo](public/media/sauti-yo.mp4) | 29 s | 5865990 | Frontend wordmark and strapline | Know. Act. Be heard. | #382615 · #e9c693 |
+| [Mwalimu](public/media/mwalimu.mp4) | 21 s | 4606163 | Mwalimu mark and revision headline | Revise for your national exams — on any phone. | #063c44 · #a9dcda |
+| [NetSage](public/media/netsage.mp4) | 18 s | 3604789 | Dashboard wordmark · proposed line | From telemetry to incident response | #182554 · #acc2ee |
+| [AmaniCare](public/media/amanicare.mp4) | 16 s | 2552022 | Welcome screen mark and headline | Health guidance for every woman | #3d3021 · #f3d4bd |
+| [Open Data Ensemble](public/media/open-source.mp4) | 17 s | 3880431 | ODE mark and site headline | Open source tools for data collection apps. | #212f23 · #c3d9b8 |
+| [Videx](public/media/videx.mp4) | 19 s | 3365962 | Library header · proposed line | A video library in Django | #421f2c · #efbec3 |
+| [Nyondo Hardware](public/media/nyondo.mp4) | 17 s | 3902513 | Dashboard logo · proposed line | From stock levels to supplier records | #1f2b47 · #c2ccde |
+| [NextChapter](public/media/nextchapter.mp4) | 17 s | 4024155 | Navigation wordmark and lockup | Learn • Progress • Succeed | #233457 · #bacff4 |
+| [Tuviora](public/media/tuviora.mp4) | 17 s | 4840402 | Site wordmark and headline | Every event deserves to run beautifully. | #3c293e · #eac8bd |
+| [Sauti Yo Business](public/media/sauti-yo-business.mp4) | 17 s | 3837287 | Business header logo and headline | Your business. Your rights. | #423620 · #e8d6ac |
+| [PlayConnect](public/media/playconnect.mp4) | 18 s | 4008546 | Landing page mark and headline | Every Athlete. Every Fan. Every Phone. | #362912 · #ebb77d |
 
 ## Capture boundaries
 
@@ -27,15 +31,17 @@ Each film uses Chrome captures of the application in motion-designed device fram
 
 ## Reproduction
 
-The offline tool uses Node, FFmpeg with libx264 and AAC, and @napi-rs/canvas 1.2.1. Keep captured frames, masters and the original Sound WAV outside the published site. The following example requires those private inputs in review.local/v5/frames and review.local/audio.
+The offline tool uses Node, FFmpeg with libx264 and AAC, and @napi-rs/canvas 1.2.1. Keep captured frames, masters and the original Sound WAV outside the published site. The following example requires those private inputs in review.local/v5/frames (posters), review.local/v51/marks (logos), review.local/v51/raw (screencasts) and review.local/audio.
 
 ```sh
-mkdir -p review.local/v5/masters
+mkdir -p review.local/v51/masters
 npm install --prefix /tmp/studio @napi-rs/canvas@1.2.1
 NODE_PATH=/tmp/studio/node_modules node scripts/studio.cjs wano256 sauti-yo mwalimu
 ```
 
-All twelve masters and deliveries passed ffprobe checks for 1920 × 1080, 24 fps, H.264 4:2:0 and stereo AAC at 48 kHz. Masters use CRF 15 and fast-start web copies use CRF 21. FFmpeg measured audio peaks between −13.7 and −10.2 dBFS across web copies. Local encoding.txt lists seconds, bytes, mean level and peak by file.
+To record a new take, call the function exported by scripts/capture.cjs with a Playwright Chromium page and a fresh recording directory after preparing fictional demo data and completing sign-in. Use the returned click, move and scroll helpers on actual controls, then call finish. The renderer reads take.json and its JPEG stream. The WANO256 mobile story is a separate wano256-phone take. Screen frames follow the recorded timing scaled to fit each film. The event list drives short changes in level at clicks and scene boundaries. The soundtrack starts 2.5 seconds later for each successive row and fades out over the last 1.4 seconds.
+
+All twelve masters and deliveries passed ffprobe checks for 1920 × 1080, 24 fps, H.264 4:2:0 and stereo AAC at 48 kHz. Masters use CRF 15 and fast-start web copies use CRF 21. FFmpeg measured audio peaks between −12.3 and −7.8 dBFS across web copies. Local encoding.txt lists seconds, bytes, mean level and peak by file.
 
 - Run bash scripts/portraits.sh with the approved collection directory as its argument. It makes stripped WebP sources and face crops from two photographs. Originals stay unchanged. Event group images were excluded because third-party clearance was unavailable.
 - Sound generated one original 60-second instrumental for this commission at Grace’s request. It is used as a shared film bed with short fades. No external songs, speech or original application audio are mixed in. Source WAV SHA-256 is de310ade03fc26ddac9d5ba042bdb82bf0eb322026cc97daaddb3b5eb28cf747. The 48 kHz stereo original and matching continuation file remain local. Use is subject to the account’s Sound terms. No independent rights clearance is implied.

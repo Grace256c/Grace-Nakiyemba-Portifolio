@@ -20,7 +20,7 @@ The build runs Vite and then pages.js. Serve dist/ at the domain root. Each work
 
 ## Content
 
-- [V5 direction](V5.md) · [Previous direction](V4.md) · [Film production and QA](MEDIA.md) · [Historical evidence record](REDESIGN.md)
+- [V5.1 review](V51.md) · [V5 direction](V5.md) · [Previous direction](V4.md) · [Film production and QA](MEDIA.md) · [Historical evidence record](REDESIGN.md)
 - src/App.jsx contains navigation, the portrait, homepage composition and footer.
 - src/projects.js supplies the ranked archive, case studies and social previews. Keep slugs unique and update screenshot dimensions and alt text together. Keep the first three entries in homepage order.
 - src/Work.jsx renders the index, filters and study template.
@@ -36,3 +36,14 @@ Before publishing a new entry, check public access, authorship and the destinati
 The build generates 19 indexable HTML pages with React server rendering, an XML sitemap, robots.txt and a noindex 404 page. All client routes hydrate the same components. Serve the generated files without a catch-all 200 rewrite. The default deployment origin is set in pages.js.
 
 src/Film.jsx controls on-demand project films. Playback starts only on request. src/films.json is generated from scripts/studio.cjs. Original recordings and Sound files remain in the ignored local review directory. The committed MP4s are sufficient to build a fresh checkout.
+
+## Optional lightbox regression checks
+
+Serve the production build with `npm run preview -- --host 127.0.0.1 --port 4357 --strictPort`. The checks use local Chrome at /usr/bin/google-chrome and Playwright Firefox. In a second terminal run the following from the repository root.
+
+```sh
+npm install --prefix /tmp/portfolio-qa playwright@1.66.1 @axe-core/playwright@4.14.1
+/tmp/portfolio-qa/node_modules/.bin/playwright install firefox
+NODE_PATH=/tmp/portfolio-qa/node_modules node scripts/check-player.cjs chrome
+NODE_PATH=/tmp/portfolio-qa/node_modules node scripts/check-player.cjs firefox
+```
