@@ -36,6 +36,18 @@ const { chromium, firefox } = require("playwright"),
   await p.keyboard.press("Escape");
   assert.equal(await p.getAttribute(".toggle", "aria-expanded"), "false");
   const trigger = p.locator('footer button[aria-controls="message"]');
+  assert.deepEqual(
+    await p
+      .locator("footer .wrap > div")
+      .evaluateAll((nodes) => nodes.map((node) => node.className)),
+    ["invitation", "closing", "signature"],
+  );
+  assert.deepEqual(
+    await p
+      .locator(".closing .connect a")
+      .evaluateAll((links) => links.map((link) => link.textContent.trim())),
+    ["LinkedIn", "GitHub", "Email"],
+  );
   await trigger.focus();
   await p.keyboard.press("Enter");
   assert.equal(await trigger.getAttribute("aria-expanded"), "true");
@@ -53,6 +65,9 @@ const { chromium, firefox } = require("playwright"),
   await trigger.click();
   assert(await p.locator("#message").isHidden());
   await p.goto(base + "/experience/");
+  assert.equal(await p.locator(".capabilities h4:visible").count(), 6);
+  assert.equal(await p.locator(".capabilities p:visible").count(), 6);
+  assert.equal(await p.locator("#engineering .record").count(), 3);
   for (const id of ["education", "leadership", "additional", "engineering"]) {
     const link = p.locator('.categories a[href="#' + id + '"]');
     await link.focus();
