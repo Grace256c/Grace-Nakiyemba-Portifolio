@@ -7,15 +7,15 @@ GlobalFonts.registerFromPath("public/fonts/manrope.woff2", "Manrope");
 const shots = {
   wano256: [
     "WANO256",
-    "Uganda, one story at a time",
+    "Local link to Uganda’s stories.",
     "#153c31",
     "#b5cba8",
     "2m",
-    "0:Discover Uganda|1:Browse heritage sites|qr:Open a story by QR|2:Visit the Kasubi Tombs|3:Read in Luganda|p:Heritage Passport",
+    "0:Discover Uganda|1:Find Kasubi Tombs|qr:Reveal the story QR code|2:Visit the Kasubi Tombs|3:Read in Luganda|p:Heritage Passport and mobile story",
   ],
   "sauti-yo": [
     "Sauti Yo",
-    "From a question to a next step",
+    "Know. Act. Be heard.",
     "#382615",
     "#e9c693",
     "0m",
@@ -23,7 +23,7 @@ const shots = {
   ],
   mwalimu: [
     "Mwalimu",
-    "Exam revision on any screen",
+    "Revise for your national exams — on any phone.",
     "#063c44",
     "#a9dcda",
     "0m",
@@ -39,7 +39,7 @@ const shots = {
   ],
   amanicare: [
     "AmaniCare",
-    "A welcome tour for new users",
+    "Health guidance for every woman",
     "#3d3021",
     "#f3d4bd",
     "0m",
@@ -47,7 +47,7 @@ const shots = {
   ],
   "open-source": [
     "Open Data Ensemble",
-    "An open source collaboration",
+    "Open source tools for data collection apps.",
     "#212f23",
     "#c3d9b8",
     "0m",
@@ -59,7 +59,7 @@ const shots = {
     "#421f2c",
     "#efbec3",
     "1m",
-    "0:Enter Videx|1:Browse the library|2:Prepare an upload|3:Play a sample clip",
+    "1:Browse the library|2:Prepare an upload|3:Play a sample clip",
   ],
   nyondo: [
     "Nyondo Hardware",
@@ -67,42 +67,42 @@ const shots = {
     "#1f2b47",
     "#c2ccde",
     "1",
-    "0:Review the dashboard|1:Check stock levels|2:Inspect an item|3:Find suppliers",
+    "0:Review the dashboard|1:Check stock levels|2:Inspect an item|3:Browse suppliers and low stock",
   ],
   nextchapter: [
     "NextChapter",
-    "Learning on a basic phone",
+    "Learn • Progress • Succeed",
     "#233457",
     "#bacff4",
     "0m",
-    "0:Learning beyond school|1:Explore the process|2:See who it supports",
+    "0:Learning beyond school|1:Explore the process|2:See who it supports and review privacy",
   ],
   tuviora: [
     "Tuviora",
-    "Event planning and participation",
+    "Every event deserves to run beautifully.",
     "#3c293e",
     "#eac8bd",
     "0m",
-    "0:Event platform overview|1:Plan the event|2:Explore the features",
+    "0:Event platform overview|1:Browse event features|2:See event types",
   ],
   "sauti-yo-business": [
     "Sauti Yo Business",
-    "Legal information for small businesses",
+    "Your business. Your rights.",
     "#423620",
     "#e8d6ac",
     "0m",
-    "0:Small business support|1:Explore the workflow|2:Review legal obligations",
+    "0:Small business support|1:Explore the workflow|2:View the reminder preview",
   ],
   playconnect: [
     "PlayConnect",
-    "An introduction to athlete discovery",
+    "Every Athlete. Every Fan. Every Phone.",
     "#362912",
     "#ebb77d",
     "1m",
-    "1:Discover the platform|2:Explore ways to join|1:Connect through sport",
+    "1:Discover the platform|2:Review platform features|1:Connect through sport",
   ],
 };
-const dir = "review.local/v5/",
+const dir = "review.local/v51/",
   audio = "review.local/audio/",
   out = "public/media/";
 const clamp = (x) => Math.max(0, Math.min(1, x)),
@@ -175,22 +175,140 @@ function backdrop(color, light) {
   g.fillRect(0, 700, 1920, 380);
   return c;
 }
+// The first three marks below are extracted directly from the captured UI.
+const crops = {
+  amanicare: [20, 20, 138, 48],
+  videx: [20, 30, 140, 45],
+  playconnect: [76, 10, 197, 48],
+};
+const timing = {
+  wano256: 29,
+  "sauti-yo": 29,
+  mwalimu: 21,
+  netsage: 18,
+  amanicare: 16,
+  "open-source": 17,
+  videx: 19,
+  nyondo: 17,
+  nextchapter: 17,
+  tuviora: 17,
+  "sauti-yo-business": 17,
+  playconnect: 18,
+};
+function reel(key) {
+  const folder = dir + "raw/" + key + "/",
+    { frames, events, end } = JSON.parse(fs.readFileSync(folder + "take.json"));
+  const start = frames[0].time;
+  let cursor = 0,
+    img,
+    previous;
+  return {
+    duration: end - start,
+    events: events.map((e) => ({ ...e, time: e.time - start })),
+    async sample(seconds) {
+      while (
+        cursor + 1 < frames.length &&
+        frames[cursor + 1].time <= start + seconds
+      )
+        cursor++;
+      if (previous !== cursor) {
+        img = await loadImage(folder + frames[cursor].file);
+        previous = cursor;
+      }
+      return img;
+    },
+  };
+}
+async function markFor(slug, clip) {
+  if (!crops[slug]) return loadImage(dir + "marks/" + slug + ".png");
+  const [x, y, w, h] = crops[slug],
+    logo = createCanvas(w, h);
+  logo.getContext("2d").drawImage(await clip.sample(0), x, y, w, h, 0, 0, w, h);
+  return logo;
+}
+// Each motif is drawn in the product's own colour space.
+function motif(g, key, t, ink) {
+  g.save();
+  g.translate(960, 540);
+  g.strokeStyle = ink;
+  g.fillStyle = ink;
+  g.globalAlpha = 0.12;
+  g.lineWidth = 4;
+  const path = (fn) => {
+    g.beginPath();
+    fn();
+    g.stroke();
+  };
+  if (key === "wano256" || key === "amanicare" || key === "playconnect") {
+    for (let i = 0; i < 9; i++) {
+      g.save();
+      g.rotate(t * 0.14 + i * 0.17);
+      path(() =>
+        g.ellipse(
+          key === "playconnect" ? 380 : 0,
+          0,
+          270 + i * 72 + 35 * Math.sin(t + i),
+          key === "amanicare" ? 410 + i * 25 : 150 + i * 56,
+          0,
+          0,
+          Math.PI * 2,
+        ),
+      );
+      g.restore();
+    }
+  } else if (key.includes("sauti") || key === "netsage") {
+    for (let i = -52; i < 53; i++) {
+      let h =
+        key === "netsage"
+          ? 60 + 370 * Math.pow(Math.cos(i * 0.11 + t), 10)
+          : 45 +
+            390 *
+              Math.abs(Math.sin(i * 0.12 + t) * Math.sin(i * 0.04 - t * 0.5));
+      rect(g, i * 21, -h, 7, 2 * h, 4, ink);
+    }
+  } else if (
+    key === "mwalimu" ||
+    key === "nextchapter" ||
+    key === "open-source"
+  ) {
+    for (let i = 1; i <= 15; i++) {
+      let y = i * 65 - 580 + 45 * Math.cos(t + i * 0.12);
+      path(() => {
+        g.moveTo(-980, y - 60);
+        g.quadraticCurveTo(-450, y - 200, 0, y + 70);
+        g.quadraticCurveTo(450, y - 200, 980, y - 60);
+      });
+    }
+  } else {
+    g.rotate(key === "videx" ? -0.38 : key === "tuviora" ? 0.65 : 0.15);
+    for (let i = -12; i < 12; i++)
+      rect(
+        g,
+        i * 112 + 80 * Math.sin(t),
+        -800,
+        26 + 18 * Math.sin(i * 0.4 + t),
+        1600,
+        4,
+        ink,
+      );
+  }
+  g.restore();
+}
 const data = {};
 for (const [slug, [title, , , , , script]] of Object.entries(shots)) {
   const chapters = script.split("|").map((s) => s.split(":")[1]);
-  data[slug] = { title, seconds: 6 + chapters.length * 3, chapters };
+  data[slug] = { title, seconds: timing[slug], chapters };
 }
 fs.writeFileSync("src/films.json", JSON.stringify(data, null, 2) + "\n");
 async function render(slug, posterOnly) {
-  const [name, tag, ink, light, cover, script] = shots[slug],
+  const [name, tag, ink, light, cover] = shots[slug],
     { seconds } = data[slug];
-  const steps = script.split("|").map((s) => s.split(":")),
-    canvas = createCanvas(1920, 1080),
+  const canvas = createCanvas(1920, 1080),
     g = canvas.getContext("2d");
   const bg = backdrop(light, ink),
     devices = {};
-  for (const id of new Set([...steps.map((a) => a[0]), ...cover])) {
-    const img = await loadImage(dir + "frames/" + slug + id + ".jpg");
+  for (const id of new Set(cover)) {
+    const img = await loadImage("review.local/v5/frames/" + slug + id + ".jpg");
     devices[id] = hardware(img, img.width < img.height);
   }
   const shadow = createCanvas(1200, 120),
@@ -239,7 +357,100 @@ async function render(slug, posterOnly) {
   g.drawImage(bg, 0, 0);
   arrangement(1, true);
   fs.writeFileSync(out + slug + ".webp", canvas.toBuffer("image/webp", 90));
+  const thumb = createCanvas(320, 180);
+  thumb.getContext("2d").drawImage(canvas, 0, 0, 320, 180);
+  fs.writeFileSync(
+    out + slug + "-thumb.webp",
+    thumb.toBuffer("image/webp", 80),
+  );
   if (posterOnly) return;
+  const clip = reel(slug),
+    mobile = slug === "wano256" ? reel(slug + "-phone") : null,
+    logo = await markFor(slug, clip);
+  const rank = Object.keys(shots).indexOf(slug);
+  const start = 2.65,
+    end = seconds - 3.85,
+    split = end - (mobile ? 5.3 : 0);
+  const shell = hardware(createCanvas(1280, 800)),
+    phone = mobile ? hardware(createCanvas(390, 844), true) : null;
+  function screen(body, img, x, y, z, isMobile) {
+    g.save();
+    g.translate(x, y);
+    g.scale(z, z);
+    const w = body.width,
+      h = body.height;
+    g.drawImage(shadow, -w * 0.56, h / 2 - 44, w * 1.12, 84);
+    g.drawImage(body, -w / 2, -h / 2);
+    const left = -img.width / 2,
+      top = -h / 2 + (isMobile ? 23 : 34);
+    g.beginPath();
+    g.roundRect(left, top, img.width, img.height, isMobile ? 70 : 15);
+    g.clip();
+    g.drawImage(img, left, top);
+    g.restore();
+  }
+  function brand(t, closing) {
+    const v = ease(t / 0.85),
+      side = rank % 2 ? 1 : -1;
+    motif(g, slug, t + (closing ? 1 : 0), ink);
+    g.save();
+    g.translate(960, closing ? 428 : 505);
+    const wide = logo.width / logo.height > 2,
+      w = Math.min(
+        wide ? 690 : 295,
+        logo.width,
+        (logo.width / logo.height) * 250,
+      ),
+      h = (w * logo.height) / logo.width;
+    const compact = !wide || crops[slug] || slug === "sauti-yo-business";
+    g.translate(0, compact ? -66 : 0);
+    g.save();
+    if (closing) {
+      g.translate(0, 100 * (1 - v));
+      g.scale(0.8 + 0.2 * v, 0.8 + 0.2 * v);
+    } else if (rank % 4 === 0) {
+      g.beginPath();
+      g.arc(0, 0, 480 * v, 0, Math.PI * 2);
+      g.clip();
+    } else if (rank % 4 === 1) {
+      g.beginPath();
+      g.rect(-440, -220, 880 * v, 440);
+      g.clip();
+    } else if (rank % 4 === 2) {
+      g.rotate(-0.34 * (1 - v));
+      g.scale(v, v);
+    } else g.translate(side * 1260 * (1 - v), 0);
+    g.globalAlpha = v;
+    const z = 1 + 0.022 * Math.sin(t);
+    g.scale(z, z);
+    if (crops[slug])
+      rect(g, -w / 2 - 14, -h / 2 - 10, w + 28, h + 20, 15, "white");
+    g.drawImage(logo, -w / 2, -h / 2, w, h);
+    g.restore();
+    if (compact)
+      title(name, 76, 0, h / 2 + 103 + 45 * (1 - v), ease((t - 0.2) / 0.75));
+    if (closing) {
+      const reveal = ease((t - 0.48) / 0.74),
+        y = h / 2 + (compact ? 192 : 105);
+      rect(g, -85 * reveal, y - 53, 170 * reveal, 3, 1, ink);
+      title(tag, 44, 0, y + 28 + 24 * (1 - reveal), reveal);
+    }
+    g.restore();
+  }
+  const cues = [
+    start - 0.4,
+    end,
+    ...clip.events
+      .filter(
+        (e) => e.action.startsWith("click") || e.action.startsWith("select"),
+      )
+      .map((e) => start + (e.time / clip.duration) * (split - start)),
+  ];
+  const pulse = cues
+    .map(
+      (t) => "between(t," + t.toFixed(3) + "," + (t + 0.135).toFixed(3) + ")",
+    )
+    .join("+");
   const master = dir + "masters/" + slug + ".mp4";
   const tools = [
     "-loglevel",
@@ -256,11 +467,15 @@ async function render(slug, posterOnly) {
     "-i",
     "pipe:0",
     "-ss",
-    String(Object.keys(shots).indexOf(slug) * 3),
+    String(Object.keys(shots).indexOf(slug) * 2.5),
     "-i",
     audio + fs.readdirSync(audio).find((s) => s.endsWith(".wav")),
     "-af",
-    "afade=in:d=0.6,afade=out:st=" + (seconds - 1.4) + ":d=1.4",
+    "volume='1.16+0.17*(" +
+      pulse +
+      ")':eval=frame,afade=in:d=0.6,afade=out:st=" +
+      (seconds - 1.4) +
+      ":d=1.4",
     "-t",
     String(seconds),
     "-c:a",
@@ -284,38 +499,52 @@ async function render(slug, posterOnly) {
   for (let frame = 0; frame < 24 * seconds; frame++) {
     const t = frame / 24;
     g.drawImage(bg, 0, 0);
-    if (t < 2.5) {
-      const a = ease(t / 0.48) * (1 - ease((t - 1.95) / 0.55));
-      title(name, 118, 960, 512 + 32 * (1 - a), a);
-      title(tag, 44, 960, 605, a);
-    } else if (t < seconds - 3.5) {
-      const index = Math.floor((t - 2.5) / 3),
-        v = (t - 2.5) % 3;
-      const [id, label] = steps[index],
-        motion = ease(v / 3);
-      const width = 1430 + 104 * motion;
-      const fade = ease(v / 0.36);
-      if (index && v < 0.36) device(steps[index - 1][0], 960, 1018, 1534);
+    const enter = ease((t - start + 0.88) / 0.88),
+      exit = ease((t - end) / 0.82);
+    if (enter < 1) {
       g.save();
-      g.globalAlpha = fade;
-      device(id, 960 + (1 - fade) * 76, 1018 + (1 - fade) * 27, width);
+      g.globalAlpha = 1 - enter;
+      brand(t, false);
       g.restore();
-      title(
-        label,
-        55,
-        960,
-        99 + 12 * (1 - fade),
-        fade * (1 - ease((v - 2.75) / 0.25)),
-      );
-    } else {
-      const v = t - seconds + 3.5;
-      arrangement(v * 1.35);
-      title(name, 54, 960, 93, ease(v / 0.55));
     }
-    g.fillStyle =
-      "rgba(0,0,0," +
-      Math.max(1 - ease(t / 0.3), ease((t - seconds + 0.55) / 0.55)) +
-      ")";
+    if (enter > 0 && exit < 1) {
+      const progress = clamp((t - start) / (split - start)),
+        frameImage = await clip.sample(progress * clip.duration);
+      const pan = mobile ? ease((t - split + 0.5) / 1) : 0;
+      const side = rank % 2 ? 1 : -1;
+      g.save();
+      g.globalAlpha = enter * (1 - exit);
+      screen(
+        shell,
+        frameImage,
+        960 - pan * 218 + side * 650 * (1 - enter),
+        535 + (1 - enter) * 355 + exit * 350,
+        (0.955 + 0.045 * Math.sin(progress * Math.PI)) *
+          (0.78 + 0.22 * enter) *
+          (1 - 0.22 * pan) *
+          (1 - 0.19 * exit),
+        false,
+      );
+      if (mobile && pan > 0)
+        screen(
+          phone,
+          await mobile.sample(
+            clamp((t - split) / (end - split)) * mobile.duration,
+          ),
+          1502 + 740 * (1 - pan),
+          545 + exit * 300,
+          1,
+          true,
+        );
+      g.restore();
+    }
+    if (exit > 0) {
+      g.save();
+      g.globalAlpha = exit;
+      brand(t - end, true);
+      g.restore();
+    }
+    g.fillStyle = "rgba(0,0,0," + ease((t - seconds + 0.46) / 0.46) + ")";
     g.fillRect(0, 0, 1920, 1080);
     if (!ff.stdin.write(canvas.data())) await once(ff.stdin, "drain");
   }
