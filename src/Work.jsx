@@ -1,30 +1,50 @@
 import { useState } from "react";
 import { ArrowUpRight, ArrowLeft } from "lucide-react";
-import { projects, filterProjects } from "./projects";
-/** @param {{items: typeof projects, Heading?: "h2"|"h3"}} props */
-export function WorkList({ items, Heading = "h3" }) {
-  return items.map((p) => (
-    <article key={p.slug}>
-      <a className="entry" href={"/work/" + p.slug + "/"}>
-        <div className={"preview " + p.slug}>
-          <img src={"/" + p.image + ".webp"} alt="" loading="lazy" />
-        </div>
-        <div>
-          <small>{p.stack}</small>
-          <Heading>{p.name}</Heading>
-          <p>{p.summary}</p>
-        </div>
-        <ArrowUpRight />
-      </a>
-    </article>
-  ));
+import { projects, filterProjects, url } from "./projects";
+import { Film, FilmNotes } from "./Film";
+import films from "./films.json";
+export function Featured() {
+  return (
+    <section id="work" className="wrap block">
+      <div className="heading">
+        <h2>Selected work</h2>
+        <a href="/work/">
+          All projects <ArrowUpRight />
+        </a>
+      </div>
+      {projects.slice(0, 5).map((p, i) => (
+        <article key={p.slug} className={"feature f" + i}>
+          <Film slug={p.slug} preview />
+          <div>
+            <small>
+              0{i + 1} /{" "}
+              {
+                [
+                  "Legal AI",
+                  "Digital heritage",
+                  "Education",
+                  "Network operations",
+                  "Health technology",
+                ][i]
+              }
+            </small>
+            <h3>{p.name}</h3>
+            <p>{p.summary}</p>
+            <a href={url(p)}>
+              View case study <ArrowUpRight />
+            </a>
+          </div>
+        </article>
+      ))}
+    </section>
+  );
 }
 export function Archive() {
   const [q, query] = useState(""),
     [area, choose] = useState("");
   const results = filterProjects(q, area);
   return (
-    <section className="wrap">
+    <section className="wrap block">
       <h1>Work archive</h1>
       <form
         className="filters"
@@ -52,7 +72,7 @@ export function Archive() {
             ))}
           </select>
         </label>
-        <button className="pill" type="reset">
+        <button className="button outline" type="reset">
           Reset
         </button>
       </form>
@@ -61,64 +81,82 @@ export function Archive() {
           ? results.length + (results.length === 1 ? " project" : " projects")
           : "No matches. Try another keyword or reset the filters."}
       </p>
-      <WorkList Heading="h2" items={results} />
+      {results.map((p) => (
+        <article key={p.slug}>
+          <a href={url(p)} className="entry">
+            <h2>{p.name}</h2>
+            <div>
+              {p.summary}
+              <p>{p.stack}</p>
+            </div>
+            <ArrowUpRight />
+          </a>
+        </article>
+      ))}
     </section>
   );
 }
 export function Study({ p }) {
+  let next = projects[(projects.indexOf(p) + 1) % projects.length];
   return (
-    <section className="wrap study">
+    <article className="wrap block study">
       <a href="/work/">
-        <ArrowLeft /> All projects
+        <ArrowLeft /> Work archive
       </a>
       <h1>{p.name}</h1>
       <p className="lead">{p.summary}</p>
-      <strong>{p.stack}</strong>
       <p>{p.status}</p>
+      <strong>{p.stack}</strong>
       <div className="actions">
         {p.repo && (
-          <a className="pill solid" href={"https://github.com/" + p.repo}>
+          <a href={"https://github.com/" + p.repo}>
             GitHub <ArrowUpRight />
           </a>
         )}
         {p.demo && (
-          <a className="pill" href={"https://" + p.demo + "/"}>
+          <a href={"https://" + p.demo + "/"}>
             {p.slug === "nyondo" ? "Sign-in page" : "Visit project"}{" "}
             <ArrowUpRight />
           </a>
         )}
       </div>
-      <div className="capture">
-        <img
-          src={"/" + p.image + ".webp"}
-          alt={p.alt}
-          width={p.size[0]}
-          height={p.size[1]}
-        />
-      </div>
+      {films[p.slug] ? (
+        <>
+          <Film slug={p.slug} />
+          <FilmNotes slug={p.slug} />
+        </>
+      ) : (
+        p.image && (
+          <div className="capture">
+            <img
+              src={"/" + p.image + ".webp"}
+              width={p.size[0]}
+              height={p.size[1]}
+              alt={p.alt}
+            />
+          </div>
+        )
+      )}
       {[
         ["My contribution", p.role],
-        ["Architecture and trade-offs", p.design],
-        ["Validation and limits", p.quality],
-      ].map(([title, text]) => (
-        <div className="row" key={title}>
+        ["Design decisions", p.design],
+        ["Quality and outcomes", p.quality],
+      ].map(([title, text], i) => (
+        <section className="row" key={title}>
           <h2>{title}</h2>
           <div>
             <p>{text}</p>
-            {text === p.role && p.commit && (
-              <a
-                className="line"
-                href={"https://github.com/" + p.repo + "/commit/" + p.commit}
-              >
+            {i === 0 && p.commit && (
+              <a href={"https://github.com/" + p.repo + "/commit/" + p.commit}>
                 View commit <ArrowUpRight />
               </a>
             )}
           </div>
-        </div>
+        </section>
       ))}
-      <a className="line" href="/work/">
-        Explore all projects <ArrowUpRight />
+      <a href={url(next)}>
+        Next project · {next.name} <ArrowUpRight />
       </a>
-    </section>
+    </article>
   );
 }

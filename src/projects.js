@@ -11,12 +11,41 @@ export const projects = [
     summary:
       "Legal guidance in Uganda, from a question on a basic phone to an answer grounded in legislation.",
     repo: "Grace256c/Sauti-Yo",
-    status: "Integration testing",
+    status: "Integration testing · Second place, Africa’s Talking",
     role: "I built the legal PDF ingestion pipeline, semantic search and retrieval-augmented generation (RAG). I also worked on the React guidance flow and Django deployment.",
     design:
       "A person describing a workplace dispute may never use the language of the Employment Act. FAISS matches their question to related passages. The application can include adjacent pages when a section runs across a page break. I limited that expansion to keep unrelated text out of the answer.",
     quality:
       "I wrote regression tests for retrieval with and without neighbouring pages. The team tested USSD end to end in the Africa’s Talking sandbox. Multi-step voice navigation is still under test.",
+  },
+  {
+    slug: "wano256",
+    demo: "wano256-web.onrender.com",
+    name: "WANO256 / LocalLink",
+    areas: ["Web", "Telecom"],
+    stack: "React · TypeScript · Django · PostgreSQL",
+    status: "Heritage tourism pilot",
+    summary:
+      "Visitors can find a destination, read its story and keep a copy when connectivity drops.",
+    role: "I redesigned destination discovery in LocalLink and worked on the attraction and guide listings in WANO256. I added consent and review checks for community listings.",
+    design:
+      "A visitor can save a story on the device. Contact links and feedback still require a connection. The companion guide keeps the story available without treating a saved provider listing as current. WANO256 also connects physical heritage cards with a digital passport.",
+    quality:
+      "I added CI checks for the frontend and Django with PostgreSQL. The recording uses a local demo story for Lake Bunyonyi and shows it appearing in Saved stories. Community review is pending.",
+  },
+  {
+    slug: "mwalimu",
+    name: "Mwalimu",
+    areas: ["AI", "Web"],
+    stack: "Next.js · TypeScript · Prisma · SQLite",
+    status: "Education prototype · Third place at a team hackathon",
+    summary:
+      "Exam revision organised by level, subject and year, with a study assistant and offline reading for selected material.",
+    role: "I registered the service worker, built the offline shell and added controls to save approved revision text. The earlier interface in this recording uses the name Musomesa.",
+    design:
+      "A revision page can contain both public text and protected papers. I limited saved content to approved text, kept authenticated pages out of the cache and added an explanation when material is missing.",
+    quality:
+      "I documented the cache boundaries and offline checks. The film follows a fictional learner from P7 mathematics to a seeded sample paper and study notes. It does not demonstrate live AI or an official exam.",
   },
   {
     slug: "netsage",
@@ -48,7 +77,7 @@ export const projects = [
     summary:
       "A women’s health prototype for asking questions through a feature phone without a mobile data plan.",
     demo: "amanicare-every-woman.lovable.app",
-    status: "First place · Hackathon prototype",
+    status: "First place · Africa’s Talking Women in Tech",
     role: "I worked on the backend architecture and the data used for reminders.",
     design:
       "A short USSD session has to accommodate registration as well as questions. An Africa’s Talking webhook receives menu responses. FastAPI routes delegate to services that use profile context and a separate data access layer.",
@@ -68,7 +97,7 @@ export const projects = [
       "Athlete profiles and scout discovery for African sports communities, with mobile channels alongside the web app.",
     repo: "Grace256c/Play_Connect",
     demo: "playconnect-africa.lovable.app",
-    status: "Prototype",
+    status: "Prototype · Second place, Africa’s Talking",
     role: "I added athlete, team and follow models, built API routes and connected the dashboard, athlete profile and scout search to the backend.",
     design:
       "A scout and an athlete need different views of the same profile. Connecting both screens to the API replaced separate sample records. I also added USSD and SMS services and a voice webhook.",
@@ -129,6 +158,91 @@ export const projects = [
     quality:
       "The public work demonstrates the web pages. SMS delivery has not been verified.",
   },
+  {
+    slug: "sauti-yo-business",
+    name: "Sauti Yo Business",
+    areas: ["AI", "Backend"],
+    stack: "Django REST Framework · React · TypeScript",
+    status: "Compliance prototype",
+    summary:
+      "A legal information service for small businesses navigating compliance questions in Uganda.",
+    role: "I worked on collecting legal sources, diagnosing PDF extraction issues and recording provenance for review.",
+    design:
+      "A readable document can still be the wrong authority for a question. The ingestion workflow keeps a record of the source and separates candidate material from reviewed material.",
+    quality:
+      "I checked ingestion in isolation and documented gaps for qualified review. Publication of the legal guidance requires that review.",
+  },
+  {
+    slug: "nextchapter",
+    name: "NextChapter",
+    areas: ["Telecom", "Backend"],
+    stack: "Django · PostgreSQL · USSD · SMS",
+    status: "Team prototype",
+    summary:
+      "A learning service for students who leave school and want a route back into education.",
+    role: "I worked on sign-in, session recovery and restoring lesson content after interrupted requests.",
+    design:
+      "When a learner switches accounts, an older request may finish late. I guarded against stale sign-in responses and hid private views while logout was pending.",
+    quality:
+      "I added identity response checks and separated temporary service failures from an expired session. Field adoption has not been measured.",
+  },
+  {
+    slug: "tuviora",
+    name: "Tuviora",
+    areas: ["AI", "Web"],
+    stack: "React · Django · QR codes",
+    status: "Event management prototype",
+    summary:
+      "Tools for organisers to plan events, check in participants and review feedback.",
+    role: "I revised completed-event views and added the origin of feedback analysis to the interface.",
+    design:
+      "The event summary needs to show what participants said and how the analysis was produced. I separated analysis provenance from event details and made existing summaries easier to find.",
+    quality:
+      "I corrected the handling of previously generated summaries. No production attendance figures are claimed.",
+  },
+  {
+    slug: "essuubi",
+    name: "Essuubi Music Foundation",
+    areas: ["Web"],
+    stack: "React · Vite",
+    status: "Website project",
+    repo: "Grace256c/essuubi-music-foundation",
+    summary: "A public website introducing the work of a music foundation.",
+    role: "I built the first version of the React website and updated its page title and browser icon.",
+    design:
+      "I used a static frontend to present foundation information without requiring a visitor account.",
+    quality:
+      "The source is public. The current deployment could not be verified.",
+  },
+  {
+    slug: "bulimi",
+    name: "Bulimi Fund",
+    areas: ["Web"],
+    stack: "HTML · CSS",
+    status: "Team website contribution",
+    repo: "John-garang/bulimi-fund",
+    summary:
+      "A site explaining a cocoa farming support programme for smallholders.",
+    role: "I worked on the About page, including the leadership layout and team listing.",
+    design:
+      "Profiles have different amounts of text. I adjusted their layout so the headings and individual entries remain easy to scan.",
+    quality:
+      "The source history records this layout change. My contribution was limited to the website.",
+  },
+  {
+    slug: "cleanconnect",
+    name: "CleanConnect Uganda",
+    areas: ["Documentation"],
+    stack: "React · Django",
+    status: "Technical documentation",
+    summary:
+      "Documentation for a marketplace connecting customers with cleaning service providers.",
+    role: "I wrote the project README for the collaborative marketplace.",
+    design:
+      "The guide separates frontend and backend setup so contributors can locate the relevant part of the application.",
+    quality:
+      "The documented contribution is the setup guide. Application testing and implementation belong to the wider project team.",
+  },
 ];
 export function filterProjects(query, area) {
   return projects.filter(
@@ -140,3 +254,4 @@ export function filterProjects(query, area) {
         .includes(query.trim().toLowerCase()),
   );
 }
+export const url = (p) => "/work/" + p.slug + "/";
