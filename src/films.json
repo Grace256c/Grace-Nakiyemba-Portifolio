@@ -1,19 +1,19 @@
 {
   "wano256": {
     "title": "WANO256",
-    "seconds": 24,
+    "seconds": 29,
     "chapters": [
       "Discover Uganda",
-      "Browse heritage sites",
-      "Open a story by QR",
+      "Find Kasubi Tombs",
+      "Reveal the story QR code",
       "Visit the Kasubi Tombs",
       "Read in Luganda",
-      "Heritage Passport"
+      "Heritage Passport and mobile story"
     ]
   },
   "sauti-yo": {
     "title": "Sauti Yo",
-    "seconds": 18,
+    "seconds": 29,
     "chapters": [
       "Know your rights",
       "Choose a situation",
@@ -44,7 +44,7 @@
   },
   "amanicare": {
     "title": "AmaniCare",
-    "seconds": 15,
+    "seconds": 16,
     "chapters": [
       "Health information",
       "Meet the assistant",
@@ -53,7 +53,7 @@
   },
   "open-source": {
     "title": "Open Data Ensemble",
-    "seconds": 18,
+    "seconds": 17,
     "chapters": [
       "Community website",
       "Collect in the field",
@@ -63,9 +63,8 @@
   },
   "videx": {
     "title": "Videx",
-    "seconds": 18,
+    "seconds": 19,
     "chapters": [
-      "Enter Videx",
       "Browse the library",
       "Prepare an upload",
       "Play a sample clip"
@@ -73,47 +72,47 @@
   },
   "nyondo": {
     "title": "Nyondo Hardware",
-    "seconds": 18,
+    "seconds": 17,
     "chapters": [
       "Review the dashboard",
       "Check stock levels",
       "Inspect an item",
-      "Find suppliers"
+      "Browse suppliers and low stock"
     ]
   },
   "nextchapter": {
     "title": "NextChapter",
-    "seconds": 15,
+    "seconds": 17,
     "chapters": [
       "Learning beyond school",
       "Explore the process",
-      "See who it supports"
+      "See who it supports and review privacy"
     ]
   },
   "tuviora": {
     "title": "Tuviora",
-    "seconds": 15,
+    "seconds": 17,
     "chapters": [
       "Event platform overview",
-      "Plan the event",
-      "Explore the features"
+      "Browse event features",
+      "See event types"
     ]
   },
   "sauti-yo-business": {
     "title": "Sauti Yo Business",
-    "seconds": 15,
+    "seconds": 17,
     "chapters": [
       "Small business support",
       "Explore the workflow",
-      "Review legal obligations"
+      "View the reminder preview"
     ]
   },
   "playconnect": {
     "title": "PlayConnect",
-    "seconds": 15,
+    "seconds": 18,
     "chapters": [
       "Discover the platform",
-      "Explore ways to join",
+      "Review platform features",
       "Connect through sport"
     ]
   }
