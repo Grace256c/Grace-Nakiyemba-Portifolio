@@ -10,9 +10,12 @@ export function Contact() {
     }
     setStatus("Sending…");
     try {
+      const body = new URLSearchParams();
+      for (const [key, value] of new FormData(form))
+        body.append(key, String(value));
       const response = await fetch("/", {
         method: "POST",
-        body: new URLSearchParams(new FormData(form)),
+        body,
       });
       if (!response.ok) throw new Error();
       form.reset();

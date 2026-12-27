@@ -1,4 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
+/** @type {[number,string,string,boolean?][]} */
 const prs = [
   [1097, "Formplayer", "Reduce work when opening forms and isolate sessions"],
   [1010, "ODE Desktop", "Adapt navigation to small screens"],

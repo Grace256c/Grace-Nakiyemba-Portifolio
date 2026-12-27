@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ArrowUpRight, ArrowLeft } from "lucide-react";
 import { projects, filterProjects } from "./projects";
+/** @param {{items: typeof projects, Heading?: "h2"|"h3"}} props */
 export function WorkList({ items, Heading = "h3" }) {
   return items.map((p) => (
     <article key={p.slug}>
@@ -90,7 +91,9 @@ export function Study({ p }) {
       <div className="capture">
         <img
           src={"/" + p.image + ".webp"}
-          alt={p.name + " interface preview"}
+          alt={p.alt}
+          width={p.size[0]}
+          height={p.size[1]}
         />
       </div>
       {[
@@ -100,7 +103,17 @@ export function Study({ p }) {
       ].map(([title, text]) => (
         <div className="row" key={title}>
           <h2>{title}</h2>
-          <p>{text}</p>
+          <div>
+            <p>{text}</p>
+            {text === p.role && p.commit && (
+              <a
+                className="line"
+                href={"https://github.com/" + p.repo + "/commit/" + p.commit}
+              >
+                View commit <ArrowUpRight />
+              </a>
+            )}
+          </div>
         </div>
       ))}
       <a className="line" href="/work/">

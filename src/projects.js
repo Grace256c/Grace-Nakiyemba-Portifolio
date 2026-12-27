@@ -3,13 +3,16 @@ export const projects = [
     slug: "sauti-yo",
     name: "Sauti Yo",
     image: "sauti",
+    size: [586, 800],
+    alt: "Sauti Yo’s opening prompt inviting a visitor to describe what happened",
+    commit: "c1b2cd12dba9eca0108791775d45dd89ec5d9539",
     areas: ["AI", "Backend", "Telecom"],
     stack: "Django · PostgreSQL · FAISS · React",
     summary:
       "Legal guidance in Uganda, from a question on a basic phone to an answer grounded in legislation.",
     repo: "Grace256c/Sauti-Yo",
     status: "Integration testing",
-    role: "I built the legal PDF ingestion pipeline, semantic search and answer generation. I also worked on the React guidance flow and Django deployment.",
+    role: "I built the legal PDF ingestion pipeline, semantic search and retrieval-augmented generation (RAG). I also worked on the React guidance flow and Django deployment.",
     design:
       "A person describing a workplace dispute may never use the language of the Employment Act. FAISS matches their question to related passages. The application can include adjacent pages when a section runs across a page break. I limited that expansion to keep unrelated text out of the answer.",
     quality:
@@ -19,6 +22,9 @@ export const projects = [
     slug: "netsage",
     name: "NetSage",
     image: "Netsage",
+    size: [1338, 554],
+    alt: "NetSage landing page for network monitoring and incident response",
+    commit: "32c2a4d61b49c61a7110086618a4dfd2a908bde6",
     areas: ["Backend", "Telecom"],
     stack: "Django REST Framework · React · PostgreSQL",
     summary:
@@ -29,12 +35,14 @@ export const projects = [
     design:
       "An alert tells an operator something changed. Deciding whom to notify requires a link between network events and customer impact. NetSage connects those records in the backend so the operations dashboard and SMS workflow share the same incident.",
     quality:
-      "Simulated events exercise the incident flow without a live outage. The project documents inbound and outbound SMS tests and restricts test deliveries to approved numbers.",
+      "Simulated events exercise the incident flow without a live outage. Automated tests cover incident timelines, delivery callbacks and incoming messages. The project documents inbound and outbound SMS tests and restricts test deliveries to approved numbers.",
   },
   {
     slug: "amanicare",
     name: "AmaniCare",
     image: "AmaniCare",
+    size: [1197, 552],
+    alt: "AmaniCare mobile health guidance landing page",
     areas: ["AI", "Telecom"],
     stack: "FastAPI · SQLAlchemy · DeepSeek · USSD",
     summary:
@@ -51,6 +59,9 @@ export const projects = [
     slug: "playconnect",
     name: "PlayConnect",
     image: "playconnect",
+    size: [1288, 546],
+    alt: "PlayConnect Africa sports discovery homepage",
+    commit: "0cfc358825b8d9d23b95e7d8d00eb29a551c92ce",
     areas: ["Backend", "Telecom"],
     stack: "FastAPI · USSD · SMS",
     summary:
@@ -68,6 +79,8 @@ export const projects = [
     slug: "nyondo",
     name: "Nyondo Hardware",
     image: "Nyondo",
+    size: [1352, 584],
+    alt: "Nyondo Hardware staff sign-in form",
     areas: ["Backend"],
     stack: "Django · SQLite",
     demo: "nyondo-hardware-management-system.onrender.com",
@@ -84,6 +97,8 @@ export const projects = [
     slug: "videx",
     name: "Videx",
     image: "videx",
+    size: [406, 424],
+    alt: "Videx landing screen with a Join button",
     areas: ["Backend", "Web"],
     stack: "Django · Tailwind CSS",
     repo: "Grace256c/CSE-26-03-ST-ASSESSMENT",
@@ -100,6 +115,8 @@ export const projects = [
     slug: "farm2plate",
     name: "Farm2Plate Connect",
     image: "Farm2Plate",
+    size: [569, 420],
+    alt: "Farm2Plate introduction with the maize logo",
     areas: ["Web"],
     stack: "HTML · CSS",
     repo: "Grace256c/Farm2Plate",
