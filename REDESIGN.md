@@ -19,7 +19,7 @@ Editorial ratings out of five in order of complexity, authorship evidence, matur
 |AmaniCare|4 4 3 4 5|78|f429c52 architecture, 9572435 reminders, existing portfolio first-place credit|
 |PlayConnect|4 5 3 4 0|73|748556a services, 0cfc358 integration|
 |Nyondo|4 5 3 4 0|73|4d8b71b roles, 64c479d dashboard|
-|Videx|3 3 2 3 0|50|baseline project description and public assessment repository|
+|Videx|3 3 2 3 0|50|61973e7 backend and frontend|
 |Farm2Plate Connect|2 4 2 3 0|49|86ecdb6 participation page, 48f4ff0 pages|
 
 Tie breaks favour distinct access patterns. No demo inferred from deployment configuration. Nyondo requires login. See live PR pages for current state. Recheck before publication.
