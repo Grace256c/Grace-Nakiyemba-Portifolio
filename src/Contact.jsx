@@ -35,10 +35,10 @@ export function Contact({ resume }) {
         aria-controls="message"
         onClick={() => setOpen(!open)}
       >
-        Get in Touch <Plus aria-hidden="true" />
+        Get in touch <Plus aria-hidden="true" />
       </button>
       <a href={resume}>
-        View Résumé <ArrowUpRight />
+        View résumé <ArrowUpRight />
       </a>
       <form
         id="message"

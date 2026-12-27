@@ -188,35 +188,16 @@ function Footer() {
   return (
     <footer id="contact">
       <div className="wrap">
-        <div className="closing">
-          <div className="invitation">
-            <h2>Let’s connect.</h2>
-            <p>
-              I’m open to remote software engineering roles and international
-              collaborations. If you have a project in mind, I’d love to hear
-              about it.
-            </p>
-            <div className="reach">
-              <Contact resume={resume} />
-            </div>
-          </div>
-          <div className="explore">
-            <h3>Explore</h3>
-            {links.slice(1, 5).map(([href, title]) => (
-              <a key={href} href={href}>
-                {title}
-              </a>
-            ))}
-          </div>
-          <div className="connect">
-            <h3>Connect</h3>
-            <a href="mailto:gracenakiyemba256@gmail.com">
-              gracenakiyemba256@gmail.com
-            </a>
-            <Social />
+        <div className="invitation">
+          <h2>Let’s connect.</h2>
+          <p>
+            Open to professional opportunities and meaningful collaborations.
+          </p>
+          <div className="reach">
+            <Contact resume={resume} />
           </div>
         </div>
-        <div className="signature">
+        <div className="closing">
           <div className="identity">
             <img
               src="/icons/96.png"
@@ -229,6 +210,23 @@ function Footer() {
               Grace Nakiyemba<small>Software &amp; AI Engineer</small>
             </div>
           </div>
+          <div className="explore">
+            <h3>Explore</h3>
+            {links.slice(1, 5).map(([href, title]) => (
+              <a key={href} href={href}>
+                {title}
+              </a>
+            ))}
+          </div>
+          <div className="connect">
+            <h3>Connect</h3>
+            <Social />
+            <a href="mailto:gracenakiyemba256@gmail.com">
+              Email <ArrowUpRight />
+            </a>
+          </div>
+        </div>
+        <div className="signature">
           <small>© {new Date().getFullYear()} Grace Nakiyemba</small>
           <a href="#main">
             Back to top <ArrowUp />

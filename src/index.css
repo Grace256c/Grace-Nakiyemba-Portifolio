@@ -1027,21 +1027,25 @@ footer {
   background: var(--forest);
   color: var(--paper);
 }
-.closing {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
-  gap: clamp(36px, 7vw, 126px);
-  padding-block: clamp(40px, 5vw, 74px);
+.invitation {
+  padding-block: clamp(34px, 4vw, 56px);
 }
 .invitation h2 {
-  font-size: clamp(40px, 4.6vw, 68px);
-  letter-spacing: -0.055em;
+  font-size: clamp(38px, 4.2vw, 60px);
+  letter-spacing: -0.05em;
 }
 .invitation p {
   color: var(--wash);
   font-size: 17px;
-  max-width: 45ch;
-  margin: 16px 0 24px;
+  margin: 12px 0 22px;
+}
+.closing {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  align-items: start;
+  gap: 32px;
+  padding-block: clamp(28px, 3vw, 40px);
+  border-block: 1px solid #ffffff40;
 }
 footer a,
 footer .social a {
@@ -1049,8 +1053,9 @@ footer .social a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 42px;
+  min-height: 36px;
   font-size: 15px;
+  font-weight: 550;
 }
 footer a:hover,
 footer .social a:hover {
@@ -1058,9 +1063,9 @@ footer .social a:hover {
 }
 .closing h3 {
   font-size: 17px;
-  color: #efd5ae;
+  color: var(--wash);
   letter-spacing: 0;
-  margin: 10px 0 15px;
+  margin: 4px 0 10px;
 }
 .explore,
 .connect,
@@ -1071,35 +1076,40 @@ footer .social {
   justify-content: flex-start;
   gap: 0;
 }
-.connect a {
-  overflow-wrap: anywhere;
-  font-weight: 560;
-}
-footer .social a {
-  padding: 5px 0;
-}
 .reach {
   display: grid;
-  align-items: start;
+  max-width: 560px;
   grid-template-columns: max-content 1fr;
-  column-gap: 24px;
+  column-gap: 14px;
 }
 .reach [aria-expanded="true"] svg {
   transform: rotate(45deg);
 }
+footer .button,
+.reach > a {
+  border: 1px solid var(--paper);
+  border-radius: 7px;
+  gap: 10px;
+  padding: 11px 18px;
+  font-size: 15px;
+  font-weight: 680;
+}
 .reach > a {
   grid-area: 1/2;
-  align-self: center;
+  justify-self: start;
+  border-color: var(--champagne);
 }
 footer .button {
   background: var(--paper);
   color: var(--forest);
-  gap: 10px;
-  padding: 12px 18px;
-  font-size: 15px;
 }
 footer .button:hover {
   background: var(--wash);
+}
+.reach > a:hover {
+  border-color: var(--paper);
+  color: var(--paper);
+  text-decoration: none;
 }
 footer form {
   grid-area: 2/1/3/-1;
@@ -1132,8 +1142,7 @@ footer form p:empty {
   display: none;
 }
 .signature {
-  border-top: 1px solid #ffffff40;
-  padding-block: 25px;
+  padding-block: 16px;
   gap: 20px;
 }
 .identity {
@@ -1145,6 +1154,7 @@ footer form p:empty {
   font-weight: 680;
   letter-spacing: -0.025em;
 }
+.identity small,
 .signature small {
   display: block;
   font-size: 14px;
@@ -1155,83 +1165,46 @@ footer form p:empty {
 .signature > a {
   font-size: 14px;
 }
-@media (max-width: 960px) {
+@media (max-width: 700px) {
   .closing {
     grid-template-columns: 1fr 1fr;
-    gap: 25px;
-  }
-  .invitation {
-    grid-column: 1/-1;
-  }
-  .invitation p {
-    max-width: 58ch;
-  }
-  .reach {
-    max-width: 540px;
-  }
-}
-@media (max-width: 700px) {
-  .signature {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 12px;
+    gap: 24px;
   }
   .identity {
     grid-column: 1/-1;
   }
-  .signature small {
-    font-size: 13px;
-  }
-  .closing {
-    grid-template-columns: auto 1fr;
-    gap: 18px 24px;
-  }
-  .closing h3 {
-    margin-bottom: 8px;
-  }
-  .connect > a {
-    display: block;
-    padding: 8px 0;
-    min-height: 0;
-  }
-  .connect {
-    min-width: 0;
-  }
   .invitation p {
     font-size: 16px;
+  }
+  .signature {
+    gap: 6px;
+  }
+  .signature small,
+  .signature > a {
+    font-size: 13px;
+  }
+  .closing a {
+    min-height: 42px;
   }
 }
 @media (max-width: 450px) {
   .reach {
-    column-gap: 14px;
+    column-gap: 10px;
   }
   .reach > a,
   footer .button {
+    padding-inline: 10px;
     font-size: 14px;
+    gap: 5px;
   }
-  footer .button {
-    padding-inline: 12px;
+}
+@media (max-width: 350px) {
+  .reach > a svg {
+    display: none;
   }
-  .closing {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-  .explore {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-  .explore h3 {
-    grid-column: 1/-1;
-  }
-  footer .social {
-    flex-direction: row;
-    gap: 24px;
-  }
-  .signature {
-    gap: 12px 4px;
-  }
+  .signature small,
   .signature > a {
-    font-size: 13px;
+    font-size: 12px;
   }
 }
 
