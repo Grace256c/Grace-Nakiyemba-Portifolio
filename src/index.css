@@ -894,9 +894,14 @@ main h2,
   padding-top: 32px;
 }
 /* Fragment links keep the full profile in HTML, including without JavaScript. */
-.career section:not(#engineering):not(:target),
-.careerBody:has(section:target:not(#engineering)) #engineering {
-  display: none;
+@supports selector(:has(*)) {
+  .career section:not(#engineering):not(:target),
+  .careerBody:has(section:target:not(#engineering)) #engineering {
+    display: none;
+  }
+}
+.career section a {
+  scroll-margin-top: 76px;
 }
 @media (max-width: 700px) {
   .categories {
@@ -1063,12 +1068,61 @@ main h2,
 .recognition p {
   font-size: 16px;
   margin: 6px 0 0;
+  max-width: 84ch;
 }
 #additional .record {
   padding-block: 22px;
 }
-.recognition p {
-  max-width: 84ch;
+@media (max-width: 960px) {
+  .record.contribution {
+    grid-template-columns: auto 1fr;
+    column-gap: 16px;
+    row-gap: 8px;
+  }
+  .record.contribution > div {
+    grid-column: 1 / -1;
+  }
+  .contribution small {
+    grid-area: 1 / 2;
+    align-self: center;
+  }
+  .contribution a {
+    grid-column: 1 / -1;
+  }
+  .contribution img,
+  .roles img,
+  .roleSymbol {
+    width: 48px;
+    height: 48px;
+    font-size: 20px;
+  }
+  .roles .record {
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    align-items: center;
+    padding-block: 24px;
+  }
+  .roles .roleCopy {
+    order: 1;
+    flex: 0 0 100%;
+  }
+  #engineering .roles {
+    padding-inline: 0;
+  }
+}
+@media (max-width: 700px) {
+  .career section {
+    padding-top: 22px;
+  }
+  .record.contribution {
+    padding: 20px;
+  }
+  .career section a {
+    scroll-margin-top: 110px;
+  }
+  .record.contribution h3 {
+    font-size: 24px;
+  }
 }
 @media (max-height: 480px) {
   .categories {

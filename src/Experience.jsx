@@ -291,7 +291,7 @@ export function Profile() {
         <Categories />
         <div>
           {sections.map(({ id, title, entries }) => (
-            <section id={id} key={id} tabIndex={-1}>
+            <section id={id} key={id} tabIndex={-1} aria-label={title}>
               <h2>{title}</h2>
               {id === "engineering" && <Contribution />}
               <div className="roles">
