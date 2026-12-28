@@ -1,0 +1,88 @@
+import assert from "node:assert/strict";
+import { readFileSync, existsSync } from "node:fs";
+import { projects, url } from "../src/projects.js";
+
+const read = (path) => readFileSync("dist" + path, "utf8");
+const urls = [...read("/sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g)].map(
+  (m) => new URL(m[1]),
+);
+const paths = [
+  "/",
+  "/work/",
+  "/open-source/",
+  "/experience/",
+  ...projects.map(url),
+];
+assert.deepEqual(urls.map((u) => u.pathname).sort(), paths.sort());
+const titles = new Set();
+for (const u of urls) {
+  const html = read(u.pathname + "index.html");
+  assert.ok(html.includes('rel="canonical" href="' + u.href + '"'), u.href);
+  assert.equal(html.match(/<h1\b/g)?.length, 1, u.href);
+  assert.match(html, /name="description" content="[^"]+"/);
+  assert.ok(html.includes('property="og:url" content="' + u.href + '"'));
+  const preview = new URL(
+    html.match(/property="og:image" content="([^"]+)"/)[1],
+  );
+  assert.ok(existsSync("dist" + preview.pathname));
+  const mainNav = html.match(/<nav[^>]*id="links"[^>]*>(.*?)<\/nav>/)[1];
+  assert.equal(mainNav.match(/aria-current/g)?.length, 1);
+  const destination = u.pathname.startsWith("/work/") ? "/work/" : u.pathname;
+  assert.ok(
+    mainNav
+      .match(/<a [^>]*aria-current[^>]*>/)[0]
+      .includes('href="' + destination + '"'),
+  );
+  titles.add(html.match(/<title>(.+?)<\/title>/)[1]);
+  const players = html.match(/<video\b[^>]*>/g) ?? [];
+  assert.equal(players.length, html.match(/<dialog\b/g)?.length ?? 0, u.href);
+  if (u.pathname === "/") {
+    assert.equal(players.length, 3);
+    assert.match(html, /<h2>Featured Projects<\/h2>/);
+    assert.deepEqual(
+      Array.from(
+        html.matchAll(/aria-label="Watch ([^"]+) demo,/g),
+        (m) => m[1],
+      ),
+      ["WANO256", "Sauti Yo", "Mwalimu"],
+    );
+  }
+  if (u.pathname === "/experience/") {
+    const sections = Array.from(
+      html.split("</main>")[0].matchAll(/<h2>(.*?)<\/h2>/g),
+      (m) => m[1].replaceAll("&amp;", "&"),
+    );
+    assert.deepEqual(sections, [
+      "Engineering & Professional Experience",
+      "Leadership & Community",
+      "Education & Credentials",
+      "Additional Professional Experience",
+    ]);
+  }
+  for (const player of players) {
+    assert.match(player, /preload="none"/);
+    assert.match(player, / controls/);
+    assert.doesNotMatch(player, / (src=|autoplay)/i);
+  }
+  const schema = JSON.parse(
+    html.match(/application\/ld\+json">(.+?)<\/script>/)[1],
+  );
+  if (schema.video) {
+    assert.equal(players.length, 1);
+    assert.ok(existsSync("dist" + new URL(schema.video.contentUrl).pathname));
+    assert.ok(existsSync("dist" + new URL(schema.video.thumbnailUrl).pathname));
+  }
+  for (const [, ref] of html.matchAll(/(?:href|src)="([/#][^"]*)"/g)) {
+    const { pathname, hash } = new URL(ref, u);
+    const path = pathname.endsWith("/") ? pathname + "index.html" : pathname;
+    assert.ok(existsSync("dist" + path), path);
+    if (hash) assert.ok(read(path).includes('id="' + hash.slice(1) + '"'), ref);
+  }
+}
+assert.equal(titles.size, paths.length);
+assert.match(read("/404.html"), /noindex/);
+console.log(
+  "Checked metadata, local links and fragments on",
+  paths.length,
+  "routes",
+);

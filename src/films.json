@@ -1,0 +1,119 @@
+{
+  "wano256": {
+    "title": "WANO256",
+    "seconds": 29,
+    "chapters": [
+      "Discover Uganda",
+      "Find Kasubi Tombs",
+      "Reveal the story QR code",
+      "Visit the Kasubi Tombs",
+      "Read in Luganda",
+      "Heritage Passport and mobile story"
+    ]
+  },
+  "sauti-yo": {
+    "title": "Sauti Yo",
+    "seconds": 29,
+    "chapters": [
+      "Know your rights",
+      "Choose a situation",
+      "Describe a pay dispute",
+      "Review the next steps"
+    ]
+  },
+  "mwalimu": {
+    "title": "Mwalimu",
+    "seconds": 21,
+    "chapters": [
+      "Revision by level",
+      "Choose a subject",
+      "Find a past paper",
+      "Open the sample PDF",
+      "Explore the topics"
+    ]
+  },
+  "netsage": {
+    "title": "NetSage",
+    "seconds": 18,
+    "chapters": [
+      "Monitor a simulated outage",
+      "Locate the shared fault",
+      "Compare network signals",
+      "Review incidents and alerts"
+    ]
+  },
+  "amanicare": {
+    "title": "AmaniCare",
+    "seconds": 16,
+    "chapters": [
+      "Health information",
+      "Meet the assistant",
+      "See access options"
+    ]
+  },
+  "open-source": {
+    "title": "Open Data Ensemble",
+    "seconds": 17,
+    "chapters": [
+      "Community website",
+      "Collect in the field",
+      "Synchronise records",
+      "Explore the data"
+    ]
+  },
+  "videx": {
+    "title": "Videx",
+    "seconds": 19,
+    "chapters": [
+      "Browse the library",
+      "Prepare an upload",
+      "Play a sample clip"
+    ]
+  },
+  "nyondo": {
+    "title": "Nyondo Hardware",
+    "seconds": 17,
+    "chapters": [
+      "Review the dashboard",
+      "Check stock levels",
+      "Inspect an item",
+      "Browse suppliers and low stock"
+    ]
+  },
+  "nextchapter": {
+    "title": "NextChapter",
+    "seconds": 17,
+    "chapters": [
+      "Learning beyond school",
+      "Explore the process",
+      "See who it supports and review privacy"
+    ]
+  },
+  "tuviora": {
+    "title": "Tuviora",
+    "seconds": 17,
+    "chapters": [
+      "Event platform overview",
+      "Browse event features",
+      "See event types"
+    ]
+  },
+  "sauti-yo-business": {
+    "title": "Sauti Yo Business",
+    "seconds": 17,
+    "chapters": [
+      "Small business support",
+      "Explore the workflow",
+      "View the reminder preview"
+    ]
+  },
+  "playconnect": {
+    "title": "PlayConnect",
+    "seconds": 18,
+    "chapters": [
+      "Discover the platform",
+      "Review platform features",
+      "Connect through sport"
+    ]
+  }
+}
