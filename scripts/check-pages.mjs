@@ -48,6 +48,14 @@ for (const u of urls) {
     );
   }
   if (u.pathname === "/experience/") {
+    for (const id of ["engineering", "leadership", "education", "additional"]) {
+      assert(html.includes('href="#' + id + '"'));
+      assert(html.includes('<section id="' + id + '"'));
+    }
+    assert(html.includes("21 May – 21 June 2026"));
+    assert(html.includes("BSV Basics"));
+    assert(html.includes("Community Council member"));
+    assert(html.includes("Uganda National Examinations Board"));
     const sections = Array.from(
       html.split("</main>")[0].matchAll(/<h2>(.*?)<\/h2>/g),
       (m) => m[1].replaceAll("&amp;", "&"),

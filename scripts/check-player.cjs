@@ -65,6 +65,17 @@ const { chromium, firefox } = require("playwright"),
   await trigger.click();
   assert(await p.locator("#message").isHidden());
   await p.goto(base + "/experience/");
+  assert.equal(
+    await p.locator("main section:visible").getAttribute("id"),
+    "engineering",
+  );
+  assert(
+    await p.locator(".careerIntro img").evaluate((img) => img.naturalWidth > 0),
+  );
+  assert.equal(
+    await p.locator(".contribution a").getAttribute("href"),
+    "/open-source/",
+  );
   assert.equal(await p.locator(".capabilities h4:visible").count(), 6);
   assert.equal(await p.locator(".capabilities p:visible").count(), 6);
   assert.equal(await p.locator("#engineering .record").count(), 3);
@@ -79,11 +90,26 @@ const { chromium, firefox } = require("playwright"),
       id,
     );
     assert.equal(await p.locator(".categories [aria-current]").count(), 1);
+    assert.equal(
+      await p.locator("main section:visible").getAttribute("id"),
+      id,
+    );
+    assert(
+      await p.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    );
   }
   await p.getByText("Blockchain & Web3", { exact: true }).click();
   assert(
     await p.getByText("Blockchain credentials", { exact: true }).isVisible(),
   );
+  await p.getByText("Blockchain credentials", { exact: true }).click();
+  await p.waitForSelector("#education:visible");
+  await p.goBack();
+  await p.waitForSelector("#engineering:visible");
+  await p.goto(base + "/experience/#leadership");
+  await p.waitForSelector("#leadership:visible");
   await p.goto(base + "/work/");
   await p.fill("input[type=search]", "xyz");
   assert.equal(await p.locator("article").count(), 0);
