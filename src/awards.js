@@ -58,3 +58,9 @@ export const mobilityAward = {
   field: "Multimodal public transport safety and smart mobility",
   source: "https://kacyber.com/events/code-queens",
 };
+
+export function awardFor(slug) {
+  const award = teamAwards.find((item) => item.slug === slug);
+  if (!award) return undefined;
+  return `${talking} · ${award.event} · ${placements[award.place - 1]}`;
+}

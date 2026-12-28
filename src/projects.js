@@ -26,7 +26,7 @@ export const projects = [
     summary:
       "A legal guide that connects everyday questions to relevant passages in Ugandan legislation.",
     repo: "Grace256c/Sauti-Yo",
-    status: "Integration testing · Second place, Africa’s Talking",
+    status: "Integration testing",
     role: "I built the legal PDF ingestion pipeline, semantic search and retrieval-augmented generation (RAG). I also worked on the React guidance flow and Django deployment.",
     design:
       "A person describing a workplace dispute may never use the language of the Employment Act. FAISS matches their question to related passages. The application can include adjacent pages when a section runs across a page break. I limited that expansion to keep unrelated text out of the answer.",
@@ -38,7 +38,7 @@ export const projects = [
     name: "Mwalimu",
     areas: ["Education", "AI", "Web"],
     stack: "Next.js · TypeScript · Prisma · SQLite",
-    status: "Education prototype · Third place at a team hackathon",
+    status: "Education prototype",
     summary:
       "An exam revision app that lets learners find past papers and save selected material for offline study.",
     role: "I registered the service worker, built the offline shell and added controls to save approved revision text. The earlier interface in this recording uses the name Musomesa.",
@@ -82,7 +82,7 @@ export const projects = [
     summary:
       "A women’s health prototype for asking questions through a feature phone without a mobile data plan.",
     demo: "amanicare-every-woman.lovable.app",
-    status: "First place · Africa’s Talking Women in Tech",
+    status: "Health technology prototype",
     role: "My contribution focused on the backend architecture and the records that drive reminders.",
     design:
       "A short USSD session has to accommodate registration as well as questions. An Africa’s Talking webhook receives menu responses. FastAPI routes delegate to services that use profile context and a separate data access layer.",
@@ -102,7 +102,7 @@ export const projects = [
       "Athlete profiles and scout discovery for African sports communities, with mobile channels alongside the web app.",
     repo: "Grace256c/Play_Connect",
     demo: "playconnect-africa.lovable.app",
-    status: "Prototype · Second place, Africa’s Talking",
+    status: "Sports technology prototype",
     role: "I added athlete, team and follow models, built API routes and connected the dashboard, athlete profile and scout search to the backend.",
     design:
       "A scout and an athlete need different views of the same profile. Connecting both screens to the API replaced separate sample records. I also added USSD and SMS services and a voice webhook.",
