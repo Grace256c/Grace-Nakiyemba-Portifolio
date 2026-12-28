@@ -1,3 +1,4 @@
+import { awardFor } from "../src/awards.js";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { projects, url } from "../src/projects.js";
@@ -48,7 +49,13 @@ for (const u of urls) {
     );
   }
   if (u.pathname === "/experience/") {
-    for (const id of ["engineering", "leadership", "education", "additional"]) {
+    for (const id of [
+      "engineering",
+      "leadership",
+      "awards",
+      "education",
+      "additional",
+    ]) {
       assert(html.includes('href="#' + id + '"'));
       assert(html.includes('<section id="' + id + '"'));
     }
@@ -56,6 +63,9 @@ for (const u of urls) {
     assert(html.includes("BSV Basics"));
     assert(html.includes("Community Council member"));
     assert(html.includes("Uganda National Examinations Board"));
+    assert.equal(html.match(/class="honour"/g)?.length, 6);
+    assert(html.includes("Transafe Move Ug"));
+    assert(!html.includes("cybersecurity prototype"));
     const sections = Array.from(
       html.split("</main>")[0].matchAll(/<h2>(.*?)<\/h2>/g),
       (m) => m[1].replaceAll("&amp;", "&"),
@@ -63,6 +73,7 @@ for (const u of urls) {
     assert.deepEqual(sections, [
       "Engineering & Professional Experience",
       "Leadership & Community",
+      "Awards & Recognition",
       "Education & Credentials",
       "Additional Professional Experience",
     ]);
@@ -75,6 +86,11 @@ for (const u of urls) {
   const schema = JSON.parse(
     html.match(/application\/ld\+json">(.+?)<\/script>/)[1],
   );
+  const project = projects.find((p) => url(p) === u.pathname);
+  if (project) {
+    assert.equal(schema.mainEntity.award, awardFor(project.slug));
+    if (schema.mainEntity.award) assert(html.includes("Team recognition"));
+  }
   if (schema.video) {
     assert.equal(players.length, 1);
     assert.ok(existsSync("dist" + new URL(schema.video.contentUrl).pathname));

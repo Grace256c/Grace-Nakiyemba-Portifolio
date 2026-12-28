@@ -907,16 +907,29 @@ main h2,
 .career section a {
   scroll-margin-top: 76px;
 }
+@media (max-width: 960px) {
+  .categories {
+    gap: 0 3vw;
+  }
+  .categories a {
+    font-size: 15px;
+  }
+}
 @media (max-width: 700px) {
   .categories {
     flex-wrap: wrap;
     justify-content: center;
-    gap: 0 clamp(12px, 4vw, 24px);
+    gap: 0 8px;
     padding-block: 5px;
   }
   .categories a {
+    justify-content: center;
+    flex-basis: 30%;
     padding-block: 8px;
     font-size: clamp(14px, 3.7vw, 15px);
+  }
+  .categories a:nth-last-child(-n + 2) {
+    flex-basis: 40%;
   }
   .career section {
     scroll-margin-top: 100px;
@@ -1119,6 +1132,42 @@ main h2,
 .awardLinks a + a {
   color: var(--muted);
   font-weight: 550;
+}
+@media (max-width: 960px) {
+  .honour {
+    grid-template-columns: 1fr 1.35fr;
+    gap: 10px 28px;
+    padding: 24px 14px;
+  }
+  .awardLinks {
+    grid-column: 1/-1;
+    flex-direction: row;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .awardLinks a {
+    min-height: 44px;
+  }
+}
+@media (max-width: 700px) {
+  .awardGroup h3 {
+    padding: 15px 16px;
+  }
+  .honour {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 22px 0 14px;
+  }
+  .awardLinks {
+    gap: 0 14px;
+  }
+  .awardLinks a {
+    font-size: 14px;
+    gap: 4px;
+  }
+  .honour p {
+    font-size: 15px;
+  }
 }
 #additional .record {
   padding-block: 22px;

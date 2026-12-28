@@ -1,3 +1,4 @@
+import { teamAwards, mobilityAward } from "./src/awards.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { existsSync, readFileSync, statSync } from "node:fs";
@@ -87,4 +88,22 @@ test("delivery movies have a fast-start MP4 index", () => {
     const index = movie.indexOf("moov");
     assert.ok(index > 0 && index < movie.indexOf("mdat"), key);
   }
+});
+
+test("six distinct team honours retain the confirmed placements", () => {
+  assert.deepEqual(
+    Object.fromEntries(teamAwards.map((a) => [a.slug, a.place])),
+    {
+      wano256: 1,
+      amanicare: 1,
+      "sauti-yo": 2,
+      playconnect: 2,
+      mwalimu: 3,
+    },
+  );
+  assert.equal(teamAwards.length, 5);
+  for (const award of teamAwards)
+    assert(projects.some((p) => p.slug === award.slug));
+  assert.equal(mobilityAward.place, 1);
+  assert.equal(mobilityAward.name, "Transafe Move Ug");
 });

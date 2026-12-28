@@ -24,7 +24,7 @@ The build runs Vite and then pages.js. Serve dist/ at the domain root. Each proj
 - src/App.jsx contains navigation, the portrait, homepage composition and footer.
 - src/projects.js supplies the ranked archive, case studies and social previews. Keep slugs unique and update screenshot dimensions and alt text together. Keep the first three entries in homepage order.
 - src/Work.jsx renders the index, filters and study template.
-- src/Experience.jsx renders the four career categories and six technical capability groups. Native fragment links select each category without removing content from the static HTML. Keep independent projects, internships, study and community roles distinct.
+- src/Experience.jsx renders the five career categories and six technical capability groups. Native fragment links select each category without removing content from the static HTML. Keep independent projects, internships, study and community roles distinct.
 - src/Profile.jsx records pull request statuses as a dated snapshot. Verify the state on GitHub before updating the date.
 - src/Contact.jsx handles form submission. Keep the static Netlify fields in sync.
 - src/index.css contains typography, colours and responsive layout. Interactive transitions respect reduced motion settings.
@@ -51,6 +51,8 @@ NODE_PATH=/tmp/portfolio-qa/node_modules node scripts/check-player.cjs firefox
 
 ## Experience page
 
-Run `npm run dev` and open `/experience/`. Engineering is the default. Test the links to `#leadership`, `#education` and `#additional` with the keyboard and browser history. Both the static page check and browser suite cover these categories.
+Run `npm run dev` and open `/experience/`. Engineering is the default. Test the links to `#leadership`, `#awards`, `#education` and `#additional` with the keyboard and browser history. Both the static page check and browser suite cover these categories.
 
 The speaking photograph uses stripped 640px and 1120px WebP copies of the same crop. Keep the originals and photo selection sheets outside the repository. The round Open Data Ensemble mark identifies the contributor and Community Council entries. It comes from [the ODE portal assets](https://github.com/OpenDataEnsemble/ode/blob/4fff3e74/synkronus-portal/src/assets/ode-logo-round.png) and retains the [MIT notice](public/ode-career-license.txt).
+
+Team placements and event sources live in `src/awards.js`. Keep ceremony photographs and private evidence out of the repository. Check each event listing for the name and date and verify the team result separately. The published case studies and their CreativeWork metadata share the same award data.
