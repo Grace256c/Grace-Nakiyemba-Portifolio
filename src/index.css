@@ -871,31 +871,47 @@ main h2,
     margin-bottom: 14px;
   }
 }
-.careerBody {
-  display: grid;
-  grid-template-columns: 20% minmax(0, 1fr);
-  gap: 6%;
-  align-items: start;
-}
 .categories {
   display: flex;
-  flex-direction: column;
+  justify-content: flex-start;
+  gap: clamp(24px, 5vw, 76px);
   position: sticky;
-  top: 35px;
-  align-items: start;
-  gap: 6px;
+  top: 0;
+  z-index: 2;
+  background: var(--paper);
+  border-block: 1px solid var(--line);
 }
 .categories a {
-  font-size: 17px;
+  padding-block: 17px;
   color: var(--muted);
 }
-.career section {
-  scroll-margin-top: 42px;
+.categories a[aria-current] {
+  color: var(--forest);
+  font-weight: 750;
 }
-.career section + section {
-  margin-top: 68px;
-  padding-top: 48px;
-  border-top: 1px solid var(--line);
+.career section {
+  scroll-margin-top: 64px;
+  padding-top: 32px;
+}
+/* Fragment links keep the full profile in HTML, including without JavaScript. */
+.career section:not(#engineering):not(:target),
+.careerBody:has(section:target:not(#engineering)) #engineering {
+  display: none;
+}
+@media (max-width: 700px) {
+  .categories {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 12px;
+    padding-block: 5px;
+  }
+  .categories a {
+    padding-block: 8px;
+    font-size: 15px;
+  }
+  .career section {
+    scroll-margin-top: 100px;
+  }
 }
 .career h2 {
   font-size: clamp(29px, 3vw, 42px);
@@ -1016,43 +1032,6 @@ main h2,
 }
 #additional .timeline {
   --interval: 24px;
-}
-@media (max-width: 760px) {
-  .careerBody {
-    display: block;
-  }
-  .categories {
-    z-index: 2;
-    top: 0;
-    display: grid;
-    grid-template-columns: auto auto;
-    gap: 0 16px;
-    align-items: center;
-    background: var(--paper);
-    border-block: 1px solid var(--line);
-    margin-bottom: 32px;
-    padding-block: 4px;
-  }
-  .categories a {
-    font-size: 15px;
-    padding-block: 8px;
-  }
-  .career section {
-    scroll-margin-top: 115px;
-  }
-  .career section + section {
-    padding-top: 24px;
-    margin-top: 40px;
-  }
-  .timeline {
-    --indent: 24px;
-  }
-  .career h2 {
-    margin-bottom: 28px;
-  }
-  .career a {
-    scroll-margin-top: 116px;
-  }
 }
 @media (max-height: 480px) {
   .categories {

@@ -195,7 +195,7 @@ const sections = [
   },
   {
     id: "additional",
-    label: "Additional roles",
+    label: "Additional Roles",
     title: "Additional Professional Experience",
     entries: [
       [
@@ -234,23 +234,13 @@ const sections = [
 function Categories() {
   const [current, setCurrent] = useState(sections[0].id);
   useEffect(() => {
-    const targets = sections.map(({ id }) => document.getElementById(id));
     function sync() {
-      const active = targets
-        .filter(
-          (el) =>
-            el.getBoundingClientRect().top <= Math.min(innerHeight * 0.35, 190),
-        )
-        .pop();
-      setCurrent(active?.id ?? sections[0].id);
+      const selected = sections.find(({ id }) => location.hash === "#" + id);
+      setCurrent(selected?.id ?? sections[0].id);
     }
     sync();
-    window.addEventListener("scroll", sync, { passive: true });
-    window.addEventListener("resize", sync);
-    return () => {
-      window.removeEventListener("scroll", sync);
-      window.removeEventListener("resize", sync);
-    };
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
   }, []);
   return (
     <nav aria-label="Experience categories" className="categories">
