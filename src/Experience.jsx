@@ -1,5 +1,6 @@
+import { Awards } from "./Awards";
 import { useState, useEffect } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, CodeXml, Terminal } from "lucide-react";
 
 const skills = [
   [
@@ -65,25 +66,13 @@ const sections = [
     title: "Engineering & Professional Experience",
     entries: [
       [
-        "2026 – Present",
-        "Open-source contributor",
-        "Open Data Ensemble",
-        <p key="ode">
-          Collaborate with maintainers to test offline data collection software
-          across platforms.{" "}
-          <a href="/open-source/">
-            Review contributions <ArrowUpRight />
-          </a>
-        </p>,
-      ],
-      [
         "2025 – Present",
-        "Software engineer",
-        "Independent and team projects",
+        "Software & AI Engineer",
+        "Independent & Collaborative Projects",
         <p key="projects">
-          Develop web applications from API design through release testing.
-          Recent projects include a legal search tool and an offline revision
-          app.{" "}
+          I design APIs, integrate backend services and test full-stack
+          applications. My projects include an AI assistant for legal research
+          and an offline study tool.{" "}
           <a href="/work/">
             Explore projects <ArrowUpRight />
           </a>
@@ -91,9 +80,9 @@ const sections = [
       ],
       [
         "21 May – 21 June 2026",
-        "Python development intern",
-        "Codveda Technologies · Remote",
-        "Developed and tested a blog, a student records system and a task manager, with particular attention to data handling and debugging.",
+        "Python Development Intern",
+        "Codveda Technologies",
+        "Built and tested three Python applications for blogging, student records and task management. Debugged data handling across the applications.",
       ],
     ],
   },
@@ -106,7 +95,7 @@ const sections = [
         "Nov 2026 – Present",
         "Community Council member",
         "Open Data Ensemble",
-        "Facilitated the 2 December council discussion on how contributors collaborate across the project.",
+        "Facilitated the 2 December council discussion on collaboration between contributors and project teams.",
       ],
       [
         "Aug 2026 – Present",
@@ -124,7 +113,7 @@ const sections = [
         "2026",
         "Peer mentor and co-facilitator",
         "Build Her Tech",
-        "Co-led peer learning sessions for women entering technology.",
+        "Co-led technical learning sessions for women entering technology.",
       ],
       [
         "2026",
@@ -133,6 +122,12 @@ const sections = [
         "Spoke at International Women’s Day and the International Day of Women and Girls in Science.",
       ],
     ],
+  },
+  {
+    id: "awards",
+    label: "Awards",
+    title: "Awards & Recognition",
+    entries: [],
   },
   {
     id: "education",
@@ -149,7 +144,7 @@ const sections = [
         "Jan 2026 – Present",
         "Software engineering scholar",
         "Groundbreaker Talents",
-        "Participating in Cohort 6 of the software engineering scholarship programme.",
+        "Currently studying software engineering as a Cohort 6 scholarship recipient.",
       ],
       [
         "Oct 2026",
@@ -175,7 +170,7 @@ const sections = [
       ],
       [
         "2026",
-        "Software development participant",
+        "Software development",
         "ioTec She Builds Code Camp",
         "Resolved dependency issues and verified builds for a React and TypeScript application backed by Convex.",
       ],
@@ -183,7 +178,7 @@ const sections = [
         "2026",
         "Project Planning & Management",
         "University of Virginia",
-        "Short course in planning and managing projects.",
+        "Coursework in project planning and management.",
       ],
       [
         "2025",
@@ -195,7 +190,7 @@ const sections = [
   },
   {
     id: "additional",
-    label: "Additional roles",
+    label: "Additional Roles",
     title: "Additional Professional Experience",
     entries: [
       [
@@ -231,26 +226,38 @@ const sections = [
     ],
   },
 ];
+function Contribution() {
+  return (
+    <article className="record contribution">
+      <img src="/ode-career.png" alt="" width="68" height="68" />
+      <div>
+        <div className="org">Open Data Ensemble</div>
+        <h3>Open-source Contributor</h3>
+        <p>
+          I work with maintainers to make offline data collection more reliable.
+          I’ve improved form loading, keyboard accessibility and CLI
+          synchronisation. I also write automated tests, maintain CI/CD checks,
+          validate releases and document installation and recovery.
+        </p>
+      </div>
+      <small>2026 – Present</small>
+      <a href="/open-source/">
+        View Contributions <ArrowUpRight />
+      </a>
+    </article>
+  );
+}
+
 function Categories() {
   const [current, setCurrent] = useState(sections[0].id);
   useEffect(() => {
-    const targets = sections.map(({ id }) => document.getElementById(id));
     function sync() {
-      const active = targets
-        .filter(
-          (el) =>
-            el.getBoundingClientRect().top <= Math.min(innerHeight * 0.35, 190),
-        )
-        .pop();
-      setCurrent(active?.id ?? sections[0].id);
+      const selected = sections.find(({ id }) => location.hash === "#" + id);
+      setCurrent(selected?.id ?? sections[0].id);
     }
     sync();
-    window.addEventListener("scroll", sync, { passive: true });
-    window.addEventListener("resize", sync);
-    return () => {
-      window.removeEventListener("scroll", sync);
-      window.removeEventListener("resize", sync);
-    };
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
   }, []);
   return (
     <nav aria-label="Experience categories" className="categories">
@@ -270,36 +277,65 @@ function Categories() {
 export function Profile() {
   return (
     <div className="wrap block career">
-      <h1>Experience</h1>
+      <div className="careerIntro">
+        <div>
+          <h1>Experience</h1>
+          <p>
+            A multidisciplinary background in software engineering, intelligent
+            systems, technical collaboration and professional leadership.
+          </p>
+        </div>
+        <img
+          src="/grace-speaking.webp"
+          srcSet="/grace-speaking-small.webp 640w, /grace-speaking.webp 1120w"
+          sizes="(max-width: 700px) 86vw, (max-width: 1349px) 40vw, 534px"
+          width="1120"
+          height="760"
+          fetchPriority="high"
+          alt="Grace Nakiyemba facing the audience as she speaks into a handheld microphone"
+        />
+      </div>
       <div className="careerBody">
         <Categories />
         <div>
           {sections.map(({ id, title, entries }) => (
-            <section id={id} key={id} tabIndex={-1}>
+            <section id={id} key={id} tabIndex={-1} aria-label={title}>
               <h2>{title}</h2>
-              <div className="timeline">
-                {entries.map(([date, role, org, detail]) => (
-                  <article key={role} className="record">
-                    <small>{date}</small>
-                    <h3>{role}</h3>
-                    <div className="org">{org}</div>
-                    {typeof detail === "string" ? <p>{detail}</p> : detail}
-                  </article>
-                ))}
-              </div>
-              {id === "engineering" && (
-                <>
-                  <aside className="recognition">
-                    <h3>Project recognition</h3>
-                    <p>
-                      At the 2026 Code Queen hackathon, I led the eight-person
-                      KaCyber SafeMove team as Scrum Master. Our cybersecurity
-                      prototype won first place in Cohort 14.
-                    </p>
-                  </aside>
-                  <Capabilities />
-                </>
+              {id === "engineering" && <Contribution />}
+              {id === "awards" ? (
+                <Awards />
+              ) : (
+                <div className="roles">
+                  {entries.map(([date, role, org, detail]) => (
+                    <article key={role} className="record">
+                      {id === "engineering" && (
+                        <div className="roleSymbol" aria-hidden="true">
+                          {org === "Codveda Technologies" ? (
+                            <Terminal />
+                          ) : (
+                            <CodeXml />
+                          )}
+                        </div>
+                      )}
+                      {org === "Open Data Ensemble" && (
+                        <img
+                          src="/ode-career.png"
+                          width="52"
+                          height="52"
+                          alt=""
+                        />
+                      )}
+                      <div className="roleCopy">
+                        <div className="org">{org}</div>
+                        <h3>{role}</h3>
+                        {typeof detail === "string" ? <p>{detail}</p> : detail}
+                      </div>
+                      <small>{date}</small>
+                    </article>
+                  ))}
+                </div>
               )}
+              {id === "engineering" && <Capabilities />}
             </section>
           ))}
         </div>

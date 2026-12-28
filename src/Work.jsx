@@ -1,3 +1,4 @@
+import { awardFor } from "./awards";
 import { SocialLink } from "./SocialLink";
 import { useState } from "react";
 import { ArrowUpRight, ArrowLeft } from "lucide-react";
@@ -111,6 +112,7 @@ export function Archive() {
   );
 }
 export function Study({ p }) {
+  const honour = awardFor(p.slug);
   let next = projects[(projects.indexOf(p) + 1) % projects.length];
   return (
     <article className="wrap block study">
@@ -120,6 +122,7 @@ export function Study({ p }) {
       <h1>{p.name}</h1>
       <p className="lead">{p.summary}</p>
       <p>{p.status}</p>
+      {honour && <p>Team recognition · {honour}</p>}
       <div className="actions">
         {p.repo && (
           <SocialLink href={"https://github.com/" + p.repo} label="GitHub" />

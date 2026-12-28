@@ -1,3 +1,4 @@
+import { awardFor } from "./src/awards.js";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { build } from "vite";
 import { createElement } from "react";
@@ -66,6 +67,7 @@ async function render(path, name, summary, p) {
           name: p.name,
           description: summary,
           contributor: person,
+          award: awardFor(p.slug),
           image,
         }
       : person,
@@ -122,7 +124,7 @@ await render(
 await render(
   "/experience/",
   "Experience | Grace Nakiyemba",
-  "Grace Nakiyemba’s engineering projects, technical capabilities, community leadership and credentials in software, AI and blockchain.",
+  "Grace Nakiyemba’s engineering projects, technical capabilities, team awards, community leadership and credentials in software, AI and blockchain.",
 );
 for (const p of projects)
   await render(
