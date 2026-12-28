@@ -270,7 +270,24 @@ function Categories() {
 export function Profile() {
   return (
     <div className="wrap block career">
-      <h1>Experience</h1>
+      <div className="careerIntro">
+        <div>
+          <h1>Experience</h1>
+          <p>
+            A multidisciplinary background in software engineering, intelligent
+            systems, technical collaboration and professional leadership.
+          </p>
+        </div>
+        <img
+          src="/grace-speaking.webp"
+          srcSet="/grace-speaking-small.webp 640w, /grace-speaking.webp 1120w"
+          sizes="(max-width: 700px) 88vw, (max-width: 1349px) 40vw, 534px"
+          width="1120"
+          height="760"
+          fetchPriority="high"
+          alt="Grace Nakiyemba speaking into a microphone at a technology event"
+        />
+      </div>
       <div className="careerBody">
         <Categories />
         <div>
