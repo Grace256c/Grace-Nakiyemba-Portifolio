@@ -1,3 +1,4 @@
+import { SocialLink } from "./SocialLink";
 import { useState } from "react";
 import { ArrowUpRight, ArrowLeft } from "lucide-react";
 import { projects, filterProjects, url, featured } from "./projects";
@@ -121,9 +122,7 @@ export function Study({ p }) {
       <p>{p.status}</p>
       <div className="actions">
         {p.repo && (
-          <a href={"https://github.com/" + p.repo}>
-            GitHub <ArrowUpRight />
-          </a>
+          <SocialLink href={"https://github.com/" + p.repo} label="GitHub" />
         )}
         {p.demo && (
           <a href={"https://" + p.demo + "/"}>

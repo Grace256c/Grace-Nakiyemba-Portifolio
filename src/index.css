@@ -1152,6 +1152,30 @@ footer form p:empty {
   padding-block: 16px;
   gap: 20px;
 }
+a.socialLink,
+footer .social a.socialLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+}
+footer .social a.socialLink {
+  padding-block: 0;
+}
+.socialLink svg {
+  width: 19px;
+  height: 19px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .socialLink {
+    transition: color 160ms ease;
+  }
+  .socialLink svg {
+    transition: transform 160ms ease;
+  }
+  .socialLink:is(:hover, :focus-visible) svg {
+    transform: translateY(-1px);
+  }
+}
 .identity {
   display: flex;
   align-items: center;
@@ -1190,7 +1214,7 @@ footer form p:empty {
   .signature > a {
     font-size: 13px;
   }
-  .closing a {
+  footer .closing a {
     min-height: 42px;
   }
 }

@@ -1,3 +1,4 @@
+import { SocialLink } from "./SocialLink";
 import { useState, useRef, useEffect } from "react";
 import { ArrowUpRight, ArrowDown, ArrowUp, Menu, X } from "lucide-react";
 import { Contact } from "./Contact";
@@ -25,12 +26,8 @@ function Mark() {
 function Social() {
   return (
     <div className="social">
-      <a href="https://www.linkedin.com/in/grace-nakiyemba/">
-        LinkedIn <ArrowUpRight />
-      </a>
-      <a href="https://github.com/Grace256c">
-        GitHub <ArrowUpRight />
-      </a>
+      <SocialLink href="https://www.linkedin.com/in/grace-nakiyemba/" label="LinkedIn" />
+      <SocialLink href="https://github.com/Grace256c" label="GitHub" />
     </div>
   );
 }
@@ -221,9 +218,7 @@ function Footer() {
           <div className="connect">
             <h3>Connect</h3>
             <Social />
-            <a href="mailto:gracenakiyemba256@gmail.com">
-              Email <ArrowUpRight />
-            </a>
+            <SocialLink href="mailto:gracenakiyemba256@gmail.com" label="Email" />
           </div>
         </div>
         <div className="signature">
