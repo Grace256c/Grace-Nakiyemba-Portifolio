@@ -909,14 +909,14 @@ main h2,
 }
 @media (max-width: 700px) {
   .categories {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 clamp(12px, 4vw, 24px);
     padding-block: 5px;
   }
   .categories a {
     padding-block: 8px;
-    font-size: 15px;
+    font-size: clamp(14px, 3.7vw, 15px);
   }
   .career section {
     scroll-margin-top: 100px;
@@ -1060,19 +1060,65 @@ main h2,
 #additional .record h3 {
   font-size: 21px;
 }
-.recognition {
-  margin-top: 32px;
-  padding: 20px 24px;
-  background: var(--wash);
-  border-radius: 8px;
+.awardIntro {
+  margin-top: 12px;
+  max-width: 70ch;
 }
-.recognition h3 {
-  font-size: 18px;
+.awardGroup {
+  margin-top: clamp(32px, 4vw, 52px);
 }
-.recognition p {
-  font-size: 16px;
+.awardGroup h3 {
+  background: var(--forest);
+  color: var(--paper);
+  font-size: clamp(20px, 2vw, 26px);
+  padding: 18px 24px;
+  border-radius: 10px;
+}
+.honour {
+  display: grid;
+  grid-template-columns: 1fr 1.45fr 158px;
+  gap: 20px 5%;
+  padding: 26px 24px;
+}
+.honour + .honour {
+  border-top: 1px solid var(--line);
+}
+.honour h4 {
+  margin: 0;
+  letter-spacing: -0.035em;
+  font-size: clamp(21px, 1.8vw, 26px);
+  line-height: 1.2;
+}
+.honour p {
   margin: 6px 0 0;
-  max-width: 84ch;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.awardOutcome strong {
+  color: var(--forest);
+  font-size: 17px;
+}
+.awardOutcome small {
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+}
+.awardLinks {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: center;
+}
+.awardLinks a {
+  display: inline-flex;
+  align-items: center;
+  font-size: 15px;
+  gap: 7px;
+  min-height: 40px;
+}
+.awardLinks a + a {
+  color: var(--muted);
+  font-weight: 550;
 }
 #additional .record {
   padding-block: 22px;

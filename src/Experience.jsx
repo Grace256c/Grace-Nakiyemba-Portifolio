@@ -1,3 +1,4 @@
+import { Awards } from "./Awards";
 import { useState, useEffect } from "react";
 import { ArrowUpRight, CodeXml, Terminal } from "lucide-react";
 
@@ -123,6 +124,12 @@ const sections = [
     ],
   },
   {
+    id: "awards",
+    label: "Awards",
+    title: "Awards & Recognition",
+    entries: [],
+  },
+  {
     id: "education",
     label: "Education",
     title: "Education & Credentials",
@@ -228,9 +235,9 @@ function Contribution() {
         <h3>Open-source Contributor</h3>
         <p>
           I work with maintainers to make offline data collection more reliable.
-          I’ve improved form loading, keyboard accessibility and CLI synchronisation.
-          I also write automated tests, maintain CI/CD checks, validate releases
-          and document installation and recovery.
+          I’ve improved form loading, keyboard accessibility and CLI
+          synchronisation. I also write automated tests, maintain CI/CD checks,
+          validate releases and document installation and recovery.
         </p>
       </div>
       <small>2026 – Present</small>
@@ -295,48 +302,40 @@ export function Profile() {
             <section id={id} key={id} tabIndex={-1} aria-label={title}>
               <h2>{title}</h2>
               {id === "engineering" && <Contribution />}
-              <div className="roles">
-                {entries.map(([date, role, org, detail]) => (
-                  <article key={role} className="record">
-                    {id === "engineering" && (
-                      <div className="roleSymbol" aria-hidden="true">
-                        {org === "Codveda Technologies" ? (
-                          <Terminal />
-                        ) : (
-                          <CodeXml />
-                        )}
+              {id === "awards" ? (
+                <Awards />
+              ) : (
+                <div className="roles">
+                  {entries.map(([date, role, org, detail]) => (
+                    <article key={role} className="record">
+                      {id === "engineering" && (
+                        <div className="roleSymbol" aria-hidden="true">
+                          {org === "Codveda Technologies" ? (
+                            <Terminal />
+                          ) : (
+                            <CodeXml />
+                          )}
+                        </div>
+                      )}
+                      {org === "Open Data Ensemble" && (
+                        <img
+                          src="/ode-career.png"
+                          width="52"
+                          height="52"
+                          alt=""
+                        />
+                      )}
+                      <div className="roleCopy">
+                        <div className="org">{org}</div>
+                        <h3>{role}</h3>
+                        {typeof detail === "string" ? <p>{detail}</p> : detail}
                       </div>
-                    )}
-                    {org === "Open Data Ensemble" && (
-                      <img
-                        src="/ode-career.png"
-                        width="52"
-                        height="52"
-                        alt=""
-                      />
-                    )}
-                    <div className="roleCopy">
-                      <div className="org">{org}</div>
-                      <h3>{role}</h3>
-                      {typeof detail === "string" ? <p>{detail}</p> : detail}
-                    </div>
-                    <small>{date}</small>
-                  </article>
-                ))}
-              </div>
-              {id === "engineering" && (
-                <>
-                  <aside className="recognition">
-                    <h3>Project recognition</h3>
-                    <p>
-                      As Scrum Master, I coordinated delivery for Team 4. Our
-                      public transport safety project, Transafe Move Ug, won
-                      first place in Code Queen’s Cohort 14 challenge with KaCyber.
-                    </p>
-                  </aside>
-                  <Capabilities />
-                </>
+                      <small>{date}</small>
+                    </article>
+                  ))}
+                </div>
               )}
+              {id === "engineering" && <Capabilities />}
             </section>
           ))}
         </div>
