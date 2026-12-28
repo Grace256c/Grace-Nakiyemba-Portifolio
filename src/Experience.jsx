@@ -227,9 +227,10 @@ function Contribution() {
         <div className="org">Open Data Ensemble</div>
         <h3>Open-source Contributor</h3>
         <p>
-          I work with maintainers to improve offline data collection. My
-          contributions include faster form loading, accessible keyboard
-          navigation, automated release tests and installation guides.
+          I work with maintainers to make offline data collection more reliable.
+          I’ve improved form loading, keyboard accessibility and CLI synchronisation.
+          I also write automated tests, maintain CI/CD checks, validate releases
+          and document installation and recovery.
         </p>
       </div>
       <small>2026 – Present</small>
@@ -328,9 +329,9 @@ export function Profile() {
                   <aside className="recognition">
                     <h3>Project recognition</h3>
                     <p>
-                      At the 2026 Code Queen hackathon, I led the eight-person
-                      KaCyber SafeMove team as Scrum Master. Our cybersecurity
-                      prototype won first place in Cohort 14.
+                      As Scrum Master, I coordinated delivery for Team 4. Our
+                      public transport safety project, Transafe Move Ug, won
+                      first place in Code Queen’s Cohort 14 challenge with KaCyber.
                     </p>
                   </aside>
                   <Capabilities />
