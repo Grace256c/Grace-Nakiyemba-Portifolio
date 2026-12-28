@@ -940,7 +940,7 @@ main h2,
 .record + .record {
   margin-top: var(--interval);
 }
-.record:before {
+.timeline .record:before {
   content: "";
   position: absolute;
   left: calc(-1 * var(--indent));
@@ -981,6 +981,39 @@ main h2,
 }
 .record a {
   white-space: normal;
+}
+.record.contribution {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 20px 24px;
+  background: var(--forest);
+  color: var(--paper);
+  padding: clamp(24px, 3vw, 42px);
+  border-radius: 14px;
+  max-width: none;
+}
+.contribution img {
+  border-radius: 50%;
+}
+.contribution :is(.org, p, small) {
+  color: var(--wash);
+}
+.contribution h3 {
+  font-size: clamp(26px, 2.5vw, 36px);
+  margin: 8px 0 12px;
+}
+.contribution a {
+  grid-column: 2;
+  justify-self: start;
+  color: var(--paper);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.contribution a:focus-visible {
+  outline-color: var(--paper);
 }
 .capabilities {
   margin-top: 44px;

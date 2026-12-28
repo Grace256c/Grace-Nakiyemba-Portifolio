@@ -65,18 +65,6 @@ const sections = [
     title: "Engineering & Professional Experience",
     entries: [
       [
-        "2026 – Present",
-        "Open-source contributor",
-        "Open Data Ensemble",
-        <p key="ode">
-          Collaborate with maintainers to test offline data collection software
-          across platforms.{" "}
-          <a href="/open-source/">
-            Review contributions <ArrowUpRight />
-          </a>
-        </p>,
-      ],
-      [
         "2025 – Present",
         "Software engineer",
         "Independent and team projects",
@@ -231,6 +219,27 @@ const sections = [
     ],
   },
 ];
+function Contribution() {
+  return (
+    <article className="record contribution">
+      <img src="/ode-career.png" alt="" width="68" height="68" />
+      <div>
+        <div className="org">Open Data Ensemble</div>
+        <h3>Open-source Contributor</h3>
+        <p>
+          I work with maintainers to improve offline data collection. My
+          contributions include faster form loading, accessible keyboard
+          navigation, automated release tests and installation guides.
+        </p>
+      </div>
+      <small>2026 – Present</small>
+      <a href="/open-source/">
+        View Contributions <ArrowUpRight />
+      </a>
+    </article>
+  );
+}
+
 function Categories() {
   const [current, setCurrent] = useState(sections[0].id);
   useEffect(() => {
@@ -284,6 +293,7 @@ export function Profile() {
           {sections.map(({ id, title, entries }) => (
             <section id={id} key={id} tabIndex={-1}>
               <h2>{title}</h2>
+              {id === "engineering" && <Contribution />}
               <div className="timeline">
                 {entries.map(([date, role, org, detail]) => (
                   <article key={role} className="record">
