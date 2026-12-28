@@ -280,11 +280,11 @@ export function Profile() {
         <img
           src="/grace-speaking.webp"
           srcSet="/grace-speaking-small.webp 640w, /grace-speaking.webp 1120w"
-          sizes="(max-width: 700px) 88vw, (max-width: 1349px) 40vw, 534px"
+          sizes="(max-width: 700px) 86vw, (max-width: 1349px) 40vw, 534px"
           width="1120"
           height="760"
           fetchPriority="high"
-          alt="Grace Nakiyemba speaking into a microphone at a technology event"
+          alt="Grace Nakiyemba facing the audience as she speaks into a handheld microphone"
         />
       </div>
       <div className="careerBody">

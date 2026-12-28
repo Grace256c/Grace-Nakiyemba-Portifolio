@@ -867,6 +867,10 @@ main h2,
     grid-template-columns: 1fr;
     gap: 24px;
   }
+  .careerIntro img {
+    max-width: 520px;
+    justify-self: center;
+  }
   .careerIntro h1 {
     margin-bottom: 14px;
   }
