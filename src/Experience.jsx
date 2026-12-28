@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, CodeXml, Terminal } from "lucide-react";
 
 const skills = [
   [
@@ -66,12 +66,12 @@ const sections = [
     entries: [
       [
         "2025 – Present",
-        "Software engineer",
-        "Independent and team projects",
+        "Software & AI Engineer",
+        "Independent & Collaborative Projects",
         <p key="projects">
-          Develop web applications from API design through release testing.
-          Recent projects include a legal search tool and an offline revision
-          app.{" "}
+          I design APIs, integrate backend services and test full-stack
+          applications. My projects include an AI assistant for legal research
+          and an offline study tool.{" "}
           <a href="/work/">
             Explore projects <ArrowUpRight />
           </a>
@@ -79,9 +79,9 @@ const sections = [
       ],
       [
         "21 May – 21 June 2026",
-        "Python development intern",
-        "Codveda Technologies · Remote",
-        "Developed and tested a blog, a student records system and a task manager, with particular attention to data handling and debugging.",
+        "Python Development Intern",
+        "Codveda Technologies",
+        "Built and tested three Python applications for blogging, student records and task management. Debugged data handling across the applications.",
       ],
     ],
   },
@@ -94,7 +94,7 @@ const sections = [
         "Nov 2026 – Present",
         "Community Council member",
         "Open Data Ensemble",
-        "Facilitated the 2 December council discussion on how contributors collaborate across the project.",
+        "Facilitated the 2 December council discussion on collaboration between contributors and project teams.",
       ],
       [
         "Aug 2026 – Present",
@@ -112,7 +112,7 @@ const sections = [
         "2026",
         "Peer mentor and co-facilitator",
         "Build Her Tech",
-        "Co-led peer learning sessions for women entering technology.",
+        "Co-led technical learning sessions for women entering technology.",
       ],
       [
         "2026",
@@ -137,7 +137,7 @@ const sections = [
         "Jan 2026 – Present",
         "Software engineering scholar",
         "Groundbreaker Talents",
-        "Participating in Cohort 6 of the software engineering scholarship programme.",
+        "Currently studying software engineering as a Cohort 6 scholarship recipient.",
       ],
       [
         "Oct 2026",
@@ -163,7 +163,7 @@ const sections = [
       ],
       [
         "2026",
-        "Software development participant",
+        "Software development",
         "ioTec She Builds Code Camp",
         "Resolved dependency issues and verified builds for a React and TypeScript application backed by Convex.",
       ],
@@ -171,7 +171,7 @@ const sections = [
         "2026",
         "Project Planning & Management",
         "University of Virginia",
-        "Short course in planning and managing projects.",
+        "Coursework in project planning and management.",
       ],
       [
         "2025",
@@ -294,13 +294,32 @@ export function Profile() {
             <section id={id} key={id} tabIndex={-1}>
               <h2>{title}</h2>
               {id === "engineering" && <Contribution />}
-              <div className="timeline">
+              <div className="roles">
                 {entries.map(([date, role, org, detail]) => (
                   <article key={role} className="record">
+                    {id === "engineering" && (
+                      <div className="roleSymbol" aria-hidden="true">
+                        {org === "Codveda Technologies" ? (
+                          <Terminal />
+                        ) : (
+                          <CodeXml />
+                        )}
+                      </div>
+                    )}
+                    {org === "Open Data Ensemble" && (
+                      <img
+                        src="/ode-career.png"
+                        width="52"
+                        height="52"
+                        alt=""
+                      />
+                    )}
+                    <div className="roleCopy">
+                      <div className="org">{org}</div>
+                      <h3>{role}</h3>
+                      {typeof detail === "string" ? <p>{detail}</p> : detail}
+                    </div>
                     <small>{date}</small>
-                    <h3>{role}</h3>
-                    <div className="org">{org}</div>
-                    {typeof detail === "string" ? <p>{detail}</p> : detail}
                   </article>
                 ))}
               </div>

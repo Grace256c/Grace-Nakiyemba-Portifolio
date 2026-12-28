@@ -914,51 +914,50 @@ main h2,
   }
 }
 .career h2 {
-  font-size: clamp(29px, 3vw, 42px);
-  margin-bottom: 35px;
-  text-wrap: balance;
+  font-size: clamp(26px, 2.7vw, 38px);
+  margin-bottom: 10px;
 }
-.timeline {
-  position: relative;
-  --indent: 32px;
-  --interval: 32px;
-  padding-left: var(--indent);
-}
-.record:not(:last-child)::after {
-  content: "";
+#engineering h2 {
   position: absolute;
-  left: calc(5px - var(--indent));
-  top: 20px;
-  bottom: calc(-1 * var(--interval) - 5px);
   width: 1px;
-  background: #c2cfc5;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
-.record {
-  position: relative;
-  max-width: 68ch;
+.roles .record {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  padding: 30px 0;
 }
-.record + .record {
-  margin-top: var(--interval);
+.roles .record + .record {
+  border-top: 1px solid var(--line);
 }
-.timeline .record:before {
-  content: "";
-  position: absolute;
-  left: calc(-1 * var(--indent));
-  top: 7px;
+#engineering .roles {
+  padding-inline: clamp(24px, 3vw, 42px);
+}
+.roleSymbol {
+  display: grid;
+  place-items: center;
+  background: var(--wash);
+  color: var(--forest);
+  width: 68px;
+  height: 68px;
   border-radius: 50%;
-  width: 11px;
-  height: 11px;
-  background: var(--forest);
-  box-shadow: 0 0 0 5px var(--paper);
+  flex: none;
+  font-size: 25px;
+}
+.roleCopy {
+  flex: 1;
 }
 .record h3,
 .capabilities h3 {
-  font-size: clamp(21px, 2vw, 27px);
+  font-size: clamp(22px, 2vw, 28px);
   margin: 6px 0;
   letter-spacing: -0.03em;
 }
 .org {
-  font-weight: 630;
+  font-weight: 650;
   line-height: 1.45;
   color: var(--forest);
 }
@@ -968,7 +967,7 @@ main h2,
   margin: 9px 0 0;
   font-size: 16px;
   line-height: 1.6;
-  max-width: 65ch;
+  max-width: 70ch;
   color: var(--muted);
 }
 .record ul {
@@ -976,11 +975,13 @@ main h2,
 }
 .record small {
   font-variant-numeric: tabular-nums;
-  font-weight: 650;
+  font-weight: 600;
   color: var(--muted);
+  font-size: 14px;
 }
-.record a {
-  white-space: normal;
+.roleCopy p a {
+  display: table;
+  margin-top: 12px;
 }
 .record.contribution {
   display: grid;
@@ -1063,8 +1064,11 @@ main h2,
   font-size: 16px;
   margin: 6px 0 0;
 }
-#additional .timeline {
-  --interval: 24px;
+#additional .record {
+  padding-block: 22px;
+}
+.recognition p {
+  max-width: 84ch;
 }
 @media (max-height: 480px) {
   .categories {
@@ -1283,6 +1287,10 @@ footer .social a.socialLink {
 
 .career section:focus-visible {
   outline: none;
+}
+.career section:focus-visible .contribution {
+  outline: 2px solid var(--champagne);
+  outline-offset: 4px;
 }
 .career section:focus-visible h2 {
   text-decoration: underline;
