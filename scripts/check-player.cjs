@@ -118,13 +118,22 @@ const { chromium, firefox } = require("playwright"),
   await p.waitForSelector("#education:visible");
   await p.goBack();
   await p.waitForSelector("#engineering:visible");
+  await p.goto(base + "/#skills");
+  const summaries = p.locator("#skills summary");
+  assert.equal(await summaries.count(), 6);
+  for (const summary of await summaries.all()) {
+    await summary.focus();
+    await p.keyboard.press("Enter");
+    assert.equal(await p.locator("#skills details[open] a:visible").count(), 1);
+    await p.keyboard.press("Space");
+  }
   await p.goto(base + "/experience/#leadership");
   await p.waitForSelector("#leadership:visible");
   await p.goto(base + "/work/");
   await p.fill("input[type=search]", "xyz");
   assert.equal(await p.locator("article").count(), 0);
   await p.click("button[type=reset]");
-  assert.equal(await p.locator("article").count(), 15);
+  assert.equal(await p.locator("article").count(), 16);
   await p.selectOption("select", "AI");
   await p.fill("input[type=search]", "FAISS");
   assert.equal(await p.locator("article").count(), 1);

@@ -9,8 +9,30 @@ const prs = [
   [1168, "Documentation", "Verify Synkronus installation and recovery"],
   [67, "Website", "Support keyboard navigation in the mobile menu"],
   [70, "Website", "Make validation errors accessible to assistive technology"],
-  [1192, "Formplayer", "Test draft expiry and storage quota recovery", true],
-  [1189, "Formulus", "Document F-Droid opt-in testing", true],
+  [1192, "Formplayer", "Test draft expiry and storage quota recovery"],
+  [1189, "Formulus", "Document F-Droid opt-in testing"],
+  [1199, "Formplayer", "Wait for back navigation in browser tests"],
+  [
+    1195,
+    "Synkronus CLI",
+    "Protect shell configuration when installer markers are malformed",
+  ],
+  [1194, "Android", "Check visit code acknowledgement in the draft smoke test"],
+  [1193, "CI", "Update setup actions for Node.js 24"],
+  [
+    1191,
+    "Release testing",
+    "Record attachment evidence for release candidates",
+  ],
+  [1180, "Portal", "Test preservation of bundle contents during export"],
+  [1188, "Formulus", "Explain Google Play open testing"],
+  [1187, "Distribution", "Provide local WinGet manifests"],
+  [
+    1200,
+    "Android",
+    "Retry transient accessibility dump failures in tests",
+    true,
+  ],
   [80, "Website", "Add a community testing round page", true],
 ];
 import { Film, FilmNotes } from "./Film";
@@ -52,7 +74,7 @@ export function OpenSource({ full = false }) {
         individual contributions.
       </p>
       <h2>Engineering contributions</h2>
-      <p>Pull request status checked on 27 December 2026.</p>
+      <p>Pull request status checked on 30 December 2026.</p>
       {[
         [
           "Applications and performance",
@@ -61,13 +83,13 @@ export function OpenSource({ full = false }) {
         ],
         [
           "CLI and synchronisation",
-          "Attachment requests now send the same version information as other CLI calls.",
-          [1185],
+          "I aligned attachment request headers with other CLI calls and added safeguards for shell configuration during installation.",
+          [1185, 1195, 1187],
         ],
         [
           "Testing, releases and CI",
-          "These checks cover packaged applications, shared dependencies and recovery when a browser runs out of storage.",
-          [1179, 1166, 1192],
+          "I added checks for Android drafts, offline storage recovery and Portal exports, and documented how to verify attachments before a release.",
+          [1199, 1194, 1193, 1192, 1191, 1180, 1179, 1166, 1200],
         ],
         [
           "Website accessibility",
@@ -77,7 +99,7 @@ export function OpenSource({ full = false }) {
         [
           "Documentation and developer experience",
           "I worked on installation checks, recovery instructions and distribution guidance for Formulus testers.",
-          [1168, 1189],
+          [1168, 1189, 1188],
         ],
       ].map(([title, summary, ids]) => (
         <details className="topic" key={String(title)}>
