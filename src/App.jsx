@@ -26,7 +26,10 @@ function Mark() {
 function Social() {
   return (
     <div className="social">
-      <SocialLink href="https://www.linkedin.com/in/grace-nakiyemba/" label="LinkedIn" />
+      <SocialLink
+        href="https://www.linkedin.com/in/grace-nakiyemba/"
+        label="LinkedIn"
+      />
       <SocialLink href="https://github.com/Grace256c" label="GitHub" />
     </div>
   );
@@ -40,6 +43,7 @@ function Header({ path }) {
     return () => window.removeEventListener("hashchange", sync);
   }, []);
   const sections = {
+    "#skills": "/#about",
     "#about": "/#about",
     "#work": "/work/",
     "#open-source": "/open-source/",
@@ -119,9 +123,9 @@ function Hero() {
           </h1>
           <div className="role">Software &amp; AI Engineer</div>
           <p>
-            I develop reliable software systems and intelligent digital
-            solutions, combining technical expertise, thoughtful problem-solving
-            and a commitment to building functional, maintainable products.
+            I build web applications and AI tools that help people find
+            information and make decisions. My background in business operations
+            and team leadership shapes how I design software for everyday use.
           </p>
           <div className="actions">
             <a className="button" href="#work">
@@ -163,20 +167,91 @@ function About() {
       <div>
         <h2>About me</h2>
         <p>
-          My professional background spans software engineering, artificial
-          intelligence and open-source development. I build full-stack
-          applications and backend systems with an emphasis on reliability,
-          maintainability and thoughtful user experiences.
+          When I build software, I start with the person who will use it. For
+          Sauti Yo, that meant helping people find the legal sources behind an
+          answer. For NetSage, it meant showing operators which customers a
+          network incident could affect.
         </p>
         <p>
-          Leading project teams and facilitating technical discussions have
-          shaped how I work with others. I listen to different perspectives,
-          explain trade-offs and help teams agree on practical solutions.
+          Before working on these systems, I kept sales records, supported a
+          university office and handled confidential examination data. Those
+          roles taught me to ask who needs access to information and how a team
+          will keep it accurate.
         </p>
         <p>
-          My professional interests extend to blockchain, Web3, cloud computing,
-          cybersecurity and data analytics.
+          Today I contribute to open-source tools, represent my classmates at
+          Groundbreaker Talents and mentor learners through Women Ascension.
+          Teaching AI and studying blockchain give me regular practice
+          explaining unfamiliar ideas in plain language.
         </p>
+        <a href="#skills">
+          Explore skills and expertise <ArrowDown />
+        </a>
+      </div>
+    </section>
+  );
+}
+const expertise = [
+  [
+    "Software engineering",
+    "Full-stack applications, REST APIs and responsive interfaces",
+    "I use Python, Django REST Framework and FastAPI for backend services. On the web I work with JavaScript, TypeScript, React, Next.js, HTML, CSS and Tailwind CSS, with Node.js for build tooling.",
+    "/work/netsage/",
+    "NetSage architecture",
+  ],
+  [
+    "AI & emerging technologies",
+    "AI assistants, semantic search and retrieval-augmented generation",
+    "I’ve used FAISS for legal search and LangChain with ChromaDB for a telecom assistant. My studies cover prompt design, LangGraph agents, blockchain and Web3. I’m exploring smart contracts.",
+    "/work/telecom-operations/",
+    "Telecom AI case study",
+  ],
+  [
+    "Data & reliability",
+    "SQL, offline systems, automated tests and release checks",
+    "I model data in PostgreSQL and SQLite. At Open Data Ensemble, I use Git, GitHub Actions and regression tests to check how applications handle interrupted sessions and storage limits.",
+    "/open-source/",
+    "Open-source contributions",
+  ],
+  [
+    "Business & administration",
+    "Office operations, confidential records and sales administration",
+    "I’ve organised departmental files, entered examination data and maintained sales records. I use Microsoft Office and Google Workspace to organise information and prepare documents.",
+    "/experience/#additional",
+    "Administrative roles",
+  ],
+  [
+    "Leadership & communication",
+    "Scrum, project coordination, public speaking and mentoring",
+    "As a class president, I bring concerns to programme staff and follow up on decisions. At Women Ascension, I guide learners through responsible AI use and project planning.",
+    "/experience/#leadership",
+    "Speaking and facilitation",
+  ],
+  [
+    "Professional judgement",
+    "Critical thinking, adaptability and collaborative decisions",
+    "In network operations, an alert alone can’t tell a team whom to notify. I connected simulated events to customer impact views so operators could assess the consequences before responding.",
+    "/work/netsage/",
+    "Incident response example",
+  ],
+];
+function Skills() {
+  return (
+    <section className="wrap block" id="skills">
+      <h2>Skills &amp; Expertise</h2>
+      <div className="expertise">
+        {expertise.map(([title, preview, detail, href, label]) => (
+          <details key={title}>
+            <summary>
+              <strong>{title}</strong>
+              <span>{preview}</span>
+            </summary>
+            <p>{detail}</p>
+            <a href={href}>
+              {label} <ArrowUpRight />
+            </a>
+          </details>
+        ))}
       </div>
     </section>
   );
@@ -188,7 +263,8 @@ function Footer() {
         <div className="invitation">
           <h2>Let’s connect.</h2>
           <p>
-            Open to professional opportunities and meaningful collaborations.
+            I welcome career enquiries, technical and business collaborations,
+            speaking invitations and mentorship opportunities.
           </p>
           <div className="reach">
             <Contact resume={resume} />
@@ -218,7 +294,10 @@ function Footer() {
           <div className="connect">
             <h3>Connect</h3>
             <Social />
-            <SocialLink href="mailto:gracenakiyemba256@gmail.com" label="Email" />
+            <SocialLink
+              href="mailto:gracenakiyemba256@gmail.com"
+              label="Email"
+            />
           </div>
         </div>
         <div className="signature">
@@ -241,15 +320,19 @@ export default function App({ path = "/" }) {
           <>
             <Hero />
             <About />
+            <Skills />
             <Featured />
             <OpenSource />
             <section className="wrap block brief" id="experience">
               <h2>Experience</h2>
               <div>
                 <p>
-                  My experience spans independent software projects, a Python
-                  internship at Codveda Technologies and technical facilitation
-                  with Women Ascension.
+                  Alongside engineering, I’ve worked in{" "}
+                  <a href="/experience/#additional">
+                    administration and business operations
+                  </a>
+                  . I also lead teams, speak at community events and{" "}
+                  <a href="/experience/#leadership">facilitate AI workshops</a>.
                 </p>
                 <a href="/experience/">
                   View experience <ArrowUpRight />
