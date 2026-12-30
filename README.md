@@ -34,7 +34,7 @@ Before publishing a new entry, check public access, authorship and the destinati
 
 ## Static pages and media
 
-The build generates 19 indexable HTML pages with React server rendering, an XML sitemap, robots.txt and a noindex 404 page. All client routes hydrate the same components. Serve the generated files without a catch-all 200 rewrite. The default deployment origin is set in pages.js.
+The build generates 20 indexable HTML pages with React server rendering, an XML sitemap, robots.txt and a noindex 404 page. All client routes hydrate the same components. Serve the generated files without a catch-all 200 rewrite. The default deployment origin is set in pages.js.
 
 src/Film.jsx controls on-demand project films. Playback starts only on request. src/films.json is generated from scripts/studio.cjs. Original recordings and Sound files remain in the ignored local review directory. The committed MP4s are sufficient to build a fresh checkout.
 

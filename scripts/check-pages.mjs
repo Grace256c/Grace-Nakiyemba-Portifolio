@@ -86,6 +86,30 @@ for (const u of urls) {
   const schema = JSON.parse(
     html.match(/application\/ld\+json">(.+?)<\/script>/)[1],
   );
+  for (const tag of [
+    "twitter:title",
+    "twitter:description",
+    "twitter:image",
+    "twitter:image:alt",
+  ]) {
+    assert(html.includes('name="' + tag + '" content="'), tag);
+  }
+  assert(html.includes('property="og:image:alt" content="'));
+  if (u.pathname === "/") {
+    assert.equal(schema["@type"], "ProfilePage");
+    assert.equal(schema.mainEntity["@type"], "Person");
+    assert(html.includes('id="skills"'));
+    assert.equal(html.match(/<details><summary><strong>/g)?.length, 6);
+  }
+  if (u.pathname === "/work/") {
+    assert.equal(schema.mainEntity["@type"], "ItemList");
+    assert.deepEqual(
+      schema.mainEntity.itemListElement.map(
+        (item) => new URL(item.url).pathname,
+      ),
+      projects.map(url),
+    );
+  }
   const project = projects.find((p) => url(p) === u.pathname);
   if (project) {
     assert.equal(schema.mainEntity.award, awardFor(project.slug));
