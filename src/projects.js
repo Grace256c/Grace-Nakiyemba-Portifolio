@@ -72,6 +72,20 @@ export const projects = [
       "Simulated events exercise the incident flow without a live outage. Automated tests cover incident timelines, delivery callbacks and incoming messages. The project documents inbound and outbound SMS tests and restricts test deliveries to approved numbers.",
   },
   {
+    slug: "telecom-operations",
+    name: "Telecom Operations Assistant",
+    areas: ["AI", "Telecom", "Network infrastructure"],
+    stack: "Python · LangChain · ChromaDB · Streamlit · OpenRouter",
+    summary:
+      "An AI assistant that searches operating procedures and uses simulated network tools to help assess outages and decide when to escalate.",
+    status: "AI engineering coursework",
+    role: "I built the retrieval pipeline, connected the assistant to simulated network queries and added safeguards to the prompts. I logged tool calls and tracked token use.",
+    design:
+      "A policy can explain when to escalate an outage, but it can’t say which services are down. The assistant searches indexed documents for procedures and uses simulated SNMP queries for network conditions. Separate tools estimate impact and determine escalation.",
+    quality:
+      "I evaluated document retrieval on 12 cases, checking whether a relevant passage appeared among the top results and how highly it ranked. Separate tests cover text splitting, embeddings, query translation, outage impact and escalation. The simulation does not establish performance on a live network.",
+  },
+  {
     slug: "amanicare",
     name: "AmaniCare",
     image: "AmaniCare",

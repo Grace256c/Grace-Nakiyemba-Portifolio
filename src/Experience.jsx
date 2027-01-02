@@ -110,6 +110,12 @@ const sections = [
         "Represent about 40 learners, communicate cohort concerns to programme staff and follow up on agreed actions.",
       ],
       [
+        "Oct 2026",
+        "Community call speaker",
+        "Open Data Ensemble",
+        "Presented “My Open Source Contribution Journey with ODE” to fellow contributors.",
+      ],
+      [
         "2026",
         "Peer mentor and co-facilitator",
         "Build Her Tech",
@@ -281,8 +287,8 @@ export function Profile() {
         <div>
           <h1>Experience</h1>
           <p>
-            A multidisciplinary background in software engineering, intelligent
-            systems, technical collaboration and professional leadership.
+            My work spans software and AI engineering, business administration,
+            technical education and community leadership.
           </p>
         </div>
         <img
@@ -336,6 +342,11 @@ export function Profile() {
                 </div>
               )}
               {id === "engineering" && <Capabilities />}
+              {id === "leadership" && (
+                <a className="engage" href="#contact">
+                  Invite me to speak or facilitate a workshop <ArrowUpRight />
+                </a>
+              )}
             </section>
           ))}
         </div>

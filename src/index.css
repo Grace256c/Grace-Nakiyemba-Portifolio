@@ -204,7 +204,9 @@ nav a:is(:hover, :focus-visible, [aria-current]) {
   text-decoration: none;
 }
 nav:has(a:focus-visible) a:not(:focus-visible) span::after,
-nav:has(a:hover):not(:has(a:focus-visible)) a[aria-current]:not(:hover) span::after {
+nav:has(a:hover):not(:has(a:focus-visible))
+  a[aria-current]:not(:hover)
+  span::after {
   transform: scaleX(0);
 }
 
@@ -1450,4 +1452,60 @@ footer .social a.socialLink {
   text-decoration-color: var(--champagne);
   text-underline-offset: 5px;
   text-decoration-thickness: 2px;
+}
+
+#skills {
+  padding-top: 0;
+}
+.expertise {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 295px), 1fr));
+  gap: 12px;
+  align-items: start;
+}
+.expertise details {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0 20px;
+  color: var(--forest);
+  font-size: 15px;
+}
+.expertise summary {
+  list-style: none;
+  position: relative;
+  padding: 18px 18px 18px 0;
+}
+.expertise summary::-webkit-details-marker {
+  display: none;
+}
+.expertise summary::after {
+  content: "+";
+  position: absolute;
+  top: 14px;
+  right: 0;
+  font-size: 21px;
+}
+.expertise [open] summary::after {
+  content: "−";
+}
+.expertise summary strong {
+  font-size: 17px;
+}
+.expertise summary span {
+  display: block;
+  color: var(--muted);
+  font-weight: 500;
+  margin-top: 4px;
+}
+.expertise details:hover,
+.expertise [open] {
+  border-color: var(--champagne);
+}
+.expertise a,
+.engage {
+  display: inline-block;
+  margin-bottom: 18px;
+}
+.engage {
+  margin-top: 24px;
 }

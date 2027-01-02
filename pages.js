@@ -25,6 +25,14 @@ const person = {
   url: base + "/",
   jobTitle: "Software & AI Engineer",
   image: base + "/portrait.webp",
+  knowsAbout: [
+    "Software engineering",
+    "Applied AI",
+    "Open-source software",
+    "Business administration",
+    "Technical education",
+    "Blockchain",
+  ],
   sameAs: [
     "https://github.com/Grace256c",
     "https://www.linkedin.com/in/grace-nakiyemba/",
@@ -46,7 +54,21 @@ async function render(path, name, summary, p) {
       ? "/media/" + slug + ".webp"
       : p?.image
         ? "/" + p.image + ".webp"
-        : "/portrait.webp");
+        : path === "/experience/"
+          ? "/grace-speaking.webp"
+          : path === "/work/"
+            ? "/media/wano256.webp"
+            : "/portrait.webp");
+  const imageAlt = escape(
+    film
+      ? film.title + " walkthrough"
+      : p?.alt ||
+          (path === "/experience/"
+            ? "Grace Nakiyemba speaking to an audience"
+            : path === "/work/"
+              ? "WANO256 project preview"
+              : "Grace Nakiyemba"),
+  );
   const url = base + path,
     title = escape(name),
     description = escape(summary);
@@ -70,7 +92,17 @@ async function render(path, name, summary, p) {
           award: awardFor(p.slug),
           image,
         }
-      : person,
+      : path === "/work/"
+        ? {
+            "@type": "ItemList",
+            itemListElement: projects.map(({ slug, name }, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              name,
+              url: base + "/work/" + slug + "/",
+            })),
+          }
+        : person,
   };
   if (film)
     schema.video = {
@@ -92,6 +124,11 @@ async function render(path, name, summary, p) {
 <meta property="og:description" content="${description}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${image}">
+<meta property="og:image:alt" content="${imageAlt}">
+<meta name="twitter:title" content="${title}">
+<meta name="twitter:description" content="${description}">
+<meta name="twitter:image" content="${image}">
+<meta name="twitter:image:alt" content="${imageAlt}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll("<", "\\u003c")}</script>`;
   const markup = renderToString(createElement(App, { path }));
@@ -109,7 +146,7 @@ async function render(path, name, summary, p) {
 await render(
   "/",
   "Grace Nakiyemba | Software & AI Engineer",
-  "Full-stack software, applied AI and open-source engineering by Grace Nakiyemba. Watch project films, explore case studies and get in touch.",
+  "Meet Grace Nakiyemba, a Software & AI Engineer with experience in open source, business operations and technical education. Explore projects and skills.",
 );
 await render(
   "/work/",
@@ -124,7 +161,7 @@ await render(
 await render(
   "/experience/",
   "Experience | Grace Nakiyemba",
-  "Grace Nakiyemba’s engineering projects, technical capabilities, team awards, community leadership and credentials in software, AI and blockchain.",
+  "Explore Grace Nakiyemba’s engineering and administrative roles, speaking engagements, AI workshops, team awards and blockchain credentials.",
 );
 for (const p of projects)
   await render(
